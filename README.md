@@ -1,8 +1,10 @@
 # Wishkeep for Android
 
-**Version 1.2.1 · versionCode 5 · Android 8.0 or newer · Genshin Impact Global servers**
+**Version 1.3.0 · versionCode 6 · Android 8.0 or newer · Genshin Impact Global servers**
 
 Wishkeep brings wish tracking, enhancement planning, account readings, farming reminders, and optional AI help into **Traveler’s Journal**, the selected B interface: warm paper colors, green accents, character and weapon artwork, and restrained motion. Today’s account readings and farming tasks sit beside the player’s saved upgrade goals.
+
+**New in 1.3:** a seven-tab companion toolbox with exploration and endgame records, Traveler's Diary, TCG summary, account calendar, announcements, check-in status, saved teams, catalog search, server-reset checklists, personal dates, guide/route notes, workspace backups and a real Android status widget. Official map, wiki, check-in claims, redemption, shared decks and community services have labeled access points. See the [complete HoYoLAB coverage matrix](docs/HOYOLAB_COVERAGE.md), which separates native features, official-service access and remaining gaps.
 
 **New in 1.2:** connect through HoYoLAB’s own sign-in page on the phone. Wishkeep verifies the game account, reads supported data, and schedules subsequent refreshes. Resin, the game server, owned character levels, equipped gear, and supported upgrade-material shortages can come from the account. Wish authorization can also be generated when the sign-in supplies the required additional cookies. A game-generated history link remains a fallback.
 
@@ -12,7 +14,7 @@ The account flow is implemented and covered by source review and synthetic check
 
 ## What is included
 
-| Area | Version 1.2.1 behavior |
+| Area | Version 1.3.0 behavior |
 | --- | --- |
 | Traveler’s Journal | Redesigned Today, Wishes, Enhance, Ask AI, Sync, and reminder screens; saved-goal artwork; responsive layouts and reduced-motion support |
 | Account connection | Visible first-party sign-in, verified Global game roles, encrypted native session storage, and separate source statuses and timestamps |
@@ -25,18 +27,24 @@ The account flow is implemented and covered by source review and synthetic check
 | Artwork | 128 character portraits and 243 weapon icons bundled for offline use, with attribution and icon fallbacks |
 | Ask AI | Configurable private HTTPS model relay; explicit wish-summary or plan attachments |
 | Phone checks | Isolated local interface, image, storage, database, and encryption checks; a separate test notification and credential-free report |
+| My account toolbox | Exploration, achievements, chests, oculi, teapot, current/previous Abyss, Theater, Stygian, TCG, Diary and check-in readings |
+| Adventure calendar | Account banners/events, bounded news/web-event feed, personal dates and explicit phone-calendar handoff |
+| Personal workspace | 20 saved teams, 60 recurring/one-time tasks, 40 bookmarks and 40 dates; encrypted native storage and revision-safe backups |
+| Catalog and team flow | Search bundled characters/weapons, inspect materials, open upgrade plans, add farming reminders and prepare an unsent AI question |
+| Home-screen widget | Latest resin estimate with reading age, selected materials available today and the next game-server reset |
+| Official services | Labeled map, wiki, reward, lineup/deck, creative and community links; not a claim of native service replication |
 
 The core archive, local calculations, and reminders need no Wishkeep service account. **Ask AI requires a separately configured relay and model service; no hosted AI service, provider key, or paid quota is included.** [AI setup](server/README.md)
 
 ## Install and connect
 
-1. Open **`Wishkeep-v1.2.1-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
+1. Open **`Wishkeep-v1.3.0-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
 2. Open **Sync → Connect HoYoLAB**. Sign in on the visible official page and complete any verification there.
 3. Tap **Connect signed-in account**. Wishkeep checks the Global game roles owned by that session. Select a server if prompted; an existing archive must match the selected UID.
 4. Inspect **What is available from the account**. Notes, characters, calculator data, and wishes have separate results. Signing in alone does not establish that every source is available.
 5. If wish access is missing, reopen the connection screen and use its optional **HoYoverse account** page with the same account, then connect again. This may supply the additional credential but is not guaranteed. The [history-link fallback](docs/CONNECTING.md#history-link-fallback) remains available.
 6. Leave account refresh enabled. Choose farming materials and a resin threshold in Reminders, and allow Android notifications.
-7. Export UIGF JSON after the first successful wish import and periodically afterward.
+7. Open **Today → More of your adventure** for the new toolbox. Export UIGF JSON for wish history and the separate companion backup for saved teams/tasks/dates/bookmarks.
 
 This is an embedded first-party web sign-in, **not OAuth or an official third-party authorization grant**. Wishkeep has no custom game-password form and does not read password fields. Do not send passwords, login codes, cookies, or history URLs in chat or reports. [Account guide](docs/ACCOUNT_SYNC.md) · [Privacy](PRIVACY.md)
 
@@ -128,6 +136,8 @@ For a production release, configure and retain your own release keystore. Apply 
 | History encryption and scheduling | `TokenVault.java`, `SyncCoordinator.java`, `SyncScheduler.java`, `SyncJobService.java` |
 | Planning and saved goals | `planner.js`, `planner-data.js`, `PlannerVault.java`, `JourneyVault.java` |
 | Account readings and reminders | `AccountEffects.java`, `AccountResinRules.java`, `ReminderController.java`, `ReminderRules.java`, `ReminderScheduler.java` |
+| Chronicle readings and companion workspace | `ChronicleProtocol.java`, `CompanionProtocol.java`, `CompanionVault.java`, `companion.js`, `companion-logic.js`, `companion.css` |
+| Android widget | `CompanionWidgetProvider.java`, `CompanionWidgetModel.java`, native layout and provider metadata |
 | Optional AI and relay | `AiController.java`, `AiProtocol.java`, `AiVault.java`, `server/` |
 | Phone checks and safe reports | `DiagnosticsController.java`, `DiagnosticsProtocol.java`, `DiagnosticsReceiver.java`, `diagnostics.js` |
 

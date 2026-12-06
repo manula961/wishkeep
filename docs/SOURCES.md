@@ -153,6 +153,14 @@ These references, source review, host regressions, and APK compilation are not e
 
 ## Android implementation references
 
+### Companion expansion in 1.3.0
+
+The [HoYoLAB feature matrix](HOYOLAB_COVERAGE.md) links official product descriptions and each included official destination. Additional fixed read contracts come from the same pinned primary implementation, `seriaati/genshin.py` commit `d397d5194f8fe02d8ffe12472a702da359fd6fca`: [Chronicle client](https://github.com/seriaati/genshin.py/blob/d397d5194f8fe02d8ffe12472a702da359fd6fca/genshin/client/components/chronicle/genshin.py), [Diary](https://github.com/seriaati/genshin.py/blob/d397d5194f8fe02d8ffe12472a702da359fd6fca/genshin/client/components/diary.py), [daily check-in](https://github.com/seriaati/genshin.py/blob/d397d5194f8fe02d8ffe12472a702da359fd6fca/genshin/client/components/daily.py), and [announcements/events](https://github.com/seriaati/genshin.py/blob/d397d5194f8fe02d8ffe12472a702da359fd6fca/genshin/client/components/hoyolab.py). This source establishes implemented request/model contracts, not an official API guarantee or proof of a live account response.
+
+Calendar timestamp normalization is additionally corroborated by a [direct JavaScript consumer](https://github.com/jiuyixian/genshin/blob/9cffc66f79f6c948ee36aeae735738fa152711b4/model/calendar.js) and a [typed Dart API model](https://github.com/kome1208/Lumine/blob/92d52155fc1a5d42775595e9055870b52c1e4ac3/lib/core/api/model/act_calendar_model.dart). Timestamp/date validation still runs on every response.
+
+Native widget and calendar flows follow [AppWidgetProvider](https://developer.android.com/reference/android/appwidget/AppWidgetProvider), [AppWidgetManager.requestPinAppWidget](https://developer.android.com/reference/android/appwidget/AppWidgetManager#requestPinAppWidget(android.content.ComponentName,%20android.os.Bundle,%20android.app.PendingIntent)), and [CalendarContract event insertion](https://developer.android.com/guide/topics/providers/calendar-provider#intents). Android owns scheduling and calendar confirmation; these references do not prove device-specific operation.
+
 - [Android Gradle Plugin 8.9 compatibility](https://developer.android.com/build/releases/agp-8-9-0-release-notes): SDK 35, Gradle 8.11.1, JDK 17, and 8.9.2 patch notes.
 - [JobInfo.Builder](https://developer.android.com/reference/android/app/job/JobInfo.Builder): periodic scheduling, constraints, persistence, and retry configuration.
 - [Android Keystore](https://developer.android.com/privacy-and-security/keystore): key storage and device-dependent security properties.

@@ -1,6 +1,28 @@
-# Using Wishkeep 1.2.1
+# Using Wishkeep 1.3.0
 
 **Traveler’s Journal** is the B redesign: a light paper surface, green controls, clear source labels, character/weapon art, and short animations that respect reduced-motion preferences. The main navigation is **Today**, **Wishes**, **Enhance**, **Ask AI**, and **Sync**; the header bell opens Reminders. Bundled pictures and the local planner work offline. [Artwork attribution](../third-party/ARTWORK.md)
+
+## The companion toolbox
+
+Open **Today → More of your adventure**. The five main navigation buttons stay in place; the toolbox has seven secondary tabs:
+
+| Tab | What you can do |
+| --- | --- |
+| My account | Switch among exploration/progress, current/previous Abyss, Theater, Stygian, TCG, Diary, announcements, web events and check-in status. Refresh a view separately; status and last successful time remain visible. |
+| Teams | Save up to 20 lineups of one to four unique characters, filter matched owned characters, add notes, edit/delete, open a member's upgrade plan or prepare an unsent team question. |
+| Catalog | Search 128 characters and 243 weapons, filter rarity/element, inspect material families, open a planner and add supported rotating-domain reminders. The catalog date is visible. |
+| Calendar | Combine account banner/event dates with up to 40 personal dates. Filter current/all/personal entries. Hand a date to an installed calendar app for review and reminder selection. |
+| Checklist | Keep up to 60 daily, weekly or one-time tasks. Daily/weekly completion follows the selected server's 04:00 reset, with Monday as week start. Add a starter set and request the Android widget. |
+| Map & guides | Open the official map/wiki and save up to 40 public guide/route links with offline notes. |
+| HoYoLAB | Open 12 clearly labeled official services and export/import the separate companion workspace. Import requires replacement confirmation and rejects stale or malformed files. |
+
+Local teams are plans, not active parties imported from the game. Personal task checkboxes do not claim rewards or overwrite game progress. Diary totals are earned income, not current wallet balance. Check-in and daily-income values describe the timestamped reading. News/web-event times with an unknown offset stay as publisher text rather than invented countdowns.
+
+The status widget shows estimated resin, reading age, selected available domain materials and next reset. Android may delay updates. Refresh opens Wishkeep and uses its normal account refresh controls. The widget omits profile identifiers and is not a continuously live game monitor.
+
+Companion data is stored in a separate encrypted native workspace. Demo hides saved entries and unfinished drafts; its edits are temporary, and account/file/widget/calendar/external actions are disabled. Exit Demo to restore the personal drafts. The companion backup includes user-written notes and links but does not automatically include credentials, account snapshots or wish records.
+
+[Full HoYoLAB coverage and remaining gaps](HOYOLAB_COVERAGE.md)
 
 ## Connect the account first
 
@@ -95,4 +117,4 @@ Demo hides personal AI chat, the unsent question draft, and connection settings,
 
 Use **Sync → Test this phone → Run phone checks**, then the separate test-notification control. A report excludes credentials and personal account data. It does not test a real sign-in or prove scheduled delivery. [Phone guide](PHONE_TEST.md) · [Completed verification](VERIFICATION.md)
 
-Version 1.2.1 uses versionCode 5. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish refresh; explicit manual account refresh can retrieve supported wishes again. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)
+Version 1.3.0 uses versionCode 6. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish refresh; explicit manual account refresh can retrieve supported wishes again. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)

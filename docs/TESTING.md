@@ -1,6 +1,6 @@
-# Running the Wishkeep 1.2.1 checks
+# Running the Wishkeep 1.3.0 checks
 
-These instructions cover host regressions, six browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local audit results and their limits are in [VERIFICATION.md](VERIFICATION.md).
+These instructions cover host regressions, seven browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local results and their limits are in [VERIFICATION.md](VERIFICATION.md).
 
 ## History/backend regressions
 
@@ -14,7 +14,7 @@ The runner downloads a checksum-pinned desktop `org.json` JAR into a temporary d
 
 The core runner has **77 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
 
-## Calculator, reminders, and the eight protocol suites
+## Calculator, companion, reminders, and the ten protocol suites
 
 ```sh
 npm run test:logic
@@ -24,7 +24,7 @@ python3 tools/run_protocol_tests.py --sdk /path/to/android-sdk
 
 Calculator/wallet logic uses Node.js without Android runtime dependencies. Reminder tests use fixed clocks for server calendars, 04:00 resets, Sunday availability, resin intervals, clock changes, delayed alarms, replacement readings, and duplicate suppression.
 
-The protocol runner compiles eight suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.2.1 assertion inventory is:
+The protocol runner compiles ten suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.0 assertion inventory is:
 
 | Suite | Assertions | Scope |
 | --- | ---: | --- |
@@ -33,12 +33,14 @@ The protocol runner compiles eight suites against the same checksum-pinned deskt
 | Wallet | 24 | Explicit manual wallet state and numeric/schema boundaries |
 | Diagnostics | 47 | Safe report filtering, resource-owner names, status meanings, and notification token validation |
 | Account protocol | 82 | Cookie identity, roles, notes/roster, calculator capability/quantities, rollback-safe refresh intervals, talent detail, and conditional wish authorization |
+| Chronicle sources | 107 | Exploration/endgame/diary/calendar/news/check-in shapes, unknown values, identity/month validation, retained failures, bounded UTF-8 and optional-source status isolation |
+| Companion workspace and widget | 111 | Schema/size/nesting/Unicode validation, safe URLs, revision conflicts, backup round trips, calendar bounds, resin provenance and widget privacy |
 | Account resin | 60 | Partial eight-minute intervals, cap and over-cap counts, rollback, invalid/missing recovery data, overflow boundaries, and alert acknowledgment across refreshed readings |
 | Login policy | 38 | Exact HTTPS main-frame boundaries and coherent allowlisted cookie selection, including alternate valid identity fields and invalid/mixed sessions |
 | Wish identity | 28 | Authenticated/stored/returned UID agreement; generated role-authorized empty history; pasted links must prove their own returned UID |
-| **Total** | **330** | Pure protocol and deterministic fixture assertions |
+| **Total** | **548** | Pure protocol and deterministic fixture assertions |
 
-The combined inventory is **562 assertions**: core 77, planner 67, reminders 88 and protocol 330. All four runners were rerun for this audit. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
+The combined counted inventory is **868 assertions**: core 77, planner 67, reminders 88, protocol 548 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 These suites do not execute an official sign-in, real network account request, Android CookieManager, SQLite archive transaction, SharedPreferences persistence, hardware Keystore, AlarmManager, or JobScheduler. Pure UID rules do not replace a real test of account binding during cold start or concurrent operations. The installed phone diagnostics exercise separate temporary Android resources; they do not inspect the player’s credentials.
 
@@ -50,7 +52,7 @@ npm run test:relay
 
 The **15** dependency-free mock-provider groups cover app authorization, model/tool flow, opt-in context, source links, quotas and daily reset, concurrency, malformed responses, bounded source normalization, cancellation, and timeouts. They make no live model call and need no provider key. A deployed relay and configured model require separate end-to-end verification.
 
-## All six browser suites
+## All seven browser suites
 
 With Node.js installed:
 
@@ -60,7 +62,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run test:ui
 ```
 
-The lockfile pins Playwright Core 1.57.0. `test:ui` runs all six suites:
+The lockfile pins Playwright Core 1.57.0. `test:ui` runs all seven suites:
 
 | Suite | Runner | Checks |
 | --- | --- | ---: |
@@ -70,7 +72,8 @@ The lockfile pins Playwright Core 1.57.0. `test:ui` runs all six suites:
 | Phone diagnostics interface | `tools/test_diagnostics.cjs` | 9 |
 | Account interface | `tools/test_account_ui.cjs` | 17 |
 | Privacy, clock and accessibility regressions | `tools/test_privacy_timing.cjs` | 5 |
-| **Total** | **Six suites** | **68** |
+| Companion toolbox | `tools/test_companion_ui.cjs` | 10 |
+| **Total** | **Seven suites** | **78** |
 
 Run only account or diagnostic UI checks when resolving a specific regression:
 
@@ -78,6 +81,7 @@ Run only account or diagnostic UI checks when resolving a specific regression:
 npm run test:account
 npm run test:diagnostics
 npm run test:privacy-timing
+npm run test:companion
 ```
 
 Set `WISHKEEP_BROWSER` to the absolute path of an existing compatible Chromium/Chrome headless-shell executable when needed. Runners serve the packaged assets locally, use mobile viewports and a **mock native bridge**, and save screenshots plus JSON reports to `app/build/ui-tests` by default. Set `WISHKEEP_TEST_OUTPUT` to change that destination.
@@ -92,14 +96,14 @@ Browser checks cannot execute the real Android JavaScript bridge, official login
 ./gradlew :app:assembleDebug :app:lintDebug
 ```
 
-The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, relay and all six browser suites, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
+The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, companion, relay and all seven browser suites, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
 
 ```sh
 ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/build_preview.py
-python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.2.1-preview.apk
+python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.0-preview.apk
 ```
 
-That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.2.1 has **versionCode 5**; the preview filename is **`Wishkeep-v1.2.1-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
+That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.0 has **versionCode 6**; the preview filename is **`Wishkeep-v1.3.0-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
 
 ## Accessibility review
 

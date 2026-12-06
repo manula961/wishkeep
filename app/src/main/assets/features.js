@@ -735,4 +735,31 @@
   plannerDemo = Boolean(isDemo());
   if (native && typeof window.WishKeep.getPlannerState === 'function') { try { window.onNativePlannerState(window.WishKeep.getPlannerState()); } catch (_) { setPlanError('Could not read your saved enhancement plans.'); } }
   renderSavedPlans();
+  window.WishkeepPlanner = {
+    openEntity: function (nextKind, entityId) {
+      if (isDemo()) { toast('Exit Demo before starting a personal upgrade plan.'); return; }
+      var entries = nextKind === 'weapon' ? planner().meta.weapons : nextKind === 'character' ? planner().meta.characters : [];
+      if (!entries.some(function (entry) { return String(entry.id) === String(entityId); })) { toast('This entry is not available in the enhancement catalog.'); return; }
+      function open() {
+        newPlanDraft(); chooseKind(nextKind); $('planner-entity').value = String(entityId);
+        $('planner-entity').dispatchEvent(new Event('change', { bubbles: true })); ui.go('planner');
+      }
+      if (planDirty) ui.confirm('Start a new upgrade plan?', 'Your current unsaved plan will be replaced. Save it first if you want to keep these changes.', 'Start new plan', open);
+      else open();
+    },
+    addFarmMaterial: function (materialId) {
+      var material = farmCatalog().find(function (entry) { return String(entry.id) === String(materialId); });
+      if (material) addFarm(material); else toast('This material has no supported rotating domain reminder.');
+    }
+  };
+  window.WishkeepAssistant = {
+    prepareQuestion: function (question) {
+      if (isDemo()) { toast('Exit Demo before preparing a personal AI question.'); return; }
+      if (ai.busy || sendingQuestion) { toast('Wait for the current reply before preparing another question.'); return; }
+      if (typeof question !== 'string' || !question.trim() || question.length > 4000) return;
+      function prepare() { $('ai-question').value = question; attachedPlan = null; renderAi(); ui.go('assistant'); $('ai-question').focus(); }
+      if ($('ai-question').value.trim() || attachedPlan) ui.confirm('Replace your unsent question?', 'A team question will be prepared for you to review. Nothing is sent until you choose Send.', 'Prepare team question', prepare);
+      else prepare();
+    }
+  };
 })();

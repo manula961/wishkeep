@@ -1,10 +1,23 @@
-# Test Wishkeep 1.2.1 on your Android phone
+# Test Wishkeep 1.3.0 on your Android phone
+
+## Companion checks added in 1.3
+
+After the existing install, account and notification checks below, open **Today → More of your adventure**:
+
+1. Refresh My account and compare exploration/endgame/Diary results with the official account. Test an unavailable/private source and verify it stays unknown or retains its visibly timestamped previous reading. Diary income must not be mistaken for wallet balance.
+2. Save a team, personal task, date and guide note. Close/reopen the app and confirm encrypted persistence. Enter unfinished form text, switch into Demo, verify it is hidden, then exit Demo and check restoration.
+3. Export the companion backup. Change a saved entry, start import, then confirm the intended replacement. An invalid backup must retain the previous workspace. The companion file is separate from wish-history export.
+4. Add the home-screen widget through Checklist. Compare resin reading age, estimated count, selected domain materials and server reset. Check after launcher resize, app restart, reboot and a later successful account refresh. Android's periodic redraw does not guarantee minute-by-minute changes.
+5. Save a personal date, choose **Add to phone calendar**, and inspect the title, start/end times and notes before saving in the calendar app. Choose its alert there. A phone without a calendar app should show an availability message.
+6. Open an official map/check-in/community page. Any sign-in or reward claim is performed on that official service. Return and refresh the corresponding native status; opening the page alone must not mark a reward claimed.
+
+These are device acceptance steps, not claims that the tests have already run. Host fixtures cannot establish launcher behavior, real document-provider persistence, account permissions, or delivery under the phone manufacturer's battery restrictions.
 
 The phone must run the installed app for a real device result. **Giving permission in ChatGPT does not create a remote connection**, and host tests or a screenshot preview do not establish that this phone, official sign-in, or live account sync has passed.
 
 ## Install and run the local checks
 
-1. Download and open **`Wishkeep-v1.2.1-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
+1. Download and open **`Wishkeep-v1.3.0-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
 2. Open Wishkeep, exit Demo, and choose **Sync → Test this phone**.
 3. Tap **Run phone checks** and keep the app open until the operation finishes.
 4. Review every result. **Information**, **Not tested**, and errors are not passes.

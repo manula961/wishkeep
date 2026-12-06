@@ -50,11 +50,11 @@
     catch (error) { showToast('Could not start that action. Please try again.'); }
   }
   function go(page) {
-    if (['overview', 'history', 'planner', 'assistant', 'reminders', 'sync', 'diagnostics'].indexOf(page) < 0) return;
+    if (['overview', 'history', 'planner', 'assistant', 'reminders', 'sync', 'diagnostics', 'toolbox'].indexOf(page) < 0) return;
     var changed = activePage !== page;
     activePage = page;
-    ['overview', 'history', 'planner', 'assistant', 'reminders', 'sync', 'diagnostics'].forEach(function (name) { $('page-' + name).hidden = name !== page; });
-    document.querySelectorAll('.nav-item').forEach(function (button) { var active = button.dataset.page === page || page === 'reminders' && button.dataset.page === 'planner' || page === 'diagnostics' && button.dataset.page === 'sync'; button.classList.toggle('active', active); if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
+    ['overview', 'history', 'planner', 'assistant', 'reminders', 'sync', 'diagnostics', 'toolbox'].forEach(function (name) { $('page-' + name).hidden = name !== page; });
+    document.querySelectorAll('.nav-item').forEach(function (button) { var active = button.dataset.page === page || page === 'reminders' && button.dataset.page === 'planner' || page === 'diagnostics' && button.dataset.page === 'sync' || page === 'toolbox' && button.dataset.page === 'overview'; button.classList.toggle('active', active); if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current'); });
     if (page === 'history') renderHistory();
     if (changed) window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent('wishkeep:navigate', { detail: { page: page } }));

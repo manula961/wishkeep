@@ -1,4 +1,4 @@
-# Product comparison and Wishkeep 1.2.0
+# Product comparison and Wishkeep 1.3.0
 
 **Public sources checked: 6 December 2026.** This compares published capabilities and the implemented Wishkeep scope. It is not an independent security audit, a measured usability study, or proof that Wishkeep is better in every respect. No competitor account or live Wishkeep account was connected for this review.
 
@@ -13,7 +13,13 @@ The verified name is **ARCHON.MOE**, at [archon.moe](https://archon.moe/), likel
 
 Older retention wording on a tracker page is not used as proof of the game’s current record-retention policy. Published features and terms can change.
 
-## What changed in 1.2
+## What changed in 1.3
+
+Wishkeep now includes a seven-tab companion toolbox, 11 separate account-read sources, exploration/endgame/Diary/TCG views, account calendar/news/check-in previews, local teams, reusable tasks, guide/route notes, personal dates, encrypted workspace backups and a native status widget. Team/catalog actions connect to the existing upgrade planner and farming reminders; the team AI action prepares a question without sending it.
+
+The [HoYoLAB coverage matrix](HOYOLAB_COVERAGE.md) distinguishes native implementation from official links. Map datasets/pin sync, social posts/messages, deck sharing, character voices, campaign rewards and other games are not claimed as native features. Official service access is useful but is not feature parity. No measured claim that Wishkeep outperforms HoYoLAB is made.
+
+## Foundations added in 1.2
 
 | Addition | Practical benefit | Boundary |
 | --- | --- | --- |
@@ -28,7 +34,7 @@ The intended advantage is the number of steps needed to move from **an owned cha
 
 ## Limits that remain
 
-Wishkeep does not expose a complete exact inventory, all unequipped equipment, current spendable Primogem/Fate balances, or comprehensive quest/team/exploration state. Per-plan material results must not be represented as every owned stack. Optional wallet values are manual, and an unset wallet displays unavailable rather than a fabricated synced zero.
+Wishkeep does not expose a complete exact inventory, all unequipped equipment, current spendable Primogem/Fate balances, complete quest state or active in-game teams. Returned exploration and achievement summaries are available in 1.3, but do not establish object-by-object map completion. Per-plan material results must not be represented as every owned stack. Optional wallet values are manual, and an unset wallet displays unavailable rather than a fabricated synced zero.
 
 The account integration uses community-documented fixed service requests and first-party web sign-in; it is not a published OAuth integration or official endorsement. A UID is not authorization. A valid session is required, and the app cannot restore wishes that the service no longer returns.
 

@@ -12,6 +12,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.provider.CalendarContract;
 import android.provider.Settings;
 import android.view.View;
 import android.view.WindowInsets;
@@ -31,6 +32,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.charset.CodingErrorAction;
 import java.text.SimpleDateFormat;
 import java.util.Collections;
 import java.util.Date;
@@ -43,12 +46,15 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     private static final int EXPORT_REQUEST = 102;
     private static final int NOTIFICATION_REQUEST = 103;
     private static final int DIAGNOSTIC_EXPORT_REQUEST = 104;
+    private static final int COMPANION_IMPORT_REQUEST = 105;
+    private static final int COMPANION_EXPORT_REQUEST = 106;
     private WebView web;
     private SyncCoordinator coordinator;
     private AiController assistant;
     private ReminderController reminders;
     private PlannerVault plans;
     private JourneyVault journey;
+    private CompanionVault companion;
     private DiagnosticsController diagnostics;
     private AccountController account;
     private boolean loaded;
@@ -56,6 +62,10 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     private boolean showReminders;
     private boolean showDiagnostics;
     private String pendingDiagnosticReport;
+    private String companionPage;
+    private long pendingCompanionImportRevision = -1;
+    private boolean pendingCompanionExport;
+    private boolean pendingWidgetRefresh;
 
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -64,9 +74,16 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         reminders = ReminderController.get(this);
         plans = new PlannerVault(this);
         journey = JourneyVault.get(this);
+        companion = new CompanionVault(this);
         diagnostics = DiagnosticsController.get(this);
         account = AccountController.get(this);
-        if (savedInstanceState != null) pendingDiagnosticReport = savedInstanceState.getString("pending_diagnostic_report");
+        if (savedInstanceState != null) {
+            pendingDiagnosticReport = savedInstanceState.getString("pending_diagnostic_report");
+            pendingCompanionImportRevision = savedInstanceState.getLong("pending_companion_import_revision", -1);
+            pendingCompanionExport = savedInstanceState.getBoolean("pending_companion_export", false);
+            companionPage = savedInstanceState.getString("companion_page");
+            pendingWidgetRefresh = savedInstanceState.getBoolean("pending_widget_refresh", false);
+        }
         ReminderScheduler.restore(this);
         getWindow().setStatusBarColor(Color.rgb(248,245,237));
         getWindow().setNavigationBarColor(Color.rgb(248,245,237));
@@ -110,8 +127,8 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
                 String path = uri.getPath();
                 String mime;
                 if ("/index.html".equals(path)) mime = "text/html";
-                else if ("/app.css".equals(path) || "/features.css".equals(path) || "/journey.css".equals(path) || "/diagnostics.css".equals(path) || "/art-ui.css".equals(path) || "/journal.css".equals(path) || "/account.css".equals(path)) mime = "text/css";
-                else if ("/app.js".equals(path) || "/features.js".equals(path) || "/planner.js".equals(path) || "/planner-data.js".equals(path) || "/journey.js".equals(path) || "/diagnostics.js".equals(path) || "/art-data.js".equals(path) || "/art-ui.js".equals(path) || "/journal.js".equals(path) || "/account.js".equals(path)) mime = "text/javascript";
+                else if ("/app.css".equals(path) || "/features.css".equals(path) || "/journey.css".equals(path) || "/diagnostics.css".equals(path) || "/art-ui.css".equals(path) || "/journal.css".equals(path) || "/account.css".equals(path) || "/companion.css".equals(path)) mime = "text/css";
+                else if ("/app.js".equals(path) || "/features.js".equals(path) || "/planner.js".equals(path) || "/planner-data.js".equals(path) || "/journey.js".equals(path) || "/diagnostics.js".equals(path) || "/art-data.js".equals(path) || "/art-ui.js".equals(path) || "/journal.js".equals(path) || "/account.js".equals(path) || "/companion-logic.js".equals(path) || "/companion.js".equals(path)) mime = "text/javascript";
                 else if (path != null && path.matches("/art/(characters|weapons)/[a-z0-9_-]{1,100}\\.png")) mime = "image/png";
                 else if (path != null && path.matches("/art/(characters|weapons)/[a-z0-9_-]{1,100}\\.webp")) mime = "image/webp";
                 else return blocked();
@@ -137,6 +154,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
                 deliverSharedUrl();
                 deliverReminderPage();
                 deliverDiagnosticsPage();
+                deliverCompanionPage();
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
@@ -154,6 +172,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         receiveSharedUrl(getIntent());
         receiveReminderIntent(getIntent());
         receiveDiagnosticsIntent(getIntent());
+        receiveCompanionIntent(getIntent());
         web.loadUrl(ORIGIN + "/index.html");
     }
     private WebResourceResponse blocked() {
@@ -168,7 +187,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         reminders.refresh();
         diagnostics.observe(this);
         account.observe(this);
-        account.refreshIfDue();
+        if (!refreshAccountFromWidget()) account.refreshIfDue();
         if (web != null) web.onResume();
     }
     @Override protected void onPause() {
@@ -200,13 +219,47 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         receiveSharedUrl(intent);
         receiveReminderIntent(intent);
         receiveDiagnosticsIntent(intent);
+        receiveCompanionIntent(intent);
         deliverSharedUrl();
         deliverReminderPage();
         deliverDiagnosticsPage();
+        deliverCompanionPage();
+        refreshAccountFromWidget();
     }
     @Override protected void onSaveInstanceState(Bundle savedState) {
         super.onSaveInstanceState(savedState);
         if (pendingDiagnosticReport != null) savedState.putString("pending_diagnostic_report", pendingDiagnosticReport);
+        savedState.putLong("pending_companion_import_revision", pendingCompanionImportRevision);
+        savedState.putBoolean("pending_companion_export", pendingCompanionExport);
+        if (companionPage != null) savedState.putString("companion_page", companionPage);
+        savedState.putBoolean("pending_widget_refresh", pendingWidgetRefresh);
+    }
+    private void receiveCompanionIntent(Intent intent) {
+        if (intent == null) return;
+        String page = intent.getStringExtra("wishkeep_page");
+        if ("toolbox".equals(page) || "overview".equals(page)) {
+            companionPage = page;
+            intent.removeExtra("wishkeep_page");
+        }
+        if (intent.getBooleanExtra("wishkeep_widget_refresh", false)) {
+            pendingWidgetRefresh = true;
+            intent.removeExtra("wishkeep_widget_refresh");
+        }
+    }
+    private boolean refreshAccountFromWidget() {
+        if (!pendingWidgetRefresh) return false;
+        if (account.isReadyForHistory()) {
+            pendingWidgetRefresh = false;
+            account.refresh();
+        }
+        return true;
+    }
+    private void deliverCompanionPage() {
+        if (!loaded || companionPage == null) return;
+        // Only these fixed local routes can be selected by a widget intent.
+        if ("toolbox".equals(companionPage)) evaluate("window.WishkeepUI && window.WishkeepUI.go('toolbox');");
+        else if ("overview".equals(companionPage)) evaluate("window.WishkeepUI && window.WishkeepUI.go('overview');");
+        companionPage = null;
     }
     private void receiveDiagnosticsIntent(Intent intent) {
         if (intent == null) return;
@@ -270,6 +323,22 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     }
     @Override public void onAccountState(String state) {
         evaluate("window.onNativeAccountState && window.onNativeAccountState(JSON.parse(" + JSONObject.quote(state) + "));");
+        refreshAccountFromWidget();
+    }
+    private void onCompanionState(String state, boolean imported) {
+        evaluate("window.onNativeCompanionState && window.onNativeCompanionState(JSON.parse(" + JSONObject.quote(state) + "));");
+        String error;
+        try { error = new JSONObject(state).optString("error", ""); }
+        catch (Exception invalid) { error = "The companion action could not be completed."; }
+        if (!error.isEmpty()) companionToast(error);
+        else if (imported) companionToast("Companion workspace imported. Review your teams, tasks, bookmarks, and events.");
+    }
+    private void companionToast(String message) {
+        runOnUiThread(() -> Toast.makeText(getApplicationContext(), message, Toast.LENGTH_LONG).show());
+    }
+    private void companionFileError(String message) {
+        try { onCompanionState(new JSONObject(companion.state()).put("error", message).toString(), false); }
+        catch (Exception ignored) { companionToast(message); }
     }
     @Override public void onBackPressed() {
         if (!loaded || web == null) { super.onBackPressed(); return; }
@@ -333,6 +402,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, AccountLoginActivity.class)));
         }
         @JavascriptInterface public void refreshAccount() { account.refresh(); }
+        @JavascriptInterface public void refreshChronicle(String source, int month) { account.refreshChronicle(source, month); }
         @JavascriptInterface public void cancelAccountSync() { account.cancel(); }
         @JavascriptInterface public void disconnectAccount() { account.disconnect(); }
         @JavascriptInterface public void selectAccountRole(String uid, String region) { account.selectRole(uid, region); }
@@ -373,6 +443,70 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
             String result = journey.save(state);
             evaluate("window.onNativeJourneyState && window.onNativeJourneyState(JSON.parse(" + JSONObject.quote(result) + "));");
         }
+        @JavascriptInterface public String getCompanionState() { return companion.state(); }
+        @JavascriptInterface public void saveCompanionState(String state) {
+            onCompanionState(companion.save(state), false);
+        }
+        @JavascriptInterface public void importCompanionFile() {
+            final long revision;
+            try { revision = companion.revision(); }
+            catch (Exception locked) { companionToast("Your saved companion workspace could not be unlocked. Reopen Wishkeep before importing."); return; }
+            runOnUiThread(() -> {
+                if (pendingCompanionImportRevision >= 0 || pendingCompanionExport) {
+                    companionToast("Finish the open companion file picker first."); return;
+                }
+                pendingCompanionImportRevision = revision;
+                Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*").addCategory(Intent.CATEGORY_OPENABLE);
+                pick.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json", "text/plain", "application/octet-stream"});
+                try { startActivityForResult(pick, COMPANION_IMPORT_REQUEST); }
+                catch (RuntimeException unavailable) {
+                    pendingCompanionImportRevision = -1;
+                    companionToast("No document picker is available on this device.");
+                }
+            });
+        }
+        @JavascriptInterface public void exportCompanionFile() {
+            runOnUiThread(() -> {
+                if (pendingCompanionImportRevision >= 0 || pendingCompanionExport) {
+                    companionToast("Finish the open companion file picker first."); return;
+                }
+                pendingCompanionExport = true;
+                String date = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+                Intent save = new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").addCategory(Intent.CATEGORY_OPENABLE);
+                save.putExtra(Intent.EXTRA_TITLE, "Wishkeep-companion-" + date + ".json");
+                try { startActivityForResult(save, COMPANION_EXPORT_REQUEST); }
+                catch (RuntimeException unavailable) {
+                    pendingCompanionExport = false;
+                    companionToast("No document picker is available on this device.");
+                }
+            });
+        }
+        @JavascriptInterface public void requestCompanionWidget() {
+            runOnUiThread(() -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= 26 && CompanionWidgetProvider.requestPin(MainActivity.this)) {
+                        companionToast("Confirm the Wishkeep widget in your launcher when prompted.");
+                    } else companionToast("Your launcher does not support pinning widgets here. Try adding Wishkeep from its widget list.");
+                } catch (RuntimeException unavailable) {
+                    companionToast("The widget prompt could not be opened. Try your launcher's widget list.");
+                }
+            });
+        }
+        @JavascriptInterface public void addCompanionCalendarEvent(String title, long startAt, long endAt, String notes) {
+            final JSONObject entry;
+            try { entry = CompanionProtocol.calendarEntry(title, startAt, endAt, notes); }
+            catch (Exception invalid) { companionToast("Check the event title and start/end dates before opening your calendar."); return; }
+            runOnUiThread(() -> {
+                Intent add = new Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI)
+                    .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, entry.optLong("startAt"))
+                    .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, entry.optLong("endAt"))
+                    .putExtra(CalendarContract.Events.TITLE, entry.optString("title"))
+                    .putExtra(CalendarContract.Events.DESCRIPTION, entry.optString("notes"));
+                try { startActivity(add); }
+                catch (ActivityNotFoundException unavailable) { companionToast("Install a calendar app to review and save this event with a reminder."); }
+                catch (RuntimeException unavailable) { companionToast("Your calendar could not be opened. Keep the event in your Wishkeep calendar and try again."); }
+            });
+        }
         @JavascriptInterface public void saveAiSettings(String endpoint, String token) { assistant.saveSettings(endpoint, token); }
         @JavascriptInterface public void sendAiMessage(String question, String context) { assistant.send(question, context); }
         @JavascriptInterface public void clearAiChat() { assistant.clearChat(); }
@@ -388,12 +522,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         @JavascriptInterface public void requestReminderPermission() { requestNotifications(true); }
         @JavascriptInterface public void openSource(String address) {
             try {
-                if (address == null || address.length() > 2048) throw new IllegalArgumentException();
-                java.net.URI uri = new java.net.URI(address);
-                String lower = address.toLowerCase(Locale.ROOT);
-                if (!"https".equalsIgnoreCase(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null
-                    || lower.contains("authkey") || lower.contains("access_token") || lower.contains("api_key")) throw new IllegalArgumentException();
-                openExternal(uri.toASCIIString());
+                openExternal(CompanionProtocol.safeUrl(address));
             } catch (Exception ignored) { onError("This source link cannot be opened safely."); }
         }
         @JavascriptInterface public void sync() { if (accountReadyForHistory()) coordinator.sync(null, false, null); }
@@ -438,6 +567,53 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     }
     @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == COMPANION_IMPORT_REQUEST) {
+            final long revision = pendingCompanionImportRevision;
+            pendingCompanionImportRevision = -1;
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
+            if (revision < 0) { companionToast("Reopen the companion import from Wishkeep before choosing a backup."); return; }
+            final Uri source = data.getData();
+            new Thread(() -> {
+                try {
+                    if (!"content".equals(source.getScheme())) throw new IllegalArgumentException();
+                    try (InputStream input = getContentResolver().openInputStream(source)) {
+                        if (input == null) throw new IllegalArgumentException();
+                        ByteArrayOutputStream output = new ByteArrayOutputStream();
+                        byte[] buffer = new byte[8192];
+                        int count;
+                        while ((count = input.read(buffer)) != -1) {
+                            if (output.size() + count > CompanionProtocol.MAX_IMPORT_BYTES) {
+                                companionFileError("This companion backup exceeds 1 MiB. Choose a smaller Wishkeep companion backup."); return;
+                            }
+                            output.write(buffer, 0, count);
+                        }
+                        String json = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                            .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(output.toByteArray())).toString();
+                        onCompanionState(companion.importBackup(json, revision), true);
+                    }
+                } catch (Exception invalid) { companionFileError("This companion backup could not be read. Choose a valid UTF-8 JSON backup; your saved workspace was kept."); }
+            }, "wishkeep-companion-import").start();
+            return;
+        }
+        if (requestCode == COMPANION_EXPORT_REQUEST) {
+            boolean expected = pendingCompanionExport;
+            pendingCompanionExport = false;
+            if (!expected || resultCode != RESULT_OK || data == null || data.getData() == null) return;
+            final Uri destination = data.getData();
+            new Thread(() -> {
+                try {
+                    if (!"content".equals(destination.getScheme())) throw new IllegalArgumentException();
+                    String backup = companion.exportBackup();
+                    try (OutputStream output = getContentResolver().openOutputStream(destination, "wt")) {
+                        if (output == null) throw new IllegalArgumentException();
+                        output.write(backup.getBytes(StandardCharsets.UTF_8));
+                        output.flush();
+                    }
+                    companionToast("Companion backup saved. It contains your personal workspace, separate from wish history and account access.");
+                } catch (Exception unavailable) { companionToast("The companion backup could not be saved. Choose another destination and try again."); }
+            }, "wishkeep-companion-export").start();
+            return;
+        }
         if (requestCode == DIAGNOSTIC_EXPORT_REQUEST) {
             String report = pendingDiagnosticReport;
             pendingDiagnosticReport = null;

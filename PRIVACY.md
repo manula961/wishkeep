@@ -1,6 +1,6 @@
 # Wishkeep privacy notes
 
-Version 1.2.1 · 6 December 2026
+Version 1.3.0 · 6 December 2026
 
 Wishkeep keeps its wish archive and planning data on the Android device. It has no Wishkeep service account, advertising, analytics backend, or automatic cloud archive backup. Optional HoYoLAB linking reads the owner’s supported account data directly from the service. Optional Ask AI sends a request to a separately configured private HTTPS relay only when the player sends a question.
 
@@ -25,6 +25,8 @@ WebView cookies and web storage are cleared on normal login-screen destruction a
 | Account plan and selected talent details | In-memory results for the current account request. The selected plan’s shortages are not a persistent full inventory export. |
 | Wish budget | Explicitly entered manual Primogem and Fate balances. The account connection does not obtain current wallet balances. |
 | AI connection and chat | A separate encrypted vault for relay URL/token and up to 20 saved messages. The provider key belongs on the server. |
+| Chronicle sources | Normalized progress, exploration, endgame, TCG, diary, calendar, announcement/event and check-in snapshots in the encrypted account vault; each retains its own timestamp/status. |
+| Companion workspace | Separate AES-GCM/Keystore vault for saved teams, personal tasks, bookmarks, dates and notes. Revision checks prevent stale replacement. |
 
 Connecting an account does not turn local plans or wallet values into verified account inventory. A per-plan result reports required and still-needed quantities only when the service explicitly confirms that account material data is included. Credited resources may include craftable lower-tier materials. An **Enough** result establishes sufficiency for that plan without exposing a complete or exact bag stack.
 
@@ -35,7 +37,10 @@ Native account and wish requests use fixed HTTPS endpoints, bounded responses, a
 | Host | Purpose |
 | --- | --- |
 | `api-os-takumi.mihoyo.com` | Verify the game roles belonging to the linked session |
-| `sg-public-api.hoyolab.com` | Read daily notes, owned-character/equipment data, calculator account levels, and selected-plan material shortages |
+| `sg-public-api.hoyolab.com` | Read daily notes, roster, calculator data, exploration, endgame, TCG and account calendar |
+| `sg-hk4e-api.hoyolab.com` | Read Traveler's Diary and official check-in status/reward calendar; no reward claim request |
+| `sg-hk4e-api.hoyoverse.com` | Read the official Genshin announcement list with the verified game role |
+| `bbs-api-os.hoyolab.com` | Read a bounded first page of official web/community event listings |
 | `api-account-os.hoyoverse.com` | Request temporary wish authorization when the stronger session credential is available |
 | `public-operation-hk4e-sg.hoyoverse.com` | Retrieve the game-published wish archive |
 
@@ -62,6 +67,12 @@ While Demo is active, personal AI messages, the unsent question draft, and conne
 The report contains allowlisted device/app/WebView versions, viewport dimensions, check results, timestamps, notification and battery-setting status, and explicit test-notification acknowledgment. It excludes UID, wish records, account cookies, history URLs, AI tokens/messages, Android serial numbers, and raw exception text. It is stored locally. Copy and Save are explicit clipboard/file-picker actions, not uploads. Ordinary enabled account/history refresh can still occur independently of the local diagnostic. [Phone test guide](docs/PHONE_TEST.md)
 
 A UIGF export contains personal game information—UID, wishes, and timestamps—but no account session or history credential. It does not back up chat, account snapshots, plans, wallet readings, or reminder settings. A destination selected through a cloud-drive file picker is managed by that provider. Android app backup/data transfer is disabled. **Uninstalling the app or clearing its Android storage removes local data and credentials.**
+
+The separate **companion backup** includes saved teams, personal tasks, dates, bookmarks and all user-written notes. It does not automatically add account sessions, snapshots, wish history, AI conversation or reminder settings. Public-link validation rejects common credential/account query parameters, but users remain responsible for any private information they enter into notes. Import validates the entire bounded file and checks the revision captured before the picker opened; a newer saved workspace is not silently overwritten.
+
+The home-screen widget reads local reminder data and displays resin estimates, reading age, selected available materials and the next reset. It omits UID, nickname and credentials. Android controls its periodic redraw; its explicit Refresh button opens Wishkeep and uses the normal account refresh path. **Add to phone calendar** passes the selected title, dates and notes to an installed calendar app for review. It does not silently save events or request calendar read/write permission. Opening a bookmarked URL passes that address to the system browser; no account headers or app vault session are forwarded.
+
+Demo also hides personal companion entries, unfinished form drafts and account source errors. Demo edits stay in a temporary workspace, and native save/import/export, calendar, widget and external-service actions are blocked. A team AI button prepares only the chosen character names and a question; it does not send anything until the player presses Send.
 
 ## Permissions and controls
 

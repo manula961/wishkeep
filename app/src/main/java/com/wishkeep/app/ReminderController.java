@@ -444,6 +444,7 @@ public final class ReminderController {
     private void publish() {
         final String snapshot = state();
         main.post(() -> { for (Observer observer : observers) notifyObserver(observer, snapshot); });
+        CompanionWidgetProvider.refreshAll(context);
     }
 
     private static void notifyObserver(Observer observer, String snapshot) {

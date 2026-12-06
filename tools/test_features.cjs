@@ -8,7 +8,7 @@ const { chromium } = require('playwright-core');
   const assets = path.resolve(__dirname, '../app/src/main/assets');
   const out = path.resolve(process.env.WISHKEEP_TEST_OUTPUT || path.join(__dirname, '../app/build/ui-tests'));
   fs.mkdirSync(out, { recursive: true });
-  const allow = ['index.html','app.css','app.js','features.css','features.js','planner.js','planner-data.js','journey.js','journey.css','diagnostics.js','diagnostics.css','art-data.js','art-ui.js','art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js'];
+  const allow = ['index.html', 'companion.js', 'companion-logic.js', 'companion.css','app.css','app.js','features.css','features.js','planner.js','planner-data.js','journey.js','journey.css','diagnostics.js','diagnostics.css','art-data.js','art-ui.js','art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js'];
   const server = http.createServer((req,res) => {
     const filename = req.url === '/' ? 'index.html' : req.url.slice(1);
     if (!allow.includes(filename) && !/^art\/(characters|weapons)\/[A-Za-z0-9_-]+\.(png|webp)$/.test(filename)) { res.writeHead(404); res.end(); return; }

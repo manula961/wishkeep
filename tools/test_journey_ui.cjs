@@ -12,7 +12,7 @@ const arithmetic=require('./test_journey.cjs');
   const assets=path.resolve(__dirname,'../app/src/main/assets');
   const out=path.resolve(process.env.WISHKEEP_TEST_OUTPUT||path.join(__dirname,'../app/build/journey-tests'));
   fs.mkdirSync(out,{recursive:true});
-  const allowed=new Set(['index.html','app.css','app.js','features.css','features.js','planner.js','planner-data.js','journey.js','journey.css','diagnostics.js','diagnostics.css','art-data.js','art-ui.js','art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js']);
+  const allowed=new Set(['index.html', 'companion.js', 'companion-logic.js', 'companion.css','app.css','app.js','features.css','features.js','planner.js','planner-data.js','journey.js','journey.css','diagnostics.js','diagnostics.css','art-data.js','art-ui.js','art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js']);
   const server=http.createServer((req,res)=>{
     const name=req.url==='/'?'index.html':req.url.slice(1);
     if(!allowed.has(name)&&!/^art\/(characters|weapons)\/[A-Za-z0-9_-]+\.(png|webp)$/.test(name)){res.writeHead(404);res.end();return;}

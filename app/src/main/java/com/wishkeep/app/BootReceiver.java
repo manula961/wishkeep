@@ -9,5 +9,6 @@ public final class BootReceiver extends BroadcastReceiver {
         SyncScheduler.update(context, new WishRepository(context.getApplicationContext()));
         ReminderScheduler.restore(context);
         AccountController.get(context.getApplicationContext());
+        CompanionWidgetProvider.refreshAll(context);
     }
 }

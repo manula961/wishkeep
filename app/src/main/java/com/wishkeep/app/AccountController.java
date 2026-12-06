@@ -30,10 +30,10 @@ public final class AccountController {
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
     private final Set<Observer> observers = new CopyOnWriteArraySet<>();
     private String cookies = "", pendingCookies = "", error = "", status = "disconnected", ownedWishHash = "", pendingWishHash = "";
-    private JSONObject role, notes, accountPlan, characterDetail, sections;
+    private JSONObject role, notes, accountPlan, characterDetail, sections, chronicle = ChronicleProtocol.empty();
     private JSONArray roles = new JSONArray(), offeredRoles = new JSONArray(), characters = new JSONArray(), calculator = new JSONArray();
     private boolean loaded, busy, refreshOnLoad, autoSync = true;
-    private long generation, wishGeneration, wishStartedByGeneration, lastAttempt, lastSync, lastDeep, lastPlanAttempt, lastDetailAttempt;
+    private long generation, wishGeneration, wishStartedByGeneration, lastAttempt, lastSync, lastDeep, lastPlanAttempt, lastDetailAttempt, lastChronicleAttempt;
     private AccountClient activeClient;
     private Future<?> activeFuture;
     private SyncCoordinator.Task wishTask;
@@ -72,6 +72,8 @@ public final class AccountController {
                         calculator = data.optJSONArray("calculator"); if (calculator == null) calculator = new JSONArray();
                         if (calculator.length() > 400) throw AccountProtocol.invalid();
                         notes = data.optJSONObject("notes"); sections = data.optJSONObject("sections"); if (sections == null) sections = emptySections();
+                        try { chronicle = ChronicleProtocol.restore(data.optJSONObject("chronicle")); }
+                        catch (Exception unsupportedCache) { chronicle = ChronicleProtocol.empty(); }
                         lastSync = Math.max(0, data.optLong("lastSync")); lastDeep = Math.max(0, data.optLong("lastDeep"));
                         lastAttempt = Math.max(0, data.optLong("lastAttempt")); autoSync = data.optBoolean("autoSync", true);
                         ownedWishHash = hashOrEmpty(data.optString("ownedWishHash")); pendingWishHash = hashOrEmpty(data.optString("pendingWishHash"));
@@ -82,7 +84,7 @@ public final class AccountController {
                 }
             } catch (Exception failure) {
                 synchronized (lock) { if (loadGeneration == generation) {
-                    cookies = ""; role = null; roles = new JSONArray(); characters = new JSONArray(); calculator = new JSONArray(); notes = null;
+                    cookies = ""; role = null; roles = new JSONArray(); characters = new JSONArray(); calculator = new JSONArray(); notes = null; chronicle = ChronicleProtocol.empty();
                     status = "error"; error = "Saved account data could not be restored or does not match the wish archive. Reconnect HoYoLAB to continue.";
                 } }
             } finally {
@@ -111,7 +113,7 @@ public final class AccountController {
                     .put("roles", pendingCookies.isEmpty() ? roles : offeredRoles).put("role", role == null ? JSONObject.NULL : role)
                     .put("lastAttempt", lastAttempt).put("lastSync", lastSync).put("hasWishAccess", AccountProtocol.hasWishAccess(cookies))
                     .put("wishBusy", wishTask != null).put("sections", sections).put("notes", notes == null ? JSONObject.NULL : notes)
-                    .put("characters", characters).put("inventory", JSONObject.NULL)
+                    .put("characters", characters).put("chronicle", chronicle).put("inventory", JSONObject.NULL)
                     .put("accountPlan", accountPlan == null ? JSONObject.NULL : accountPlan)
                     .put("characterDetail", characterDetail == null ? JSONObject.NULL : characterDetail).toString();
             } catch (Exception ignored) { return "{\"configured\":false,\"busy\":false,\"status\":\"error\",\"error\":\"Account data is unavailable.\",\"roles\":[],\"characters\":[]}"; }
@@ -161,6 +163,7 @@ public final class AccountController {
                 generation++; busy = false; status = configuredLocked() ? "partial" : "error";
                 error = "The account check took too long. Previously saved data remains available.";
                 client = activeClient; future = activeFuture; activeClient = null; activeFuture = null;
+                clearChronicleBusyLocked();
                 if (accountPlan != null && accountPlan.optBoolean("busy")) try {
                     accountPlan.put("busy", false).put("status", "error").put("error", error);
                 } catch (Exception ignored) { }
@@ -196,7 +199,7 @@ public final class AccountController {
                 }
             } finally {
                 deadline.cancel(false); if (client != null) client.cancel();
-                synchronized (lock) { if (token == generation) { busy = false; activeClient = null; activeFuture = null; } }
+                synchronized (lock) { if (token == generation) { busy = false; activeClient = null; activeFuture = null; clearChronicleBusyLocked(); } }
                 Thread.interrupted(); publish(); effects(); updateSchedule(); finishCompletion.run();
             }
         });
@@ -256,9 +259,9 @@ public final class AccountController {
                 JSONObject record = storedLocked();
                 record.put("cookies", candidate).put("role", chosen).put("roles", found).put("status", "ready");
                 if (!same) record.put("notes", JSONObject.NULL).put("characters", new JSONArray()).put("calculator", new JSONArray())
-                    .put("sections", emptySections()).put("lastSync", 0).put("lastDeep", 0).put("ownedWishHash", "").put("pendingWishHash", "");
+                    .put("sections", emptySections()).put("chronicle", ChronicleProtocol.empty()).put("lastSync", 0).put("lastDeep", 0).put("ownedWishHash", "").put("pendingWishHash", "");
                 vault.write(record.toString());
-                if (!same) { notes = null; characters = new JSONArray(); calculator = new JSONArray(); sections = emptySections(); lastSync = 0; lastDeep = 0; ownedWishHash = ""; pendingWishHash = ""; }
+                if (!same) { notes = null; characters = new JSONArray(); calculator = new JSONArray(); sections = emptySections(); chronicle = ChronicleProtocol.empty(); lastSync = 0; lastDeep = 0; lastChronicleAttempt = 0; ownedWishHash = ""; pendingWishHash = ""; }
                 cookies = candidate; role = new JSONObject(chosen.toString()); roles = new JSONArray(found.toString());
                 pendingCookies = ""; offeredRoles = new JSONArray(); status = "ready"; error = ""; accountPlan = null; characterDetail = null;
                 bindingCommitted = true;
@@ -290,7 +293,7 @@ public final class AccountController {
         final JSONObject selected;
         synchronized (lock) { if (token != generation) return; selected = new JSONObject(role.toString()); lastAttempt = System.currentTimeMillis(); }
         AccountProtocol.checkArchive(new WishRepository(context).accountUid(), selected.getString("uid"));
-        boolean any = false, failed = false, expired = false;
+        boolean any = false, failed = false, expired = false, optionalExpired = false;
         try {
             JSONObject fresh = client.notes(selected); current(token);
             synchronized (lock) { if (token != generation) return; notes = fresh; sectionLocked("notes", "available", System.currentTimeMillis(), "Resin and daily activity returned by HoYoLAB."); lastSync = System.currentTimeMillis(); persistLocked(); }
@@ -318,6 +321,25 @@ public final class AccountController {
             } catch (InterruptedException interrupted) { throw interrupted; }
             catch (Exception failure) { failed = true; expired |= stageFailure(token, "calculator", failure); }
         }
+        // Existing wish access gets an opportunity before optional companion sources consume the bounded request budget.
+        if (!expired) refreshWishes(token, client, selected, background);
+        // Each companion source has its own hourly clock: a roster refresh must not postpone a later source
+        // just because its last attempt happened a few seconds after the previous roster refresh.
+        if (!expired) {
+            for (String source : ChronicleProtocol.SOURCES) {
+                current(token);
+                synchronized (lock) {
+                    JSONObject previous = chronicle.optJSONObject(source);
+                    if (background && previous != null && !AccountProtocol.intervalElapsed(System.currentTimeMillis(), previous.optLong("attemptedAt"), DEEP_INTERVAL)) continue;
+                }
+                optionalExpired |= refreshChronicleSource(token, client, selected, source, AccountClient.serverMonth(selected));
+                synchronized (lock) {
+                    JSONObject result = chronicle.optJSONObject(source);
+                    boolean available = result != null && "available".equals(result.optString("status"));
+                    any |= available; failed |= !available;
+                }
+            }
+        }
         current(token);
         synchronized (lock) {
             if (token != generation) return;
@@ -325,13 +347,87 @@ public final class AccountController {
                 JSONObject previous = sections.optJSONObject(name);
                 if (previous == null || !"available".equals(previous.optString("status"))) failed = true;
             }
+            for (String name : ChronicleProtocol.SOURCES) {
+                JSONObject previous = chronicle.optJSONObject(name);
+                if (previous != null && previous.optLong("attemptedAt") > 0 && !"available".equals(previous.optString("status"))) failed = true;
+                if (previous != null && "expired".equals(previous.optString("status"))) optionalExpired = true;
+            }
             status = expired ? "expired" : failed ? "partial" : "ready";
             error = expired ? "Your account session needs a new sign-in. Saved data is retained with its original timestamp."
+                : optionalExpired ? "Some HoYoLAB sources rejected this sign-in. Other account readings can still refresh. Reconnect if those sources remain unavailable."
                 : failed ? "Some account data could not be refreshed. Check the individual source statuses." : "";
             if (any) lastSync = System.currentTimeMillis(); persistLocked();
         }
         publish(); effects();
-        if (!expired) refreshWishes(token, client, selected, background);
+    }
+    private void clearChronicleBusyLocked() {
+        try { for (String key : ChronicleProtocol.SOURCES) { JSONObject source = chronicle.optJSONObject(key); if (source != null) source.put("busy", false); } }
+        catch (Exception ignored) { }
+    }
+    /** Refresh one fixed read source; the caller cannot replace the linked UID or supply an endpoint. */
+    public void refreshChronicle(String source, int month) {
+        final String session; final JSONObject selected; final int chosenMonth;
+        try {
+            if (!ChronicleProtocol.validSource(source) || month < 0 || month > 12 || (!"diary".equals(source) && month != 0)) throw AccountProtocol.invalid();
+            synchronized (lock) {
+                if (!configuredLocked()) throw new AccountProtocol.Problem("blocked", "Connect HoYoLAB to read this account source.");
+                if (!loaded || busy) throw new AccountProtocol.Problem("blocked", "Wait for the account refresh to finish.");
+                long now = System.currentTimeMillis(); JSONObject previous = chronicle.optJSONObject(source);
+                if (!AccountProtocol.intervalElapsed(now, lastChronicleAttempt, 5000)
+                    || (previous != null && !AccountProtocol.intervalElapsed(now, previous.optLong("attemptedAt"), 30000)))
+                    throw new AccountProtocol.Problem("blocked", "Wait a few seconds before refreshing this source again.");
+                session = cookies; selected = new JSONObject(role.toString()); lastChronicleAttempt = now;
+                chosenMonth = month == 0 ? AccountClient.serverMonth(selected) : month;
+            }
+        } catch (Exception failure) { fail(failure, "This account source could not be selected."); return; }
+        launch(session, (token, client) -> {
+            AccountProtocol.checkArchive(new WishRepository(context).accountUid(), selected.getString("uid"));
+            boolean expired = refreshChronicleSource(token, client, selected, source, chosenMonth);
+            synchronized (lock) {
+                if (token != generation) return;
+                JSONObject result = chronicle.getJSONObject(source);
+                status = ChronicleProtocol.optionalAccountStatus(status, result.optString("status"));
+                if (expired) error = "This source rejected the HoYoLAB sign-in. Other account readings can still refresh. Reconnect if it remains unavailable.";
+                else if (!"available".equals(result.optString("status"))) error = result.optString("message");
+                persistLocked();
+            }
+        }, null);
+    }
+    private boolean refreshChronicleSource(long token, AccountClient client, JSONObject selected, String source, int month) throws Exception {
+        synchronized (lock) {
+            if (token != generation) throw new InterruptedException();
+            JSONObject previous = chronicle.getJSONObject(source);
+            previous.put("busy", true).put("attemptedAt", System.currentTimeMillis());
+        }
+        publish();
+        try {
+            JSONObject fresh = client.chronicle(selected, source, month); current(token);
+            synchronized (lock) {
+                if (token != generation) throw new InterruptedException();
+                long now = System.currentTimeMillis();
+                JSONObject updated = new JSONObject(chronicle.toString()).put(source,
+                    ChronicleProtocol.source("available", now, "Read from the official HoYoLAB service.", fresh).put("attemptedAt", now));
+                String record = storedLocked().put("chronicle", updated).toString();
+                if (record.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 4 * 1024 * 1024)
+                    throw new AccountProtocol.Problem("error", "This source does not fit in the private account snapshot. Its previous reading has been retained.");
+                // Persist the complete candidate before committing new account data in memory.
+                // AccountVault has the same byte ceiling and performs one atomic encrypted write.
+                vault.write(record); chronicle = updated;
+            }
+            publish(); return false;
+        } catch (InterruptedException interrupted) { throw interrupted; }
+        catch (Exception failure) {
+            String code = failure instanceof AccountProtocol.Problem ? ((AccountProtocol.Problem)failure).status : "error";
+            synchronized (lock) {
+                if (token != generation) throw new InterruptedException();
+                JSONObject previous = chronicle.getJSONObject(source);
+                chronicle.put(source, ChronicleProtocol.retainedFailure(previous, code,
+                    "expired".equals(code) ? "HoYoLAB rejected the sign-in for this source. Other account readings can still refresh. Reconnect if this source remains unavailable."
+                    : safe(failure, "This source could not be refreshed. Any previous reading is retained with its original timestamp."), System.currentTimeMillis()));
+                persistLocked();
+            }
+            publish(); return "expired".equals(code);
+        }
     }
     private boolean stageFailure(long token, String name, Exception failure) throws Exception {
         String code = failure instanceof AccountProtocol.Problem ? ((AccountProtocol.Problem) failure).status : "error";
@@ -506,6 +602,7 @@ public final class AccountController {
             if (own != null || expected == 0) { wishTask = null; wishGeneration++; }
             pendingCookies = ""; offeredRoles = new JSONArray(); status = configuredLocked() ? "ready" : "disconnected";
             error = background ? "" : "Account operation canceled. Completed snapshots remain saved.";
+            clearChronicleBusyLocked();
             if (accountPlan != null && accountPlan.optBoolean("busy")) try { accountPlan.put("busy", false).put("status", "not_synced").put("error", "Account material check canceled."); } catch (Exception ignored) { }
             if (characterDetail != null && characterDetail.optBoolean("busy")) try { characterDetail.put("busy", false).put("status", "not_synced").put("error", "Account detail check canceled."); } catch (Exception ignored) { }
         }
@@ -520,8 +617,8 @@ public final class AccountController {
                 linkedUid = role == null ? "" : role.optString("uid"); disconnectGeneration = ++generation;
                 client = activeClient; activeClient = null; future = activeFuture; activeFuture = null; own = wishTask; wishTask = null; wishGeneration++;
                 cookies = ""; pendingCookies = ""; role = null; roles = new JSONArray(); offeredRoles = new JSONArray(); notes = null;
-                characters = new JSONArray(); calculator = new JSONArray(); accountPlan = null; characterDetail = null; sections = emptySections();
-                ownedWishHash = ""; pendingWishHash = ""; lastAttempt = 0; lastSync = 0; lastDeep = 0; error = ""; status = "disconnected"; busy = false;
+                characters = new JSONArray(); calculator = new JSONArray(); accountPlan = null; characterDetail = null; sections = emptySections(); chronicle = ChronicleProtocol.empty();
+                ownedWishHash = ""; pendingWishHash = ""; lastAttempt = 0; lastSync = 0; lastDeep = 0; lastChronicleAttempt = 0; error = ""; status = "disconnected"; busy = false;
                 // Gate manual history actions until the linked-identity lock has been released.
                 loaded = false;
             }
@@ -544,7 +641,7 @@ public final class AccountController {
     }
     private JSONObject storedLocked() throws Exception {
         return new JSONObject().put("version", 1).put("cookies", cookies).put("role", role == null ? JSONObject.NULL : role).put("roles", roles)
-            .put("notes", notes == null ? JSONObject.NULL : notes).put("characters", characters).put("calculator", calculator).put("sections", sections)
+            .put("notes", notes == null ? JSONObject.NULL : notes).put("characters", characters).put("calculator", calculator).put("sections", sections).put("chronicle", chronicle)
             .put("lastSync", lastSync).put("lastDeep", lastDeep).put("lastAttempt", lastAttempt).put("autoSync", autoSync).put("status", status)
             .put("ownedWishHash", ownedWishHash).put("pendingWishHash", pendingWishHash);
     }

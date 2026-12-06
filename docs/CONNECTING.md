@@ -1,10 +1,10 @@
-# Connecting Wishkeep 1.2.1 to Genshin
+# Connecting Wishkeep 1.3.0 to Genshin
 
 Start with **Sync → Connect HoYoLAB**. The new account route can supply supported readings and, when the session includes the additional wish credential, generate wish authorization. A complete game-generated history URL remains a supported fallback. A UID or public profile alone is not authorization.
 
 ## Connect on the phone
 
-1. Install and open `Wishkeep-v1.2.1-preview.apk` on Android 8.0 or newer.
+1. Install and open `Wishkeep-v1.3.0-preview.apk` on Android 8.0 or newer.
 2. Open **Sync → Connect HoYoLAB**. Check the official HTTPS hostname displayed above the page.
 3. Sign in on HoYoLAB’s page using the account that owns the desired Global Genshin role. Complete its verification there. No password, cookie, or one-time code needs to be sent to ChatGPT.
 4. Tap **Connect signed-in account**. The page closes and the main screen shows the actual verification result. Closing the page is not itself proof of a successful connection.

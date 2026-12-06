@@ -1,16 +1,17 @@
 {
   "name": "wishkeep-ui-checks",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "private": true,
   "description": "Optional desktop checks for the Android app's bundled interface. No Node runtime is used on Android.",
   "scripts": {
     "test": "npm run test:logic && npm run test:ui",
-    "test:logic": "node tools/test_planner.cjs && node tools/test_journey.cjs",
-    "test:ui": "node tools/test_ui.cjs && node tools/test_features.cjs && node tools/test_journey_ui.cjs && node tools/test_diagnostics.cjs && node tools/test_account_ui.cjs && node tools/test_privacy_timing.cjs",
+    "test:logic": "node tools/test_planner.cjs && node tools/test_journey.cjs && node tools/test_companion.cjs",
+    "test:ui": "node tools/test_ui.cjs && node tools/test_features.cjs && node tools/test_journey_ui.cjs && node tools/test_diagnostics.cjs && node tools/test_account_ui.cjs && node tools/test_privacy_timing.cjs && node tools/test_companion_ui.cjs",
     "test:relay": "node --test server/test/*.test.mjs",
     "test:diagnostics": "node tools/test_diagnostics.cjs",
     "test:account": "node tools/test_account_ui.cjs",
-    "test:privacy-timing": "node tools/test_privacy_timing.cjs"
+    "test:privacy-timing": "node tools/test_privacy_timing.cjs",
+    "test:companion": "node tools/test_companion.cjs && node tools/test_companion_ui.cjs"
   },
   "devDependencies": {
     "playwright-core": "1.57.0"

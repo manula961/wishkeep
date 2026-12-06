@@ -31,6 +31,8 @@ def main():
               ("JourneyVault", PROJECT / "tools/tests/JourneyVaultTests.java", "JourneyVaultTests"),
               ("DiagnosticsProtocol", PROJECT / "tools/tests/DiagnosticsProtocolTests.java", "DiagnosticsProtocolTests"),
               ("AccountProtocol", PROJECT / "tools/tests/AccountProtocolTests.java", "AccountProtocolTests"),
+              ("ChronicleProtocol", PROJECT / "tools/tests/ChronicleProtocolTests.java", "ChronicleProtocolTests"),
+              ("CompanionProtocol", PROJECT / "tools/tests/CompanionProtocolTests.java", "CompanionProtocolTests"),
               ("AccountResinRules", PROJECT / "tools/tests/AccountResinRulesTests.java", "AccountResinRulesTests"),
               ("LoginPolicy", PROJECT / "tools/tests/LoginPolicyTests.java", "LoginPolicyTests"),
               ("WishIdentity", PROJECT / "tools/tests/WishIdentityTests.java", "WishIdentityTests")]
@@ -48,6 +50,7 @@ def main():
         sources = []
         for source, test, _ in suites:
             sources.extend([str(native / (source + ".java")), str(test)])
+        sources.extend([str(native / "CompanionWidgetModel.java"), str(native / "ReminderRules.java")])
         compiler = [shutil.which("javac")] if shutil.which("javac") else [java, "-m", "jdk.compiler/com.sun.tools.javac.Main"]
         subprocess.run(compiler + ["-source", "17", "-target", "17", "-cp", os.pathsep.join([str(jar), str(android)]),
                        "-d", str(classes)] + sources, check=True)

@@ -9,7 +9,7 @@ const { chromium } = require('playwright-core');
   const out = path.resolve(process.env.WISHKEEP_TEST_OUTPUT || path.join(__dirname, '../app/build/ui-tests'));
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'account-ui-results.json'), JSON.stringify({ result: 'RUNNING', evidenceNote: 'Synthetic native fixtures; not a live Android or account test.' }, null, 2));
-  const allowed = new Set(['index.html', 'app.css', 'app.js', 'features.css', 'features.js', 'planner.js', 'planner-data.js', 'journey.js', 'journey.css', 'diagnostics.js', 'diagnostics.css', 'art-data.js', 'art-ui.js', 'art-ui.css', 'journal.js', 'journal.css', 'account.js', 'account.css']);
+  const allowed = new Set(['index.html', 'companion.js', 'companion-logic.js', 'companion.css', 'app.css', 'app.js', 'features.css', 'features.js', 'planner.js', 'planner-data.js', 'journey.js', 'journey.css', 'diagnostics.js', 'diagnostics.css', 'art-data.js', 'art-ui.js', 'art-ui.css', 'journal.js', 'journal.css', 'account.js', 'account.css']);
   const server = http.createServer((req, res) => {
     const name = req.url === '/' ? 'index.html' : req.url.slice(1);
     if ((!allowed.has(name) && !/^art\/(characters|weapons)\/[a-z0-9_-]{1,100}\.(png|webp)$/.test(name)) || !fs.existsSync(path.join(assets, name))) { res.writeHead(404); res.end(); return; }

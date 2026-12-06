@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="art-ui.css">
   <link rel="stylesheet" href="journal.css">
   <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="companion.css">
 </head>
 <body>
   <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -69,6 +70,7 @@
           <div id="journal-goal-art" class="journal-goal-art" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div>
         </section>
         <section id="account-overview-mount" class="account-overview-mount"></section>
+        <button id="open-toolbox" class="companion-invite" type="button"><span class="companion-kicker">YOUR TEYVAT COMPANION</span><strong>More of your adventure.</strong><small>Account records, teams, events, checklists, guides and official tools. <span aria-hidden="true">→</span></small></button>
 
         <div id="connect-invite" class="connect-invite"><div class="invite-star"><svg class="icon"><use href="#i-link"/></svg></div><div><h3>Bring your wishes home</h3><p>Connect a history link. Keep every imported wish.</p></div><button id="invite-connect" class="icon-button" aria-label="Connect wish history"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div id="banner-tabs" class="banner-tabs" role="tablist" aria-label="Wish banner"></div>
@@ -271,9 +273,66 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
         </details>
-        <p class="app-version">WISHKEEP 1.2.1 <span>·</span> An independent Genshin wish journal.<br>Not affiliated with HoYoverse.</p>
+        <p class="app-version">WISHKEEP 1.3.0 <span>·</span> An independent Genshin companion.<br>Not affiliated with HoYoverse.</p>
       </section>
 
+      <section id="page-toolbox" class="page feature-page" aria-labelledby="toolbox-heading" hidden>
+        <button id="toolbox-back" class="text-button companion-back" type="button">← Back to Today</button>
+        <div class="page-intro"><p class="eyebrow">BRING YOUR ADVENTURE TOGETHER</p><h1 id="toolbox-heading">Your toolbox<span>.</span></h1><p class="page-subtitle">Read your account. Shape your plans. Keep the next step close.</p></div>
+        <p id="companion-demo" class="inline-notice" hidden>Demo workspace · personal records and drafts are hidden. Changes here are temporary.</p>
+        <p id="companion-error" class="feature-error" role="alert" hidden></p>
+        <nav class="companion-nav" id="companion-nav" role="tablist" aria-label="Companion tools">
+          <button id="companion-tab-records" role="tab" aria-selected="true" tabindex="0" aria-controls="companion-panel-records" data-companion-tab="records">My account</button>
+          <button id="companion-tab-teams" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-teams" data-companion-tab="teams">Teams</button>
+          <button id="companion-tab-catalog" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-catalog" data-companion-tab="catalog">Catalog</button>
+          <button id="companion-tab-schedule" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-schedule" data-companion-tab="schedule">Calendar</button>
+          <button id="companion-tab-tasks" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-tasks" data-companion-tab="tasks">Checklist</button>
+          <button id="companion-tab-guides" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-guides" data-companion-tab="guides">Map &amp; guides</button>
+          <button id="companion-tab-official" role="tab" aria-selected="false" tabindex="-1" aria-controls="companion-panel-official" data-companion-tab="official">HoYoLAB</button>
+        </nav>
+        <div id="companion-panel-records" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-records" tabindex="0">
+          <label class="feature-field"><span>Account view</span><select id="companion-record-source" class="companion-select"><option value="overview">Progress &amp; exploration</option><option value="abyss">Spiral Abyss · current period</option><option value="abyssPrevious">Spiral Abyss · previous period</option><option value="theater">Imaginarium Theater</option><option value="onslaught">Stygian Onslaught</option><option value="tcg">Genius Invokation TCG</option><option value="diary">Traveler’s Diary</option><option value="news">Official announcements</option><option value="webEvents">Web &amp; community events</option><option value="checkIn">Daily check-in</option></select></label>
+          <div id="companion-month-wrap" class="companion-actions" hidden><label class="feature-field"><span>Diary month</span><select id="companion-diary-month" class="companion-select"><option value="0">Current server month</option></select></label></div>
+          <div class="companion-actions"><button id="companion-refresh-record" class="button secondary" type="button">Refresh this view</button><button id="companion-connect" class="button secondary" type="button">Account connection</button></div>
+          <p id="companion-record-status" class="companion-note" aria-live="polite"></p><div id="companion-record-body"></div>
+        </div>
+        <div id="companion-panel-teams" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-teams" hidden>
+          <h2>A team for every plan.</h2><p class="companion-note">Save your own lineups and notes. These are team ideas; the game’s active parties are not imported.</p>
+          <div id="companion-team-list"></div>
+          <details id="companion-team-editor" class="companion-card companion-details" open><summary id="companion-team-editor-title">Create a team</summary>
+            <form id="companion-team-form" class="companion-form"><label>Team name<input id="companion-team-name" maxlength="80" required placeholder="For example, exploration team"></label>
+              <label class="check-line"><input id="companion-team-owned" type="checkbox"><span>Show matched owned characters only</span></label>
+              <div class="companion-team-slots"><label>Character 1<select id="companion-team-slot-0" required></select></label><label>Character 2<select id="companion-team-slot-1"></select></label><label>Character 3<select id="companion-team-slot-2"></select></label><label>Character 4<select id="companion-team-slot-3"></select></label></div>
+              <p id="companion-team-composition" class="companion-note" aria-live="polite"></p><label>Rotation or build notes<textarea id="companion-team-notes" maxlength="2000" placeholder="What do you want this team to do?"></textarea></label>
+              <div class="companion-actions"><button id="companion-team-save" class="button primary" type="submit">Save team</button><button id="companion-team-cancel" class="button secondary" type="button" hidden>Cancel edit</button></div>
+            </form>
+          </details>
+        </div>
+        <div id="companion-panel-catalog" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-catalog" hidden>
+          <h2>Your pocket reference.</h2><p id="companion-catalog-source" class="companion-note"></p>
+          <div class="companion-form"><label>Search catalog<input id="companion-catalog-search" type="search" placeholder="Character or weapon name" maxlength="100"></label><div class="companion-split"><label>Category<select id="companion-catalog-kind"><option value="character">Characters</option><option value="weapon">Weapons</option></select></label><label>Rarity<select id="companion-catalog-rarity"><option value="">All rarities</option><option value="5">5★</option><option value="4">4★</option><option value="3">3★</option></select></label></div><label id="companion-element-wrap">Element<select id="companion-catalog-element"><option value="">All elements</option><option value="anemo">Anemo</option><option value="geo">Geo</option><option value="electro">Electro</option><option value="dendro">Dendro</option><option value="hydro">Hydro</option><option value="pyro">Pyro</option><option value="cryo">Cryo</option></select></label></div>
+          <p id="companion-catalog-count" class="companion-note" aria-live="polite"></p><div id="companion-catalog-detail"></div><div id="companion-catalog-list" class="companion-catalog-grid"></div><button id="companion-catalog-more" class="button secondary wide" type="button" hidden>Show more</button>
+        </div>
+        <div id="companion-panel-schedule" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-schedule" hidden>
+          <h2>Make time for the next chapter.</h2><p class="companion-note">Account calendar entries and saved personal dates stay clearly labeled. Times below use your phone’s time zone.</p><div class="companion-actions"><button id="companion-calendar-refresh" class="button secondary" type="button">Refresh game calendar</button><button id="companion-calendar-reminders" class="button secondary" type="button">Farming &amp; resin alerts</button></div>
+          <label class="feature-field"><span>Show</span><select id="companion-calendar-filter" class="companion-select"><option value="current">Active &amp; upcoming</option><option value="all">All available dates</option><option value="personal">Personal dates</option></select></label><p id="companion-calendar-status" class="companion-note" aria-live="polite"></p><div id="companion-calendar-list"></div>
+          <details class="companion-card companion-details"><summary>Add a personal date</summary><form id="companion-event-form" class="companion-form"><label>Title<input id="companion-event-title" maxlength="80" required placeholder="A co-op session or farming goal"></label><label>Starts<input id="companion-event-start" type="datetime-local" required></label><label>Ends<input id="companion-event-end" type="datetime-local" required></label><label>Notes<textarea id="companion-event-notes" maxlength="2000"></textarea></label><button class="button primary" type="submit">Save date</button><p class="companion-note">Use “Add to phone calendar” on a date to choose reminders in your calendar app.</p></form></details>
+        </div>
+        <div id="companion-panel-tasks" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-tasks" hidden>
+          <h2>A little progress, every day.</h2><p id="companion-task-clock" class="companion-note"></p><div id="companion-live-tasks"></div><p id="companion-task-count" class="companion-note" aria-live="polite"></p><div id="companion-task-list"></div>
+          <details class="companion-card companion-details" open><summary>Add a personal task</summary><form id="companion-task-form" class="companion-form"><label>Task<input id="companion-task-title" maxlength="80" required placeholder="For example, check expedition rewards"></label><label>Repeat<select id="companion-task-repeat"><option value="daily">Every game day</option><option value="weekly">Every game week</option><option value="once">One time</option></select></label><label>Notes<textarea id="companion-task-notes" maxlength="2000"></textarea></label><button class="button primary" type="submit">Add task</button></form><button id="companion-task-templates" class="text-button" type="button">Add a starter checklist</button></details>
+          <div class="companion-card"><h3>Keep today on your home screen</h3><p class="companion-note">A compact Android widget shows estimated resin, selected materials available today, and the next reset. Android controls background refresh timing.</p><button id="companion-pin-widget" class="button secondary wide" type="button">Add home-screen widget</button></div>
+        </div>
+        <div id="companion-panel-guides" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-guides" hidden>
+          <h2>Keep a useful trail.</h2><p class="companion-note">Save links and your own notes for routes, builds and guides. Notes work offline; linked pages and the official map require a connection.</p>
+          <div class="companion-actions"><button id="companion-open-map" class="button secondary" type="button">Open official map</button><button id="companion-open-wiki" class="button secondary" type="button">Open HoYoWiki</button></div><div id="companion-bookmark-list"></div>
+          <details class="companion-card companion-details" open><summary>Save a guide or route</summary><form id="companion-bookmark-form" class="companion-form"><label>Title<input id="companion-bookmark-title" maxlength="80" required></label><label>Type<select id="companion-bookmark-kind"><option value="guide">Guide</option><option value="route">Farming route</option></select></label><label>HTTPS link<input id="companion-bookmark-url" type="url" maxlength="2048" required placeholder="https://..."></label><label>Your notes<textarea id="companion-bookmark-notes" maxlength="2000" placeholder="Waypoint, route order, or a useful reminder"></textarea></label><button class="button primary" type="submit">Save link &amp; notes</button><p class="companion-note">Use public guide or route links. Session tokens and private history URLs cannot be saved here.</p></form></details>
+        </div>
+        <div id="companion-panel-official" class="companion-panel" role="tabpanel" aria-labelledby="companion-tab-official" hidden>
+          <h2>The official tools, close by.</h2><p class="companion-note">These open HoYoverse’s services in your browser. Sign-in, claims, social posts and official map synchronization happen there; a separate sign-in may be required.</p><div id="companion-official-list" class="companion-tool-list"></div>
+          <div class="companion-card"><h3>Back up your companion workspace</h3><p class="companion-note">Export saved teams, personal tasks, dates, bookmarks and their notes. Your written content and links are included; keep the file private. Wish history has its own export in Sync.</p><div class="companion-actions"><button id="companion-export" class="button secondary" type="button">Export workspace</button><button id="companion-import" class="button secondary" type="button">Import workspace</button></div></div>
+        </div>
+      </section>
       <section id="page-diagnostics" class="page feature-page" aria-labelledby="diagnostics-heading" hidden>
         <button id="diagnostics-back" class="text-button diagnostics-back"><svg class="icon"><use href="#i-arrow"/></svg>Back to Sync</button>
         <div class="page-intro feature-intro"><p class="eyebrow">CHECK THIS INSTALLED COPY</p><h1 id="diagnostics-heading">Test this phone<span>.</span></h1><p class="page-subtitle">Run the checks here, then share the report.</p></div>
@@ -309,5 +368,7 @@ SOFTWARE.</pre></details>
   <script src="journey.js"></script>
   <script src="account.js"></script>
   <script src="diagnostics.js"></script>
+  <script src="companion-logic.js"></script>
+  <script src="companion.js"></script>
 </body>
 </html>

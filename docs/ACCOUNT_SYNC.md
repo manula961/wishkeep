@@ -1,4 +1,4 @@
-# Automatic account data in Wishkeep 1.2.1
+# Automatic account data in Wishkeep 1.3.0
 
 Wishkeep’s account connection reads the owner’s **Genshin Impact Global** data through the same service families used by HoYoLAB’s tools. After a successful connection, supported readings and current levels update without repeated manual entry. The app also calculates shortages for the upgrade the player selects.
 
@@ -38,10 +38,22 @@ HoYoLAB settings may need to permit the relevant owner-data access. Wishkeep sho
 | Farming dates and server reset | Uses the verified account server with the bundled material calendar | Weekday rules come from the catalog; the player still chooses goals/materials to be reminded about |
 | Current Primogems and Fates | Unavailable | Explicit manual wallet only; monthly earnings or wish records are not treated as a spendable balance |
 | Complete exact inventory or all unequipped gear | Unavailable | No claim of a complete bag export, universal material counter, or equipment scan |
-| All quests, exploration, active team, achievements, event state | No comprehensive import | Partial Archon notes do not establish the rest |
+| Exploration and achievements | Returned counters, region/subarea percentages and offerings in the toolbox | No per-object map completion or complete quest state |
+| Active teams and all quests | No comprehensive import | Saved teams and checklist entries are personal plans; partial Archon notes do not establish complete quest state |
+| Endgame records | Current/previous Abyss, Theater and Stygian summaries/details when shared | Available periods and detail depend on the service response |
+| TCG | Returned player level and card-count summary | No individual card collection or match-history browser |
+| Traveler's Diary | Verified role/server/month income and category breakdown | Earnings are not spendable Primogem/Mora balances |
+| Calendar, news and web events | Account banner/event dates, bounded announcement feed and first 15 event listings | Official participation/reward actions and complete feeds stay on their services |
+| Check-in | Last-reading claim status, claimed-day count and monthly reward calendar | Claiming is performed on the official check-in page |
 | Goal, target level, alert threshold, AI question | Chosen by the player | These preferences are not account facts |
 
 The official tools support Real-Time Notes and owned-character/equipment views; the [4.6 tools update](https://www.hoyolab.com/article/27626979) established inventory-aware enhancement differences, and the [5.1 update](https://www.hoyolab.com/article/34084039) added inventory synchronization to the official map. Those official capabilities do not imply that this integration exposes every field or reproduces the full official tools. [Detailed protocol sources](SOURCES.md#account-integration-in-120)
+
+## Companion source behavior
+
+The toolbox's 11 read sources keep independent status, busy flag, safe message, normalized data and last successful timestamp. Missing values remain missing; explicit zero remains zero. Failed refreshes retain the prior successful reading with its timestamp. Disconnect and verified role changes clear Chronicle sources. Automatic refresh checks each source's hourly eligibility; manually refreshing a selected view uses a native cooldown. No arbitrary endpoint, UID or cookie can be supplied through that bridge.
+
+Diary requests validate the response UID, region and month. The calendar endpoint uses POST for a read-only response. Check-in uses GET status/reward requests and never calls the claim operation. News bodies stay bounded text, and unverified timezone text is not turned into countdowns. [Full source and feature coverage](HOYOLAB_COVERAGE.md)
 
 ## Wish authorization has a separate requirement
 
@@ -73,7 +85,7 @@ Each source has a status, last successful timestamp, and fixed user-facing messa
 
 The account job requests a roughly **15-minute** opportunity and normally refreshes deep roster/wish data about hourly. Opening the app can request a due reading. Explicit refresh is throttled to avoid rapid repeat requests. Character detail and selected-plan requests occur when the user selects the relevant upgrade, rather than fetching every detail continuously.
 
-Version 1.2.1 treats saved cooldown/cache timestamps that lie in the future after a device-clock correction as expired, allowing a fresh check. Existing data timestamps remain visible; a clock correction does not make an old reading current.
+Version 1.3.0 treats saved cooldown/cache timestamps that lie in the future after a device-clock correction as expired, allowing a fresh check. Existing data timestamps remain visible; a clock correction does not make an old reading current.
 
 The separate saved-history scheduler has its own hourly schedule and switch. Turning account auto-refresh off stops its scheduled reads, not an independently enabled history schedule. Turning history auto-refresh off prevents scheduled wish work, including account-driven background wish retrieval; explicit refresh remains available. **Disconnect history** and **Erase wish history** also pause that automatic wish switch without disconnecting HoYoLAB or clearing its UID binding. An explicit manual account refresh can still retrieve supported wishes. Disconnect both routes if no further authenticated requests are wanted.
 

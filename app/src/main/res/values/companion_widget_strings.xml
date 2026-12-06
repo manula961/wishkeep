@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="companion_widget_label">Wishkeep companion</string>
+    <string name="companion_widget_title">Wishkeep</string>
+    <string name="companion_widget_resin_label">ORIGINAL RESIN</string>
+    <string name="companion_widget_farm_label">FARM TODAY</string>
+    <string name="companion_widget_open">Open</string>
+    <string name="companion_widget_refresh">Refresh</string>
+    <string name="companion_widget_unknown">—</string>
+    <string name="companion_widget_setup">Open Wishkeep to connect your account</string>
+    <string name="companion_widget_as_of">Estimate shown at %1$s</string>
+    <string name="companion_widget_source_at">Source reading: %1$s</string>
+    <string name="companion_widget_loading">Updating the companion…</string>
+</resources>

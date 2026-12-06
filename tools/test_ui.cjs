@@ -10,7 +10,7 @@ const { chromium } = require('playwright-core');
   fs.mkdirSync(out, { recursive: true });
   const server = http.createServer((req, res) => {
     const name = req.url === '/' ? 'index.html' : req.url.slice(1);
-    if (!['index.html', 'app.css', 'app.js', 'features.css', 'features.js', 'planner.js', 'planner-data.js', 'journey.js', 'journey.css', 'diagnostics.js', 'diagnostics.css', 'art-data.js', 'art-ui.js', 'art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js'].includes(name) && !/^art\/(characters|weapons)\/[A-Za-z0-9_-]+\.(png|webp)$/.test(name)) { res.writeHead(404); res.end(); return; }
+    if (!['index.html', 'companion.js', 'companion-logic.js', 'companion.css', 'app.css', 'app.js', 'features.css', 'features.js', 'planner.js', 'planner-data.js', 'journey.js', 'journey.css', 'diagnostics.js', 'diagnostics.css', 'art-data.js', 'art-ui.js', 'art-ui.css', 'journal.css', 'journal.js', 'account.css', 'account.js'].includes(name) && !/^art\/(characters|weapons)\/[A-Za-z0-9_-]+\.(png|webp)$/.test(name)) { res.writeHead(404); res.end(); return; }
     if (!fs.existsSync(path.join(root, name))) { res.writeHead(404); res.end(); return; }
     res.setHeader('Content-Type', name.endsWith('.webp') ? 'image/webp' : name.endsWith('.png') ? 'image/png' : name.endsWith('.css') ? 'text/css' : name.endsWith('.js') ? 'application/javascript' : 'text/html');
     res.end(fs.readFileSync(path.join(root, name)));
