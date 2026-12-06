@@ -1,0 +1,13 @@
+{
+  "result": "PASS",
+  "images": {
+    "characters": 128,
+    "weapons": 243
+  },
+  "imageBytes": 9387852,
+  "offlineNotices": 3,
+  "sourceAssets": 395,
+  "apkVerified": true,
+  "apkSha256": "e2385a46d77ce6b3fe544a865ce005cfc89d68fbcb5737623c3c5e3cc6661b3e",
+  "sourceNote": "Initial feature commit 126ed533f45add3a7e216f02f523f5898128bfaf plus widget typography/SDK cleanup recorded in Git history; asset bytes are unchanged."
+}

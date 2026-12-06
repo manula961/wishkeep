@@ -107,7 +107,7 @@ That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP a
 
 ## Accessibility review
 
-The audit additionally used axe-core 4.14.1 against six bundled screens at 393 px and 320 px, plus the destructive dialog. The [portable summary](audit-2026-12-06/accessibility-summary.json) records results, keyboard probes and manually calculated switch/dropdown contrast. Axe is a separate audit tool, not an app dependency or an extra automated CI suite. The committed privacy/timing suite retains keyboard regressions. Check actual Android TalkBack, Switch Access, font scaling and touch behavior separately; a desktop scan is not an accessibility certification.
+The 1.2.1 audit used axe-core 4.14.1 against six bundled screens at 393 px and 320 px, plus the destructive dialog. Its [portable summary](audit-2026-12-06/accessibility-summary.json) is retained. The 1.3.0 expansion adds [14 companion scans](companion-v1.3.0/companion-accessibility.json), covering all seven new panels at both widths, plus screenshot review and keyboard/checkbox regressions. Set `WISHKEEP_AXE_PATH` to a local axe-core `axe.min.js` file when running the companion suite to repeat the optional scan. Axe is a separate audit tool, not an app dependency or part of the default CI install. Check actual Android TalkBack, Switch Access, font scaling and touch behavior separately; a desktop scan is not an accessibility certification.
 
 ## Real-device account and history checks
 

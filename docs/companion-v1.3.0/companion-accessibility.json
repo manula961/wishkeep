@@ -1,0 +1,820 @@
+{
+  "status": "PASS",
+  "screens": [
+    {
+      "width": 393,
+      "panel": "records",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-record-source"
+              ],
+              "html": "<select id=\"companion-record-source\" class=\"companion-select\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "teams",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-team-save"
+              ],
+              "html": "<button id=\"companion-team-save\" class=\"button primary\" type=\"submit\">Save team</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "catalog",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "schedule",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-calendar-filter"
+              ],
+              "html": "<select id=\"companion-calendar-filter\" class=\"companion-select\"><option value=\"current\">Active &amp; upcoming</option><option value=\"all\">All available dates</option><option value=\"personal\">Personal dates</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#companion-event-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Save date</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "tasks",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-records"
+              ],
+              "html": "<button id=\"companion-tab-records\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-records\" data-companion-tab=\"records\">My account</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-task-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Add task</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".icon-button[data-companion-mutation=\"true\"][type=\"button\"]"
+              ],
+              "html": "<button class=\"icon-button\" type=\"button\" data-companion-mutation=\"true\" aria-label=\"Remove Check expedition rewards\">×</button>",
+              "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "guides",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-bookmark-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Save link &amp; notes</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "panel": "official",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 320,
+      "panel": "records",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-schedule"
+              ],
+              "html": "<button id=\"companion-tab-schedule\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-schedule\" data-companion-tab=\"schedule\">Calendar</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-record-source"
+              ],
+              "html": "<select id=\"companion-record-source\" class=\"companion-select\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "teams",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-schedule"
+              ],
+              "html": "<button id=\"companion-tab-schedule\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-schedule\" data-companion-tab=\"schedule\">Calendar</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-team-save"
+              ],
+              "html": "<button id=\"companion-team-save\" class=\"button primary\" type=\"submit\">Save team</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "catalog",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-schedule"
+              ],
+              "html": "<button id=\"companion-tab-schedule\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-schedule\" data-companion-tab=\"schedule\">Calendar</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "schedule",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-records"
+              ],
+              "html": "<button id=\"companion-tab-records\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-records\" data-companion-tab=\"records\">My account</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-tasks"
+              ],
+              "html": "<button id=\"companion-tab-tasks\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-tasks\" data-companion-tab=\"tasks\">Checklist</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-guides"
+              ],
+              "html": "<button id=\"companion-tab-guides\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-guides\" data-companion-tab=\"guides\">Map &amp; guides</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-calendar-filter"
+              ],
+              "html": "<select id=\"companion-calendar-filter\" class=\"companion-select\"><option value=\"current\">Active &amp; upcoming</option><option value=\"all\">All available dates</option><option value=\"personal\">Personal dates</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#companion-event-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Save date</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "tasks",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-catalog"
+              ],
+              "html": "<button id=\"companion-tab-catalog\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-catalog\" data-companion-tab=\"catalog\">Catalog</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-task-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Add task</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                ".icon-button[data-companion-mutation=\"true\"][type=\"button\"]"
+              ],
+              "html": "<button class=\"icon-button\" type=\"button\" data-companion-mutation=\"true\" aria-label=\"Remove Check expedition rewards\">×</button>",
+              "failureSummary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "guides",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-catalog"
+              ],
+              "html": "<button id=\"companion-tab-catalog\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-catalog\" data-companion-tab=\"catalog\">Catalog</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-tab-official"
+              ],
+              "html": "<button id=\"companion-tab-official\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-official\" data-companion-tab=\"official\">HoYoLAB</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#companion-bookmark-form > .primary.button[type=\"submit\"]"
+              ],
+              "html": "<button class=\"button primary\" type=\"submit\">Save link &amp; notes</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "panel": "official",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "nodes": [
+            {
+              "target": [
+                "#companion-tab-schedule"
+              ],
+              "html": "<button id=\"companion-tab-schedule\" role=\"tab\" aria-selected=\"false\" tabindex=\"-1\" aria-controls=\"companion-panel-schedule\" data-companion-tab=\"schedule\">Calendar</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Optional targeted automated scan; this is not a physical-device or TalkBack review.",
+  "scanner": "4.14.1",
+  "sourceCommit": "126ed533f45add3a7e216f02f523f5898128bfaf"
+}

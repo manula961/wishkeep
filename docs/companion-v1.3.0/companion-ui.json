@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "checks": [
+    "All seven toolbox tabs support selection, linked panels, keyboard navigation and narrow-phone layouts",
+    "Account records render native values, preserve unknown versus zero, and refresh the chosen source/month",
+    "Hostile account titles and saved notes stay text, and unsafe links cannot launch",
+    "Teams save and edit without duplication, show composition, and filter matched owned characters",
+    "Catalog search, element, rarity and weapon category filters select real bundled entries",
+    "Checklist completion follows the selected server 04:00 day/week reset and preserves one-time tasks",
+    "Personal dates validate ranges, remain separate from game dates, and open the phone-calendar review action",
+    "Guide bookmarks persist notes, official tools open HTTPS destinations, and backup actions require review",
+    "Team and catalog handoffs preserve unsaved plans and AI drafts, route farming reminders, and remain inactive in Demo",
+    "Demo hides saved records and unsaved drafts, blocks native actions, and restores private drafts after late callbacks"
+  ],
+  "failures": [],
+  "browserErrors": [],
+  "blockedRequests": [],
+  "accessibility": {
+    "status": "not_run",
+    "screens": 0
+  },
+  "evidenceNote": "Synthetic native bridge in desktop Chromium with phone-sized viewports. No live account, Android device, reward claim, external page, or calendar insertion was tested.",
+  "sourceCommit": "126ed533f45add3a7e216f02f523f5898128bfaf"
+}

@@ -14,7 +14,7 @@ Date: **6 December 2026**. Scope: the companion expansion described in [HOYOLAB_
 | Minimum Android | Android 8.0 / API 26 |
 | Target / compile SDK | 35 |
 | Size | 9,802,405 bytes |
-| APK SHA-256 | `326e6402cb39b599893a607b0fb2a017d10f02f79940033c06b320241437e803` |
+| APK SHA-256 | `e2385a46d77ce6b3fe544a865ce005cfc89d68fbcb5737623c3c5e3cc6661b3e` |
 | Signing certificate SHA-256 | `d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565` |
 | Signature verification | APK v2 and v3 passed |
 | ZIP alignment | Passed |
@@ -57,7 +57,9 @@ The accessibility review caught and fixed a skipped heading level and invisible 
 
 ## GitHub build gate
 
-The repository's [Android workflow](https://github.com/manula961/wishkeep/actions/workflows/android.yml) runs all seven UI suites, core/reminder/protocol/logic/relay checks, Gradle debug assembly, Android lint and packaged-asset verification. The release source is being submitted to that gate; no earlier run is used as proof that this revision passed. A concrete run result is recorded after completion.
+[GitHub run 47683371759](https://github.com/manula961/wishkeep/actions/runs/47683371759) passed for source commit `126ed533f45add3a7e216f02f523f5898128bfaf`: all seven UI suites, core/reminder/protocol/logic/relay checks, Gradle debug assembly, Android lint and packaged-asset verification. The downloaded report artifact was verified against GitHub's SHA-256 digest. Its [initial lint report](companion-v1.3.0/android-lint-initial.json) has 0 errors and 23 warnings. Three small-text widget warnings and one redundant SDK check were subsequently corrected; the follow-up source runs through the same gate. The remaining warnings include intentional synchronous commit acknowledgment, existing login-screen localization, WebView setup, application-context singletons, target-API age and the existing boot receiver review.
+
+Portable evidence: [companion scenarios](companion-v1.3.0/companion-ui.json), [14 accessibility scans](companion-v1.3.0/companion-accessibility.json), and [APK assets](companion-v1.3.0/assets.json).
 
 ## Still requires device and account acceptance
 

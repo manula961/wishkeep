@@ -5,19 +5,19 @@
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/companion_widget_title"
         android:textColor="#23654F" android:textSize="18sp" android:textStyle="bold" android:maxLines="1" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp"
-        android:text="@string/companion_widget_resin_label" android:textColor="#626E64" android:textSize="10sp" android:letterSpacing="0.12" />
+        android:text="@string/companion_widget_resin_label" android:textColor="#626E64" android:textSize="12sp" android:letterSpacing="0.12" />
     <TextView android:id="@+id/widget_resin" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/companion_widget_unknown" android:textColor="#263D31" android:textSize="27sp" android:textStyle="bold" android:maxLines="1" />
     <TextView android:id="@+id/widget_source" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/companion_widget_setup" android:textColor="#626E64" android:textSize="11sp" android:maxLines="2" android:ellipsize="end" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp"
-        android:text="@string/companion_widget_farm_label" android:textColor="#626E64" android:textSize="10sp" android:letterSpacing="0.12" />
+        android:text="@string/companion_widget_farm_label" android:textColor="#626E64" android:textSize="12sp" android:letterSpacing="0.12" />
     <TextView android:id="@+id/widget_farming" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/companion_widget_loading" android:textColor="#263D31" android:textSize="12sp" android:maxLines="2" android:ellipsize="end" />
     <TextView android:id="@+id/widget_reset" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
         android:textColor="#626E64" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
     <TextView android:id="@+id/widget_updated" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:textColor="#626E64" android:textSize="10sp" android:maxLines="2" android:ellipsize="end" />
+        android:textColor="#626E64" android:textSize="11sp" android:maxLines="2" android:ellipsize="end" />
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
         android:layout_marginTop="10dp" android:gravity="center_vertical">
         <TextView android:id="@+id/widget_open" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"

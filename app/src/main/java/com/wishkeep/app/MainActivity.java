@@ -484,7 +484,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         @JavascriptInterface public void requestCompanionWidget() {
             runOnUiThread(() -> {
                 try {
-                    if (Build.VERSION.SDK_INT >= 26 && CompanionWidgetProvider.requestPin(MainActivity.this)) {
+                    if (CompanionWidgetProvider.requestPin(MainActivity.this)) {
                         companionToast("Confirm the Wishkeep widget in your launcher when prompted.");
                     } else companionToast("Your launcher does not support pinning widgets here. Try adding Wishkeep from its widget list.");
                 } catch (RuntimeException unavailable) {
