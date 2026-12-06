@@ -1,0 +1,57 @@
+{
+  "auditDate": "2026-12-06",
+  "version": "1.2.1",
+  "repository": "manula961/wishkeep",
+  "sourceCommit": "ff45ac03c5ba51b3393a19ffa9398667b97d008c",
+  "runId": 47630672322,
+  "runUrl": "https://github.com/manula961/wishkeep/actions/runs/47630672322",
+  "status": "completed",
+  "conclusion": "success",
+  "runStartedAt": "2026-12-06T08:59:07Z",
+  "updatedAt": "2026-12-06T09:03:09Z",
+  "artifacts": [
+    {
+      "id": 15979542356,
+      "name": "Wishkeep-test-reports",
+      "bytes": 3837203,
+      "digest": "sha256:a7d899be25e2768931d9c702fe5cce7cbd7972f1eccd476000fdea74d3f26450"
+    },
+    {
+      "id": 15979522493,
+      "name": "Wishkeep-Android-debug",
+      "bytes": 9705552,
+      "digest": "sha256:a650bf66c8ce793473da50813a81b5f65bac0fee340bfc8438d89724a0b18582"
+    }
+  ],
+  "checks": {
+    "deterministicAssertions": 562,
+    "uiSuites": 6,
+    "uiGroups": 68,
+    "relayGroups": 15,
+    "gradleAssembleDebug": "PASS",
+    "androidLint": {
+      "errors": 0,
+      "warnings": 18,
+      "groups": {
+        "ApplySharedPref": 1,
+        "OldTargetApi": 1,
+        "SetJavaScriptEnabled": 2,
+        "UnsafeProtectedBroadcastReceiver": 1,
+        "StaticFieldLeak": 4,
+        "SetTextI18n": 9
+      },
+      "review": "All categories source reviewed; see AUDIT-2026-12-06.md. Warnings were not suppressed."
+    },
+    "packagedAssetVerification": "PASS",
+    "reportArtifactDigestVerified": true,
+    "uiReportsReadBack": true
+  },
+  "limits": {
+    "physicalPhoneTested": false,
+    "emulatorTested": false,
+    "liveHoYoLABTested": false,
+    "liveProviderTested": false,
+    "ciApkUsesPreviewSigningKey": false
+  },
+  "note": "This receipt is a documentation-only follow-up to the identified tested source revision. The separately supplied SDK preview retains its existing certificate and SHA-256 recorded in build-verification.json."
+}

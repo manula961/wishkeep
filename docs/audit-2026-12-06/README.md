@@ -1,5 +1,7 @@
 # Portable audit evidence — 6 December 2026
 
+The audited application/test/workflow commit `ff45ac03c5ba51b3393a19ffa9398667b97d008c` passed [GitHub Actions run 47630672322](https://github.com/manula961/wishkeep/actions/runs/47630672322). [ci-result.json](ci-result.json) records the completed run, verified report artifact, and triaged 0-error/18-warning lint result.
+
 These reports record the local Wishkeep 1.2.1 audit. They contain synthetic fixture outcomes and build metadata, with no account secrets, raw axe HTML or workspace screenshot paths. Read [VERIFICATION.md](../VERIFICATION.md) for scope and limits and [TESTING.md](../TESTING.md) for runner commands.
 
 | Evidence | Contents |
