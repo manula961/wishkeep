@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Demo isolated and labeled",
+    "Banner counter switching",
+    "Rarity and search filters",
+    "Empty native state",
+    "Native connect invoked",
+    "Missing-history uncertainty",
+    "No HTML injection from wish names",
+    "Erase confirmation and disconnect cancellation",
+    "Busy controls locked",
+    "Shared-link handling",
+    "Back navigation",
+    "Responsive viewport checks"
+  ],
+  "overflow": [],
+  "errors": [],
+  "evidenceNote": "Actual bundled frontend exercised in desktop Chromium with synthetic native fixtures; no physical Android device or live account. Screenshots were reviewed separately and are omitted from this portable report."
+}

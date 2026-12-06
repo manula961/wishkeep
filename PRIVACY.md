@@ -1,6 +1,6 @@
 # Wishkeep privacy notes
 
-Version 1.2.0 · 6 December 2026
+Version 1.2.1 · 6 December 2026
 
 Wishkeep keeps its wish archive and planning data on the Android device. It has no Wishkeep service account, advertising, analytics backend, or automatic cloud archive backup. Optional HoYoLAB linking reads the owner’s supported account data directly from the service. Optional Ask AI sends a request to a separately configured private HTTPS relay only when the player sends a question.
 
@@ -26,7 +26,7 @@ WebView cookies and web storage are cleared on normal login-screen destruction a
 | Wish budget | Explicitly entered manual Primogem and Fate balances. The account connection does not obtain current wallet balances. |
 | AI connection and chat | A separate encrypted vault for relay URL/token and up to 20 saved messages. The provider key belongs on the server. |
 
-Connecting an account does not turn local plans or wallet values into verified account inventory. A per-plan result reports required and still-needed quantities; an “Enough” result may hide a larger owned stack.
+Connecting an account does not turn local plans or wallet values into verified account inventory. A per-plan result reports required and still-needed quantities only when the service explicitly confirms that account material data is included. Credited resources may include craftable lower-tier materials. An **Enough** result establishes sufficiency for that plan without exposing a complete or exact bag stack.
 
 ## Network destinations
 
@@ -52,6 +52,8 @@ Pressing Send transmits the question and recent conversation to the configured H
 **Linking HoYoLAB does not automatically send its cookies, account snapshot, roster, resin, quest readings, or other account data to AI.** The two context tools receive only explicitly supplied attachments. They cannot spend currency, submit wishes, claim rewards, or change game state. Common secret patterns are rejected, but users should not rely on that filter to identify every sensitive string.
 
 The included relay forwards requests to OpenAI’s Responses API. Optional web search is off by default. The relay is stateless and does not intentionally log prompts, credentials, or provider error bodies; the host and model provider have their own policies. `store:false` does not override every provider retention or abuse-monitoring policy. Wishkeep cannot verify an arbitrary relay entered by its owner. [Relay behavior and setup](server/README.md)
+
+While Demo is active, personal AI messages, the unsent question draft, and connection settings are hidden, and AI actions are disabled. Demo keeps the saved conversation and settings; use **Clear chat** or **Disconnect** for their respective removal. Previously enabled account/history background work remains independent of this display mode.
 
 ## Phone diagnostics and exports
 

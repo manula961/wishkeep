@@ -99,12 +99,16 @@
   }
   function renderBanners(s) {
     if (!s.banners.some(function (b) { return b.key === selectedBanner; })) selectedBanner = s.banners.length ? s.banners[0].key : '301';
-    replace($('banner-tabs'), s.banners.map(function (b) {
+    replace($('banner-tabs'), s.banners.map(function (b, index) {
       var button = element('button', 'banner-tab' + (b.key === selectedBanner ? ' active' : ''));
       button.setAttribute('role', 'tab'); button.setAttribute('aria-selected', String(b.key === selectedBanner));
+      button.id = 'wish-banner-tab-' + index;
+      button.tabIndex = b.key === selectedBanner ? 0 : -1;
+      button.setAttribute('aria-controls', 'pity-card');
+      if (b.key === selectedBanner) $('pity-card').setAttribute('aria-labelledby', button.id);
       button.setAttribute('aria-label', b.title || bannerName(b.key));
       button.appendChild(icon(bannerIcons[b.key] || 'star')); button.appendChild(document.createTextNode(shortLabels[b.key] || b.title || bannerName(b.key)));
-      button.addEventListener('click', function () { selectedBanner = b.key; renderBanners(state()); renderPity(state()); var selected = $('banner-tabs').querySelector('.active'); if (selected && selected.scrollIntoView) selected.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' }); });
+      button.addEventListener('click', function () { selectedBanner = b.key; renderBanners(state()); renderPity(state()); var selected = $('banner-tabs').querySelector('.active'); if (selected) { selected.focus({ preventScroll: true }); if (selected.scrollIntoView) selected.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' }); } });
       return button;
     }));
   }
@@ -158,7 +162,7 @@
     if (!archive) { detail.appendChild(element('span', 'dot', '·')); detail.appendChild(element('span', '', weapon ? 'Weapon' : String(w.itemType || 'Character'))); }
     info.appendChild(detail);
     var meta = element('div', 'wish-meta');
-    var stars = element('div', 'wish-rarity rank-' + rank, '★'.repeat(rank)); stars.setAttribute('aria-label', rank + ' star'); meta.appendChild(stars);
+    var stars = element('div', 'wish-rarity rank-' + rank, '★'.repeat(rank)); stars.setAttribute('role', 'img'); stars.setAttribute('aria-label', rank + ' stars'); meta.appendChild(stars);
     meta.appendChild(element('div', 'wish-date', dateLabel(w.time, archive)));
     row.appendChild(avatar); row.appendChild(info); row.appendChild(meta); return row;
   }
@@ -240,6 +244,19 @@
     return sample;
   }
 
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    list.addEventListener('keydown', function (event) {
+      if (event.altKey || event.ctrlKey || event.metaKey || ['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(event.key) < 0) return;
+      var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      var index = tabs.indexOf(event.target);
+      if (index < 0 || !tabs.length) return;
+      event.preventDefault();
+      var next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].click();
+      var active = list.querySelector('[role="tab"][aria-selected="true"]');
+      if (active) active.focus({ preventScroll: true });
+    });
+  });
   document.querySelectorAll('.nav-item').forEach(function (button) { button.addEventListener('click', function () { go(button.dataset.page); }); });
   $('brand-home').addEventListener('click', function () { go('overview'); });
   $('invite-connect').addEventListener('click', function () { go('sync'); });

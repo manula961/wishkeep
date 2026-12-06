@@ -1,10 +1,10 @@
-# Test Wishkeep 1.2.0 on your Android phone
+# Test Wishkeep 1.2.1 on your Android phone
 
 The phone must run the installed app for a real device result. **Giving permission in ChatGPT does not create a remote connection**, and host tests or a screenshot preview do not establish that this phone, official sign-in, or live account sync has passed.
 
 ## Install and run the local checks
 
-1. Download and open **`Wishkeep-v1.2.0-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
+1. Download and open **`Wishkeep-v1.2.1-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
 2. Open Wishkeep, exit Demo, and choose **Sync → Test this phone**.
 3. Tap **Run phone checks** and keep the app open until the operation finishes.
 4. Review every result. **Information**, **Not tested**, and errors are not passes.
@@ -50,7 +50,7 @@ The native operation has a 40-second deadline; image probes have shorter local t
 2. Tap **Connect signed-in account**. Wait for native verification and choose a returned Global role if prompted. The page closing alone is not a successful-login result.
 3. Review **What is available from the account**. Compare the displayed UID/server privately with the intended game account. Inspect each notes, characters, calculator, and wishes result and its timestamp.
 4. Compare a resin reading, a character level, and an equipped weapon with the game or official tools. HoYoLAB readings can lag. Unknown fields must stay unavailable rather than looking like synced zeroes.
-5. In Enhance, select an owned character or equipped weapon and a higher supported target. For Talent, select a named returned invested talent and count 1. Check that current levels fill and material requirements/shortages have a source timestamp. **Enough** means enough for that plan, not the full stack size.
+5. In Enhance, select an owned character or equipped weapon and a higher supported target. For Talent, select a named returned invested talent and count 1. Check that current levels fill and material requirements/shortages have a source timestamp. The service must confirm account material access; otherwise the result stays unavailable. **Enough** means the service credits enough for that plan, potentially including craftable items, without reporting an exact bag stack.
 6. Check wishes separately. If the official session supplies the additional valid wish cookies, the app may request authorization and import. If it does not, verify the unavailable status and use the [history-link fallback](CONNECTING.md#history-link-fallback). Do not assume notes access grants wish access.
 7. After a successful import, compare records with the game’s published history and export a backup. Missing newly made pulls can reflect publication delay; missing old records cannot be reconstructed without an older backup.
 
@@ -63,6 +63,7 @@ Use a controlled test installation or export the real archive before any erase/s
 | Action | Expected result |
 | --- | --- |
 | Import another UID while account A is linked | Reject it, including when the wish archive is empty |
+| Import a nonempty matching-UID backup | Merge accepted records while retaining the possible-gap notice; a reset in the file must not turn uncertain pity into an exact budget |
 | Paste a history link returning no UID | Do not treat the HoYoLAB account as proof of that independent link’s owner. Such a link cannot verify an existing/linked account; explicitly role-authorized generated empty history is a different case. |
 | Erase wish history while account A stays linked | Archive/credential removed and wish auto-refresh paused; account A still binds history imports |
 | Restart after clearing history | The native app restores the linked-account binding before allowing history mutations; another UID remains rejected |
@@ -81,6 +82,8 @@ Set a resin threshold and notification preference after receiving an account rea
 Test notification permission denied/allowed, channel blocking, and a later real reminder separately from the immediate test. Check screen-off operation and a reboot under the phone’s normal battery settings. Android can delay the requested account/history jobs and inexact alarms. Force-stop prevents normal background operation until the app is reopened. The app does not promise exact-minute notifications.
 
 For Ask AI, connect a separately deployed relay and send a real question only after its configuration is complete. Account connection does not automatically share account data with AI. Mock browser answers do not activate that service.
+
+If personal AI chat or an unsent draft exists, enter **Try demo** and visit Ask AI. Verify that messages, the draft, and connection settings are hidden and AI actions are disabled. Exit Demo and check the personal interface separately. This display check does not test a live AI request or erase saved data.
 
 ## Report contents and failures
 

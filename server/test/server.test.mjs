@@ -86,6 +86,31 @@ test('provider errors never include upstream key or body',async()=>{
   assert.throws(()=>extractAnswer({output:[]}),/usable/);
 });
 
+test('failed, cancelled and nonfinal provider responses cannot become answers or tool continuations',async()=>{
+  for(const status of ['failed','cancelled','in_progress','queued','unexpected']) {
+    assert.throws(()=>extractAnswer({...answer(),status,error:{message:'private-provider-detail'}}),error=>
+      error.status===502&&!error.message.includes('private-provider-detail'));
+    let calls=0;
+    const provider=createOpenAiProvider(config,async()=>{
+      calls++;
+      return jsonResponse({status,output:[{type:'function_call',name:'get_wish_summary',arguments:'{}',call_id:'must_not_continue'}]});
+    });
+    await assert.rejects(()=>provider(question,new AbortController().signal),error=>error.status===502);
+    assert.equal(calls,1);
+  }
+  assert.throws(()=>extractAnswer({...answer(),error:{message:'private-provider-detail'}}),error=>error.status===502);
+});
+
+test('incomplete answers disclose interruption without inventing a token-limit reason',()=>{
+  const limited=extractAnswer({...answer(),status:'incomplete',incomplete_details:{reason:'max_output_tokens'}});
+  assert.match(limited.answer,/reached the response limit/);
+  for(const reason of ['content_filter','steered',undefined]) {
+    const partial=extractAnswer({...answer(),status:'incomplete',incomplete_details:{reason}});
+    assert.match(partial.answer,/did not finish/);
+    assert.doesNotMatch(partial.answer,/reached the response limit/);
+  }
+});
+
 test('HTTP authentication, readiness and JSON validation precede paid requests',async t=>{
   let requests=0;
   const {base,post}=await withRelay(t,config,async()=>{requests++;return {answer:'Test answer',sources:[]};});
@@ -139,6 +164,24 @@ test('provider timeout aborts transport and releases the relay concurrency slot'
     return new Promise((resolve,reject)=>{
       options.signal.addEventListener('abort',()=>{aborted=true;reject(new Error('Synthetic timeout'));},{once:true});
     });
+  });
+  const {post}=await withRelay(t,{...config,timeout:25,concurrency:1},provider);
+  const first=await post();assert.equal(first.status,504);assert.equal(aborted,true);
+  assert.match((await first.json()).error,/timed out/);
+  assert.equal((await post()).status,200);assert.equal(calls,2);
+});
+
+test('provider timeout while reading the response body stays a timeout and releases concurrency',async t=>{
+  let calls=0,aborted=false;
+  const provider=createOpenAiProvider(config,async(url,options)=>{
+    calls++;
+    if(calls>1)return jsonResponse(answer());
+    return new Response(new ReadableStream({start(stream){
+      stream.enqueue(new TextEncoder().encode('{"output":'));
+      options.signal.addEventListener('abort',()=>{
+        aborted=true;stream.error(new DOMException('Synthetic body timeout','AbortError'));
+      },{once:true});
+    }}),{status:200});
   });
   const {post}=await withRelay(t,{...config,timeout:25,concurrency:1},provider);
   const first=await post();assert.equal(first.status,504);assert.equal(aborted,true);

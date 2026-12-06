@@ -44,7 +44,7 @@ public final class DiagnosticsProtocolTests {
         reject("{\"schemaVersion\":1,\"checks\":[{\"id\":\"frontend.modules\",\"status\":\"passed\"}]}");
         reject("{\"schemaVersion\":1,\"checks\":[{\"id\":\"frontend.modules\",\"status\":\"pass\"},{\"id\":\"frontend.modules\",\"status\":\"fail\"}]}");
         reject(new String(new char[8193]).replace('\0','x'));
-        JSONObject report=new JSONObject().put("schemaVersion",99).put("appVersion","1.1.1")
+        JSONObject report=new JSONObject().put("schemaVersion",99).put("appVersion","1.2.1")
             .put("hasRun",true).put("busy",false).put("generatedAt",1000).put("finishedAt",2000)
             .put("error","User secret exception authkey=SECRET_TOKEN").put("prompt","Private player question").put("uid","800123456")
             .put("device",new JSONObject().put("manufacturer","Test vendor").put("model","Test phone").put("androidRelease","15")

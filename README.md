@@ -1,16 +1,18 @@
 # Wishkeep for Android
 
-**Version 1.2.0 · versionCode 4 · Android 8.0 or newer · Genshin Impact Global servers**
+**Version 1.2.1 · versionCode 5 · Android 8.0 or newer · Genshin Impact Global servers**
 
 Wishkeep brings wish tracking, enhancement planning, account readings, farming reminders, and optional AI help into **Traveler’s Journal**, the selected B interface: warm paper colors, green accents, character and weapon artwork, and restrained motion. Today’s account readings and farming tasks sit beside the player’s saved upgrade goals.
 
 **New in 1.2:** connect through HoYoLAB’s own sign-in page on the phone. Wishkeep verifies the game account, reads supported data, and schedules subsequent refreshes. Resin, the game server, owned character levels, equipped gear, and supported upgrade-material shortages can come from the account. Wish authorization can also be generated when the sign-in supplies the required additional cookies. A game-generated history link remains a fallback.
 
+**1.2.1 audit fixes:** account material results require confirmed inventory access; imported backups retain uncertain-history labeling; clock corrections no longer trap refresh cooldowns; and Demo hides personal AI chat, drafts, and connection settings. See the [audit findings and verification limits](docs/AUDIT-2026-12-06.md).
+
 The account flow is implemented and covered by source review and synthetic checks. **A successful live HoYoLAB sign-in, account import, or notification on your physical phone has not been verified.** See [completed verification](docs/VERIFICATION.md) and [Test this phone](docs/PHONE_TEST.md). Permission given in ChatGPT does not create a remote connection to an Android phone.
 
 ## What is included
 
-| Area | Version 1.2 behavior |
+| Area | Version 1.2.1 behavior |
 | --- | --- |
 | Traveler’s Journal | Redesigned Today, Wishes, Enhance, Ask AI, Sync, and reminder screens; saved-goal artwork; responsive layouts and reduced-motion support |
 | Account connection | Visible first-party sign-in, verified Global game roles, encrypted native session storage, and separate source statuses and timestamps |
@@ -28,7 +30,7 @@ The core archive, local calculations, and reminders need no Wishkeep service acc
 
 ## Install and connect
 
-1. Open **`Wishkeep-v1.2.0-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
+1. Open **`Wishkeep-v1.2.1-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
 2. Open **Sync → Connect HoYoLAB**. Sign in on the visible official page and complete any verification there.
 3. Tap **Connect signed-in account**. Wishkeep checks the Global game roles owned by that session. Select a server if prompted; an existing archive must match the selected UID.
 4. Inspect **What is available from the account**. Notes, characters, calculator data, and wishes have separate results. Signing in alone does not establish that every source is available.
@@ -38,7 +40,7 @@ The core archive, local calculations, and reminders need no Wishkeep service acc
 
 This is an embedded first-party web sign-in, **not OAuth or an official third-party authorization grant**. Wishkeep has no custom game-password form and does not read password fields. Do not send passwords, login codes, cookies, or history URLs in chat or reports. [Account guide](docs/ACCOUNT_SYNC.md) · [Privacy](PRIVACY.md)
 
-**Try demo** uses isolated sample data. Real account readings and actions stay hidden or disabled in demo; sample wishes are never merged into the device archive.
+**Try demo** uses isolated sample data. Real account readings and actions stay hidden or disabled in demo; personal AI messages, the unsent question draft, and connection settings are also hidden. Sample wishes are never merged into the device archive. Demo keeps stored personal data, and enabled background refresh continues independently.
 
 ## What updates automatically
 
@@ -49,7 +51,7 @@ Supported facts are filled from the service after authentication. Goals, target 
 | UID, server, nickname, Adventure Rank | Verified linked-role data; the account server drives the reminder calendar |
 | Resin | Returned count, capacity, and recovery time replace the account reading; the value between polls is an estimate |
 | Characters and equipped gear | Battle Chronicle and calculator data; absent ascension, equipment, or invested talent fields remain unknown |
-| Selected-plan materials | Required and still-needed quantities; “Enough” does not reveal the full inventory stack |
+| Selected-plan materials | Required and still-needed quantities only when the service confirms account material data; credited resources may include craftable items, and “Enough” does not reveal a full inventory stack |
 | Wishes | A valid `cookie_token_v2` / `account_id_v2` / `account_mid_v2` session can request temporary game-history authorization; otherwise use a complete history URL |
 | Current Primogems/Fates and full inventory | **Unavailable through this integration.** Optional manual wallet and local inventory fields are separate from synced readings |
 
@@ -60,6 +62,8 @@ A basic HoYoLAB session can provide account readings without wish access. When t
 ## Wishes, backups, and account separation
 
 An exact pity count needs a known reset in available history. **≥ 42** means at least 42 recorded wishes without that reset. **≈** marks a count when the archive may have gaps. A known reset does not establish that a third-party backup is complete. “Since 4★+” counts from the latest four-star or five-star result; it is not a prediction of a particular four-star item.
+
+Nonempty JSON imports are conservatively marked as potentially incomplete, even when a five-star reset is present. Later live refresh does not certify the continuity of older imported records, so the uncertainty flag remains. A pity-based wish budget stays unavailable while that history is uncertain.
 
 Character Event types `301` and `400` share a pity group. Weapon Event, Standard, Chronicled, and Beginner are separate. Beginner and unknown groups get no guessed five-star cap. Wishkeep does not infer featured guarantees, won/lost 50:50, Capturing Radiance, Epitomized Path, or Fate Points solely from item names. Miliastra Wonderland Odes are outside this release. [Archive mapping](docs/SOURCES.md#archive-format-and-banner-mapping)
 
@@ -104,7 +108,7 @@ On Windows:
 .\gradlew.bat :app:assembleDebug
 ```
 
-Gradle writes the APK to `app/build/outputs/apk/debug/app-debug.apk`. The included GitHub Actions workflow provides a build route after you upload this source to your own repository. It does not publish an app to Google Play.
+Gradle writes the APK to `app/build/outputs/apk/debug/app-debug.apk`. The repository’s [GitHub Actions workflow](.github/workflows/android.yml) runs regression checks and the Android build/lint gate. Consult the [audit report](docs/AUDIT-2026-12-06.md) for the recorded result for this patch. This workflow does not publish an app to Google Play.
 
 ### Signing and updates
 

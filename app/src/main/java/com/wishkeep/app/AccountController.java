@@ -278,11 +278,11 @@ public final class AccountController {
         final String session; final boolean deep;
         synchronized (lock) {
             long now = System.currentTimeMillis();
-            if (!loaded || busy || !configuredLocked() || (!force && (!autoSync || "expired".equals(status) || now - lastAttempt < NOTES_INTERVAL))) {
+            if (!loaded || busy || !configuredLocked() || (!force && (!autoSync || "expired".equals(status) || !AccountProtocol.intervalElapsed(now, lastAttempt, NOTES_INTERVAL)))) {
                 if (completion != null) main.post(() -> completion.done(false)); return 0;
             }
-            if (force && now - lastAttempt < 30000) { error = "Wait a few seconds before refreshing again."; publish(); if (completion != null) main.post(() -> completion.done(false)); return 0; }
-            session = cookies; deep = force || now - lastDeep >= DEEP_INTERVAL || characters.length() == 0;
+            if (force && !AccountProtocol.intervalElapsed(now, lastAttempt, 30000)) { error = "Wait a few seconds before refreshing again."; publish(); if (completion != null) main.post(() -> completion.done(false)); return 0; }
+            session = cookies; deep = force || AccountProtocol.intervalElapsed(now, lastDeep, DEEP_INTERVAL) || characters.length() == 0;
         }
         return launch(session, (token, client) -> refreshData(token, client, deep, background), completion);
     }
@@ -353,7 +353,7 @@ public final class AccountController {
                     "Automatic wish refresh is paused in Sync. HoYoLAB readings can still update.");
                 persistLocked(); return;
             }
-            if (background && previous != null && System.currentTimeMillis() - previous.optLong("updatedAt") < DEEP_INTERVAL) return;
+            if (background && previous != null && !AccountProtocol.intervalElapsed(System.currentTimeMillis(), previous.optLong("updatedAt"), DEEP_INTERVAL)) return;
             if (!AccountProtocol.hasWishAccess(cookies)) {
                 sectionLocked("wishes", "unavailable", 0, "This session has no wish-history credential. Complete the additional official sign-in or connect a game history link."); persistLocked(); return;
             }
@@ -409,7 +409,7 @@ public final class AccountController {
             synchronized (lock) {
                 if (!configuredLocked()) throw new AccountProtocol.Problem("blocked", "Connect your HoYoLAB account to check its material shortages.");
                 if (busy) throw new AccountProtocol.Problem("blocked", "Wait for the account refresh to finish before checking this plan.");
-                if (System.currentTimeMillis() - lastPlanAttempt < 5000) throw new AccountProtocol.Problem("blocked", "Wait a few seconds before checking another plan.");
+                if (!AccountProtocol.intervalElapsed(System.currentTimeMillis(), lastPlanAttempt, 5000)) throw new AccountProtocol.Problem("blocked", "Wait a few seconds before checking another plan.");
                 session = cookies; selected = new JSONObject(role.toString()); lastPlanAttempt = System.currentTimeMillis();
                 accountPlan = new JSONObject().put("requestKey", input.getString("requestKey")).put("busy", true).put("status", "not_synced")
                     .put("updatedAt", 0).put("materials", new JSONArray()).put("error", "");
@@ -449,8 +449,8 @@ public final class AccountController {
                 if (!configuredLocked() || busy) return;
                 if (characterDetail != null && id.equals(characterDetail.optString("avatarId"))
                     && "available".equals(characterDetail.optString("status"))
-                    && System.currentTimeMillis() - characterDetail.optLong("updatedAt") < NOTES_INTERVAL) return;
-                if (System.currentTimeMillis() - lastDetailAttempt < 2000) return;
+                    && !AccountProtocol.intervalElapsed(System.currentTimeMillis(), characterDetail.optLong("updatedAt"), NOTES_INTERVAL)) return;
+                if (!AccountProtocol.intervalElapsed(System.currentTimeMillis(), lastDetailAttempt, 2000)) return;
                 boolean owned = false;
                 for (int i = 0; i < characters.length(); i++) if (id.equals(characters.getJSONObject(i).optString("id"))) owned = true;
                 for (int i = 0; i < calculator.length(); i++) if (id.equals(calculator.getJSONObject(i).optString("id"))) owned = true;

@@ -47,7 +47,7 @@
 
   <div class="app-shell">
     <header class="app-header">
-      <button class="brand" id="brand-home" aria-label="Wishkeep overview">
+      <button class="brand" id="brand-home">
         <span class="brand-mark"><svg class="icon"><use href="#i-star"/></svg><i></i></span>
         <span>Wishkeep<span class="brand-subtitle">A TRAVELER’S JOURNAL</span></span>
       </button>
@@ -73,7 +73,7 @@
         <div id="connect-invite" class="connect-invite"><div class="invite-star"><svg class="icon"><use href="#i-link"/></svg></div><div><h3>Bring your wishes home</h3><p>Connect a history link. Keep every imported wish.</p></div><button id="invite-connect" class="icon-button" aria-label="Connect wish history"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div id="banner-tabs" class="banner-tabs" role="tablist" aria-label="Wish banner"></div>
 
-        <article class="pity-card" id="pity-card" aria-label="Selected banner pity">
+        <div class="pity-card" id="pity-card" role="tabpanel" tabindex="0" aria-label="Selected banner pity">
           <div class="constellation" aria-hidden="true"><svg viewBox="0 0 350 360"><path d="m260 25 45 35-18 60 36 50M23 250l30 49 59-13 22 40M48 48l24 16 30-22"/><circle cx="260" cy="25" r="2"/><circle cx="305" cy="60" r="3"/><circle cx="287" cy="120" r="2"/><circle cx="323" cy="170" r="2"/><circle cx="23" cy="250" r="2"/><circle cx="53" cy="299" r="3"/><circle cx="112" cy="286" r="2"/><circle cx="134" cy="326" r="2"/><circle cx="48" cy="48" r="2"/><circle cx="72" cy="64" r="1.5"/><circle cx="102" cy="42" r="2"/></svg></div>
           <div class="card-kicker"><span id="pity-banner-title">Character Event</span><span class="small-tag" id="pity-tag">SHARED PITY</span></div>
           <div class="pity-orbit">
@@ -82,10 +82,10 @@
           </div>
           <div class="pity-caption"><svg class="icon"><use href="#i-star"/></svg><span id="pity-caption">Connect your history to see your progress</span></div>
           <div class="pity-footer"><div><span id="four-pity" class="footer-value">—</span><span>since last 4★+</span></div><div><span id="banner-total" class="footer-value">0</span><span>wishes saved here</span></div></div>
-        </article>
+        </div>
         <p id="pity-confidence" class="context-note">Pity is based on imported history. Missing older wishes can make it a lower bound.</p>
 
-        <div class="stats-grid" aria-label="Wish totals">
+        <div class="stats-grid" role="group" aria-label="Wish totals">
           <div class="stat-cell"><svg class="icon purple"><use href="#i-sparkles"/></svg><strong id="total-wishes">0</strong><span>Total wishes</span></div>
           <div class="stat-cell"><svg class="icon gold"><use href="#i-star"/></svg><strong id="total-five">0</strong><span>5★ pulls</span></div>
           <div class="stat-cell"><svg class="icon purple"><use href="#i-star"/></svg><strong id="total-four">0</strong><span>4★ pulls</span></div>
@@ -112,11 +112,12 @@
         <details id="saved-plans-panel" class="inventory-panel saved-plans-panel"><summary><span><svg class="icon"><use href="#i-book"/></svg>Saved enhancement plans</span><span id="saved-plans-count" class="optional-tag">0 / 20</span></summary><form id="planner-save-form"><label class="feature-field"><span>Choose a plan</span><select id="saved-plan-select" aria-label="Saved enhancement plan"><option value="">New draft</option></select></label><label class="feature-field saved-plan-name"><span>Plan name</span><input id="saved-plan-name" type="text" maxlength="60" autocomplete="off" placeholder="For example, Venti to level 90"></label><p id="saved-plan-status" class="field-hint" aria-live="polite">Save your levels, inventory, and material counts on this device.</p><div class="saved-plan-buttons"><button id="saved-plan-save" class="button secondary" type="submit">Save plan</button><button id="saved-plan-new" class="button secondary" type="button" hidden>Save as new</button></div><button id="saved-plan-delete" class="text-button saved-plan-delete" type="button" hidden><svg class="icon"><use href="#i-trash"/></svg>Delete saved plan</button><p id="saved-plan-error" class="feature-error" role="alert" hidden></p><p class="feature-note">Plans stay on this device. Save changes before switching plans; loading a plan restores its saved levels and inventory.</p></form></details>
         <details id="combined-goals-panel" class="combined-goals-panel" hidden><summary><span>Combine saved goals</span><span class="optional-tag">RAW TOTALS</span></summary><p class="feature-note">Add up the saved versions of your selected plans. These totals are before inventory deductions, so shared materials are never deducted twice. Avoid selecting overlapping upgrades.</p><div id="combined-goal-choices" class="combined-goal-choices" role="group" aria-label="Saved goals to combine"></div><div class="combined-goals-total"><span id="combined-goals-count">0 goals selected</span><div><strong id="combined-goals-mora">0</strong><span>Mora required</span></div></div><div id="combined-goals-materials" class="combined-goals-materials"></div><p id="combined-goals-error" class="feature-error" role="alert" hidden></p></details>
         <div class="kind-tabs" role="tablist" aria-label="Enhancement category">
-          <button class="kind-tab active" data-kind="character" role="tab" aria-selected="true"><svg class="icon"><use href="#i-person"/></svg><span>Character</span></button>
-          <button class="kind-tab" data-kind="weapon" role="tab" aria-selected="false"><svg class="icon"><use href="#i-sword"/></svg><span>Weapon</span></button>
-          <button class="kind-tab" data-kind="artifact" role="tab" aria-selected="false"><svg class="icon"><use href="#i-star"/></svg><span>Artifact</span></button>
-          <button class="kind-tab" data-kind="talent" role="tab" aria-selected="false"><svg class="icon"><use href="#i-book"/></svg><span>Talent</span></button>
+          <button id="planner-kind-character" class="kind-tab active" data-kind="character" role="tab" aria-controls="planner-panel" aria-selected="true" tabindex="0"><svg class="icon"><use href="#i-person"/></svg><span>Character</span></button>
+          <button id="planner-kind-weapon" class="kind-tab" data-kind="weapon" role="tab" aria-controls="planner-panel" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-sword"/></svg><span>Weapon</span></button>
+          <button id="planner-kind-artifact" class="kind-tab" data-kind="artifact" role="tab" aria-controls="planner-panel" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-star"/></svg><span>Artifact</span></button>
+          <button id="planner-kind-talent" class="kind-tab" data-kind="talent" role="tab" aria-controls="planner-panel" aria-selected="false" tabindex="-1"><svg class="icon"><use href="#i-book"/></svg><span>Talent</span></button>
         </div>
+        <div id="planner-panel" role="tabpanel" aria-labelledby="planner-kind-character">
         <div id="planner-art-card" class="planner-art-card" hidden><div id="planner-art-visual" class="planner-art-visual" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></div><div class="planner-art-copy"><span id="planner-art-category" class="planner-art-category">CHARACTER</span><h2 id="planner-art-name"></h2><p id="planner-art-range"></p><span id="planner-art-stars" class="planner-art-stars" aria-hidden="true"></span></div></div>
         <form id="planner-form" class="planner-form" novalidate>
           <div class="feature-panel">
@@ -151,13 +152,14 @@
           <ul id="plan-notes" class="plan-notes"></ul>
           <button id="plan-ask" class="button secondary wide"><svg class="icon"><use href="#i-chat"/></svg>Ask AI about this plan</button>
         </div>
+        </div>
         <button id="planner-open-reminders" class="planner-reminders-link text-button"><svg class="icon"><use href="#i-bell"/></svg>Farming &amp; resin reminders</button>
         <details class="data-details"><summary>Calculation scope &amp; sources</summary><p id="planner-data-note">Uses bundled enhancement data. Normal level upgrades, ascensions, and talent recipes are calculated from the selected inputs. Check any listed exceptions before farming.</p><div id="planner-sources" class="source-links"></div></details>
       </section>
 
       <section id="page-assistant" class="page feature-page" aria-labelledby="assistant-heading" hidden>
         <div class="page-intro feature-intro"><p class="eyebrow">A SECOND OPINION IN TEYVAT</p><div class="feature-title-line"><h1 id="assistant-heading">Your companion<span>.</span></h1><button id="ai-settings-toggle" class="icon-button" aria-label="AI connection settings" aria-expanded="false"><svg class="icon"><use href="#i-settings"/></svg></button></div><p class="page-subtitle">Teams, builds, farming, quests. Start anywhere.</p></div>
-        <div id="ai-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>AI messages are disabled in demo. Exit demo to connect your own assistant.</p></div>
+        <div id="ai-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Your personal AI conversation, draft and connection settings are hidden in demo. Exit demo to use your assistant.</p></div>
         <div class="ai-status-line"><span class="status-pill" id="ai-status"><i></i>AI not connected</span><span class="ai-status-caption">Your questions. Your service.</span></div>
         <div id="ai-setup-invite" class="ai-setup-invite"><div class="ai-orbit" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg><i></i><b></b></div><h2>A little help for your next adventure.</h2><p>Connect an AI service to ask questions and get personalized guidance. The enhancement calculator already works offline.</p><button id="ai-open-setup" class="button secondary wide">Set up AI connection <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <form id="ai-settings" class="feature-panel ai-settings" hidden>
@@ -222,14 +224,61 @@
         <button id="open-diagnostics" class="action-row diagnostics-entry"><span class="action-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><strong>Test this phone</strong><small>Run app checks and create a shareable report</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
         <button id="privacy-note" class="privacy-card"><svg class="icon"><use href="#i-shield"/></svg><span><strong>Made for keeping, not spending.</strong><small>No ads. No wish purchases. No account password.</small></span></button>
         <div class="danger-actions"><button id="disconnect" class="text-button">Disconnect history link</button><button id="clear-data" class="text-button danger">Erase wish history</button></div>
-        <p class="app-version">WISHKEEP 1.2.0 <span>·</span> An independent Genshin wish journal.<br>Not affiliated with HoYoverse.</p>
+        <details id="credits-panel" class="account-details credits-panel">
+          <summary>Credits &amp; licenses</summary>
+          <p>Wishkeep is an independent fan project. Genshin Impact artwork belongs to HoYoverse. The bundled character and weapon thumbnails come from Paimon.moe; attribution does not imply official endorsement or transfer artwork rights.</p>
+          <p>The calculator data and reference code include the following notices. Copies are bundled with this app for offline access.</p>
+          <details class="license-notice"><summary>Paimon.moe data — MIT license</summary><pre>MIT License
+
+Copyright (c) 2021 Made Baruna
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+          <details class="license-notice"><summary>genshin.py reference — MIT license</summary><pre>MIT License
+
+Copyright (c) 2021 sadru
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+        </details>
+        <p class="app-version">WISHKEEP 1.2.1 <span>·</span> An independent Genshin wish journal.<br>Not affiliated with HoYoverse.</p>
       </section>
 
       <section id="page-diagnostics" class="page feature-page" aria-labelledby="diagnostics-heading" hidden>
         <button id="diagnostics-back" class="text-button diagnostics-back"><svg class="icon"><use href="#i-arrow"/></svg>Back to Sync</button>
         <div class="page-intro feature-intro"><p class="eyebrow">CHECK THIS INSTALLED COPY</p><h1 id="diagnostics-heading">Test this phone<span>.</span></h1><p class="page-subtitle">Run the checks here, then share the report.</p></div>
         <div id="diagnostics-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Exit demo to test the installed app on your phone.</p></div>
-        <div id="diagnostics-unavailable" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Install Wishkeep 1.2.0 or later on Android to use phone diagnostics.</p></div>
+        <div id="diagnostics-unavailable" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Install Wishkeep 1.2.1 or later on Android to use phone diagnostics.</p></div>
         <section class="diagnostics-card diagnostics-start" aria-labelledby="diagnostics-run-heading"><div class="diagnostics-step"><span>1</span><h2 id="diagnostics-run-heading">Run phone checks</h2></div><p class="feature-note">Checks the installed app’s calculators, screen, native bridge, and Android integration using built-in samples. Nothing runs until you press the button.</p><button id="diagnostics-run" class="button primary wide"><svg class="icon"><use href="#i-shield"/></svg><span>Run phone checks</span></button><p class="diagnostics-private"><svg class="icon"><use href="#i-check"/></svg>No account data or network requests</p></section>
         <p id="diagnostics-error" class="feature-error" role="alert" hidden></p>
         <section class="diagnostics-results" aria-labelledby="diagnostics-results-heading"><div class="section-heading"><h2 id="diagnostics-results-heading">Check results</h2><span id="diagnostics-summary" class="diagnostics-badge not_tested">Not run</span></div><p id="diagnostics-run-time" class="field-hint">No phone test has been run yet.</p><div id="diagnostics-empty" class="diagnostics-empty"><svg class="icon"><use href="#i-shield"/></svg><p>Tap <strong>Run phone checks</strong> to test this installed copy.</p></div><div id="diagnostics-checks" class="diagnostics-checks" role="list" aria-live="polite"></div></section>

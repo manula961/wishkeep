@@ -14,6 +14,14 @@ public final class AccountProtocolTests {
     }
     private static JSONObject json(String value) throws Exception { return new JSONObject(value); }
     public static void main(String[] args) throws Exception {
+        check(AccountProtocol.intervalElapsed(1000, 0, 900000), "No previous attempt is immediately due");
+        check(!AccountProtocol.intervalElapsed(1000999, 1000000, 1000), "Cooldown remains active just before its boundary");
+        check(AccountProtocol.intervalElapsed(1001000, 1000000, 1000), "Cooldown expires at its exact boundary");
+        check(AccountProtocol.intervalElapsed(1000, 1000000, 900000), "Clock rollback expires a saved refresh timestamp");
+        check(AccountProtocol.intervalElapsed(1000, 1000000, 5000), "Clock rollback releases manual plan cooldown");
+        check(AccountProtocol.intervalElapsed(Long.MAX_VALUE, 1, 900000), "Long elapsed interval does not overflow");
+        check(!AccountProtocol.intervalElapsed(Long.MAX_VALUE, Long.MAX_VALUE - 1, 1000), "Recent far-future reading keeps normal cooldown");
+        reject(() -> AccountProtocol.intervalElapsed(1000, 1, 0), "Invalid interval rejected");
         String session = "ltuid_v2=12345; ltoken_v2=v2_token-abc+=; ltmid_v2=mid; account_id_v2=12345; account_mid_v2=mid; cookie_token_v2=ct_abc-123";
         String filtered = AccountProtocol.cookies(session + "; login_ticket=SHOULD_NOT_KEEP; tracking=analytics");
         check(filtered.contains("ltoken_v2=v2_token-abc+="), "Cookie punctuation must survive");
@@ -94,13 +102,20 @@ public final class AccountProtocolTests {
         check(explicitDetail.getJSONArray("talents").getJSONObject(0).getBoolean("baseLevelKnown") && !explicitDetail.getJSONArray("talents").getJSONObject(0).has("name"), "Detail does not invent absent talent names");
         check(explicitDetail.getJSONObject("weapon").getInt("level") == 80 && !explicitDetail.getJSONObject("weapon").has("ascension"), "Detail keeps explicit weapon level without invented ascension");
 
-        JSONObject result = AccountProtocol.planResult(json("{\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":1000,\"lack_num\":0},{\"id\":100023,\"name\":\"Cecilia\",\"num\":60,\"lack_num\":20}],\"cookie\":\"SECRET\"}"), input, 123);
+        JSONObject result = AccountProtocol.planResult(json("{\"has_user_info\":true,\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":1000,\"lack_num\":0},{\"id\":100023,\"name\":\"Cecilia\",\"num\":60,\"lack_num\":20}],\"cookie\":\"SECRET\"}"), input, 123);
         JSONObject enough = result.getJSONArray("materials").getJSONObject(0), shortfall = result.getJSONArray("materials").getJSONObject(1);
-        check(enough.getLong("ownedAtLeast") == 1000 && !enough.getBoolean("ownedExact"), "Sufficient inventory is lower bound only");
-        check(shortfall.getInt("missing") == 20 && shortfall.getInt("ownedAtLeast") == 40 && shortfall.getBoolean("ownedExact"), "Positive shortage gives exact currently usable quantity");
+        check(enough.getLong("creditedTowardPlan") == 1000 && !enough.has("ownedExact") && !enough.has("ownedAtLeast"), "Sufficient plan credit is not an exact inventory claim");
+        check(shortfall.getInt("missing") == 20 && shortfall.getInt("creditedTowardPlan") == 40 && !shortfall.has("ownedExact"), "Positive shortage retains plan credit without claiming a bag stack");
         check(!result.toString().contains("SECRET") && result.getString("requestKey").equals("plan-1"), "Calculation response scoped to requested plan");
-        reject(() -> AccountProtocol.planResult(json("{\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":1000}]}"), input, 1), "Missing shortage field never becomes zero");
-        reject(() -> AccountProtocol.planResult(json("{\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":10,\"lack_num\":11}]}"), input, 1), "Impossible shortage rejected");
+        reject(() -> AccountProtocol.planResult(json("{\"has_user_info\":true,\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":1000}]}"), input, 1), "Missing shortage field never becomes zero");
+        reject(() -> AccountProtocol.planResult(json("{\"has_user_info\":true,\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":10,\"lack_num\":11}]}"), input, 1), "Impossible shortage rejected");
+        JSONObject noInventory = json("{\"has_user_info\":false,\"overall_consume\":[{\"id\":202,\"name\":\"Mora\",\"num\":1000,\"lack_num\":0}]}");
+        try { AccountProtocol.planResult(noInventory, input, 1); throw new AssertionError("Unverified account materials accepted"); }
+        catch (AccountProtocol.Problem unavailable) { check(unavailable.status.equals("unavailable"), "No account data is explicitly unavailable rather than Enough"); }
+        noInventory.remove("has_user_info");
+        reject(() -> AccountProtocol.planResult(noInventory, input, 1), "Missing account material capability never implies success");
+        noInventory.put("has_user_info", "true");
+        reject(() -> AccountProtocol.planResult(noInventory, input, 1), "Inventory capability requires a boolean");
         try { AccountProtocol.response(json("{\"retcode\":10001,\"message\":\"authkey=SECRET https://private\",\"data\":{}}")); throw new AssertionError(); }
         catch (AccountProtocol.Problem problem) { check(problem.status.equals("expired") && !problem.getMessage().contains("SECRET"), "Credential error sanitized"); }
         try { AccountProtocol.response(json("{\"retcode\":1034,\"message\":\"private challenge details\",\"data\":{}}")); throw new AssertionError(); }

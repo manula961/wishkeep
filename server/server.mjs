@@ -67,9 +67,17 @@ function secureUrl(value) {
   try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password; } catch { return false; }
 }
 
+function validateProviderResponse(response) {
+  if (!object(response) || !Array.isArray(response.output)) throw new PublicError(502, 'The model returned an unsupported response.');
+  // HTTP 200 does not establish that generation succeeded. Never display partial
+  // output from failed/cancelled responses or continue their tool requests.
+  if (response.error || (response.status !== undefined && !['completed', 'incomplete'].includes(response.status)))
+    throw new PublicError(502, 'The model did not complete the request. Try again or check the model service.');
+}
+
 /** Source offsets allow clickable inline citations without HTML interpretation. */
 export function extractAnswer(response) {
-  if (!object(response) || !Array.isArray(response.output)) throw new PublicError(502, 'The model returned an unsupported response.');
+  validateProviderResponse(response);
   let answer = ''; const citations = [];
   for (const item of response.output) {
     if (item?.type !== 'message' || !Array.isArray(item.content)) continue;
@@ -90,7 +98,9 @@ export function extractAnswer(response) {
     }
   }
   if (!answer.trim() || answer.length > 11800) throw new PublicError(502, 'The model did not return a usable answer. Try a shorter question.');
-  if (response.status === 'incomplete') answer += '\n\n[The answer reached the response limit. Ask a narrower follow-up.]';
+  if (response.status === 'incomplete') answer += response.incomplete_details?.reason === 'max_output_tokens'
+    ? '\n\n[The answer reached the response limit. Ask a narrower follow-up.]'
+    : '\n\n[The model did not finish this answer. Try a narrower follow-up.]';
   return { answer, sources: citations.slice(0, 12) };
 }
 
@@ -112,7 +122,7 @@ function instructions(webSearch) {
   ].join('\n\n');
 }
 
-async function boundedJson(response) {
+async function boundedJson(response, signal) {
   const reader = response.body?.getReader();
   if (!reader) throw new PublicError(502, 'The model service returned an empty response.');
   let total = 0; const chunks = [];
@@ -124,7 +134,11 @@ async function boundedJson(response) {
       chunks.push(Buffer.from(value));
     }
     return JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  } catch (failure) { if (failure instanceof PublicError) throw failure; throw new PublicError(502, 'The model service returned invalid JSON.'); }
+  } catch (failure) {
+    if (signal.aborted) throw new PublicError(504, 'The AI request timed out.');
+    if (failure instanceof PublicError) throw failure;
+    throw new PublicError(502, 'The model service returned invalid JSON.');
+  } finally { reader.releaseLock(); }
 }
 
 export function createOpenAiProvider(config, fetcher = fetch) {
@@ -146,8 +160,8 @@ export function createOpenAiProvider(config, fetcher = fetch) {
         if (response.status === 401 || response.status === 403) throw new PublicError(503, 'The relay owner needs to check the model service credentials.');
         throw new PublicError(502, 'The model service rejected the request. Check the configured model and tool support.');
       }
-      const body = await boundedJson(response);
-      if (!Array.isArray(body.output)) throw new PublicError(502, 'The model returned an unsupported response.');
+      const body = await boundedJson(response, signal);
+      validateProviderResponse(body);
       const calls = body.output.filter(item => item?.type === 'function_call');
       if (!calls.length) return extractAnswer(body);
       if (calls.length > 2 || round === 2) throw new PublicError(502, 'The assistant could not finish within its tool limit. Try a more specific question.');

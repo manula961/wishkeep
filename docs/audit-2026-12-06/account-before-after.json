@@ -1,0 +1,12 @@
+{
+  "baselineCommit": "c0d2aa84ba3005f035cb07b68c9e42ed7ce70431",
+  "scope": "Actual baseline and updated native classes compiled against identical synthetic fixtures; not a live login or inventory request.",
+  "baseline": {
+    "missingInventoryStatus": "available",
+    "alternateBasicSessionRetained": false
+  },
+  "fixed": {
+    "missingInventoryStatus": "unavailable",
+    "alternateBasicSessionRetained": true
+  }
+}

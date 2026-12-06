@@ -30,7 +30,7 @@ const { chromium } = require('playwright-core');
     page.on('console', message => { if (message.type() === 'error' && !message.text().includes('404')) errors.push(message.text()); });
     await page.addInitScript(() => {
       window.diagCalls = []; window.accountReads = 0;
-      window.mockDiagnostic = { schemaVersion: 1, appVersion: '1.2.0', generatedAt: 0, finishedAt: 0, hasRun: false, busy: false, error: '', device: { manufacturer: 'Example', model: 'Test phone', androidRelease: '15', api: 35, webViewVersion: '135.0.0.0' }, checks: [], notification: { postedAt: 0, confirmedAt: 0, openedAt: 0, confirmationMethod: 'none' } };
+      window.mockDiagnostic = { schemaVersion: 1, appVersion: '1.2.1', generatedAt: 0, finishedAt: 0, hasRun: false, busy: false, error: '', device: { manufacturer: 'Example', model: 'Test phone', androidRelease: '15', api: 35, webViewVersion: '135.0.0.0' }, checks: [], notification: { postedAt: 0, confirmedAt: 0, openedAt: 0, confirmationMethod: 'none' } };
       window.finishDiagnostics = () => {
         const payload = window.diagCalls.filter(call => call[0] === 'run').at(-1)[1];
         window.mockDiagnostic = { ...window.mockDiagnostic, hasRun: true, busy: false, finishedAt: Date.now(), checks: payload.checks.map(check => ({ ...check, label: check.id.replace('frontend.', ''), detail: 'Fixed sample check.' })).concat([{ id: 'device.battery_optimization', label: 'Battery settings', status: 'info', detail: 'Android scheduling can vary.' }, { id: 'network.game', label: 'Live game service', status: 'not_tested', detail: 'No game account or network request was used.' }, { id: 'network.ai', label: 'AI provider', status: 'not_tested', detail: 'No AI request was sent.' }]) };
@@ -82,14 +82,14 @@ const { chromium } = require('playwright-core');
     await page.locator('#diagnostics-copy').click(); await page.locator('#diagnostics-export').click(); await page.locator('#diagnostics-permission').click();
     for (const action of ['copy', 'export', 'permission']) assert((await page.evaluate(() => window.diagCalls)).some(call => call[0] === action));
     checks.push('Posted, opened and manually confirmed notifications stay distinct; export and permission actions are explicit');
-    await page.evaluate(() => { window.realCalculate = WishPlanner.calculate; WishPlanner.calculate = () => ({ exp: 0, mora: 0, remainingExp: 0 }); window.realJourney = WishJourney; window.WishJourney = undefined; window.mockDiagnostic.appVersion = '1.0.0'; });
+    await page.evaluate(() => { window.realCalculate = WishPlanner.calculate; WishPlanner.calculate = () => ({ exp: 0, mora: 0, remainingExp: 0 }); window.realJourney = WishJourney; window.WishJourney = undefined; window.mockDiagnostic.appVersion = '1.2.0'; });
     let runs = await page.evaluate(() => window.diagCalls.filter(call => call[0] === 'run').length);
     await page.locator('#diagnostics-run').click(); await page.waitForFunction(count => window.diagCalls.filter(call => call[0] === 'run').length > count, runs);
     payload = await page.evaluate(() => window.diagCalls.filter(call => call[0] === 'run').at(-1)[1]);
     const byId = Object.fromEntries(payload.checks.map(check => [check.id, check.status]));
     assert.equal(byId['frontend.modules'], 'fail'); assert.equal(byId['frontend.planner_character'], 'fail'); assert.equal(byId['frontend.planner_artifact'], 'fail');
     assert.equal(byId['frontend.journey_budget'], 'not_tested'); assert.equal(byId['frontend.journey_resin'], 'not_tested'); assert.equal(byId['frontend.bridge_roundtrip'], 'fail');
-    await page.evaluate(() => { WishPlanner.calculate = window.realCalculate; window.WishJourney = window.realJourney; window.mockDiagnostic.appVersion = '1.2.0'; window.finishDiagnostics(); });
+    await page.evaluate(() => { WishPlanner.calculate = window.realCalculate; window.WishJourney = window.realJourney; window.mockDiagnostic.appVersion = '1.2.1'; window.finishDiagnostics(); });
     assert((await page.locator('#diagnostics-summary').innerText()).includes('need attention'));
     checks.push('Wrong calculations, missing modules and mismatched native versions cannot produce passing reports');
     const venti = await page.evaluate(() => WishPlanner.meta.characters.find(item => item.name === 'Venti').id);

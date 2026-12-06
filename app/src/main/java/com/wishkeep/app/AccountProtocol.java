@@ -16,6 +16,11 @@ import java.util.Set;
 public final class AccountProtocol {
     private AccountProtocol() { }
     public static final int MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
+    /** A corrected device clock must not trap a refresh or cooldown behind a future timestamp. */
+    static boolean intervalElapsed(long now, long previous, long interval) {
+        if (interval <= 0) throw new IllegalArgumentException("A positive refresh interval is required.");
+        return previous <= 0 || now < previous || now - previous >= interval;
+    }
     static final String[] COOKIE_NAMES = {"ltuid_v2", "ltoken_v2", "ltmid_v2", "account_id_v2",
         "cookie_token_v2", "account_mid_v2", "ltuid", "ltoken", "account_id", "cookie_token"};
     private static final Set<String> ALLOWED = new HashSet<>();
@@ -412,20 +417,23 @@ public final class AccountProtocol {
         return item;
     }
     public static JSONObject planResult(JSONObject raw, JSONObject input, long now) throws Exception {
+        if (!Boolean.TRUE.equals(raw.opt("has_user_info")))
+            throw new Problem("unavailable", "HoYoLAB did not include this account's material data. Check calculator inventory access on the official page, then try again.");
         JSONArray consume = raw.optJSONArray("overall_consume");
         if (consume == null || consume.length() > 300) throw invalid();
         JSONArray materials = new JSONArray(); Set<String> seen = new HashSet<>();
         for (int i = 0; i < consume.length(); i++) {
             JSONObject row = consume.getJSONObject(i); String id = id(row.get("id")); if (!seen.add(id)) throw invalid();
             long required = number(row.get("num"), 0, 999999999), missing = number(row.get("lack_num"), 0, required);
+            // Credited material can include craftable lower-tier items; it is not an exact bag stack.
             materials.put(new JSONObject().put("id", id).put("name", text(row.get("name"), 120)).put("required", required)
-                .put("missing", missing).put("ownedAtLeast", required - missing).put("ownedExact", missing > 0));
+                .put("missing", missing).put("creditedTowardPlan", required - missing));
         }
         return new JSONObject().put("requestKey", input.getString("requestKey")).put("kind", input.getString("kind"))
             .put("avatarId", input.getString("avatarId")).put("toLevel", input.getInt("toLevel")).put("busy", false)
             .put("status", "available").put("updatedAt", now).put("materials", materials).put("error", "")
             .put("source", "HoYoLAB Enhancement Progression Calculator")
-            .put("scope", "Shortages for this plan; sufficient balances are lower bounds, not an inventory export.");
+            .put("scope", "Shortages for this plan; credited material may include craftable items, not an inventory export.");
     }
     public static JSONObject section(String status, long at, String message) throws Exception {
         if (!new HashSet<String>(java.util.Arrays.asList("not_synced", "available", "unavailable", "blocked", "expired", "error")).contains(status)) throw invalid();

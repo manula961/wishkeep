@@ -145,12 +145,13 @@ public final class SyncCoordinator {
     }
     public void foregroundRefresh() {
         if (!AccountController.get(context).isReadyForHistory()) { awaitAccountForRefresh(); return; }
-        if (active != null || System.currentTimeMillis() - lastAttempt < 15 * 60_000L) return;
+        long now = System.currentTimeMillis();
+        if (active != null || !AccountProtocol.intervalElapsed(now, lastAttempt, 15 * 60_000L)) return;
         try {
             JSONObject data = new JSONObject(state);
             if (data.optBoolean("autoSync", true) && data.optBoolean("hasConnection")
                 && !"expired".equals(data.optString("connectionStatus"))
-                && System.currentTimeMillis() - data.optLong("lastSync") > 15 * 60_000L) {
+                && AccountProtocol.intervalElapsed(now, data.optLong("lastSync"), 15 * 60_000L)) {
                 sync(null, true, null);
             }
         } catch (Exception ignored) { }

@@ -53,7 +53,9 @@ public final class LoginPolicy {
         Map<String, String> lab = read(hoyolabHeader), account = read(accountHeader);
         Map<String, String> chosen = new LinkedHashMap<>(hasBasic(lab) || hasTrio(lab) ? lab : account);
         // Never combine a stronger token trio with a different account's basic session.
-        String basicId = chosen.containsKey("ltuid_v2") ? chosen.get("ltuid_v2") : chosen.get("ltuid");
+        String basicId = chosen.get("ltuid_v2");
+        if (basicId == null) basicId = chosen.get("account_id_v2");
+        if (basicId == null) basicId = chosen.get("ltuid");
         if (!hasTrio(chosen) && hasTrio(account) && basicId != null && basicId.equals(account.get("account_id_v2"))) {
             for (String key : Arrays.asList("account_id_v2", "account_mid_v2", "cookie_token_v2"))
                 chosen.put(key, account.get(key));
@@ -76,7 +78,7 @@ public final class LoginPolicy {
     }
 
     private static boolean hasBasic(Map<String, String> cookies) {
-        return cookies.containsKey("ltoken_v2") && cookies.containsKey("ltuid_v2")
+        return cookies.containsKey("ltoken_v2") && (cookies.containsKey("ltuid_v2") || cookies.containsKey("account_id_v2"))
                 || cookies.containsKey("ltoken") && cookies.containsKey("ltuid");
     }
     private static boolean hasTrio(Map<String, String> cookies) {

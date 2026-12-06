@@ -57,7 +57,12 @@ public final class UigfCodec {
             } else if (version.matches("v?2\\.[0-9]+")) {
                 uid = info.optString("uid", "");
                 lang = info.optString("lang", "en-us");
-                timezone = info.has("region_time_zone") ? Integer.valueOf(info.getInt("region_time_zone")) : inferEstablishedServerTimezone(uid);
+                if (info.has("region_time_zone")) {
+                    Object zone = info.get("region_time_zone");
+                    if (!(zone instanceof Number) || ((Number) zone).doubleValue() != ((Number) zone).intValue())
+                        throw new IllegalArgumentException("This older backup uses an unsupported server time zone. Re-export with the game's integer server offset; Wishkeep will not round or change your wish timestamps.");
+                    timezone = info.getInt("region_time_zone");
+                } else timezone = inferEstablishedServerTimezone(uid);
                 if (timezone == null)
                     throw new IllegalArgumentException("This older backup has no server time zone. Export it in UIGF v4 format and try again.");
                 list = root.getJSONArray("list");
@@ -138,7 +143,7 @@ public final class UigfCodec {
         JSONObject root = new JSONObject();
         JSONObject info = new JSONObject();
         info.put("export_timestamp", timestampSeconds); info.put("export_app", "Wishkeep");
-        info.put("export_app_version", "1.2.0"); info.put("version", "v4.2");
+        info.put("export_app_version", "1.2.1"); info.put("version", "v4.2");
         root.put("info", info);
         JSONObject account = new JSONObject();
         account.put("uid", uid); account.put("timezone", timezone);

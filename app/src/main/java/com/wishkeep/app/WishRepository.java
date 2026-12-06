@@ -87,11 +87,13 @@ public final class WishRepository {
                     if (record.rank == 4) four++;
                 }
                 result.put("fiveStars", five); result.put("fourStars", four);
-                result.put("lastSync", Long.parseLong(store.meta("last_sync", "0")));
+                long lastSync = Long.parseLong(store.meta("last_sync", "0"));
+                result.put("lastSync", lastSync);
                 result.put("hasConnection", hasToken()); result.put("autoSync", autoSyncEnabled());
                 result.put("connectionStatus", connectionStatus());
                 result.put("statusMessage", settings.getString("message", "Connect a wish-history link to start importing."));
-                result.put("historyMayHaveGaps", "true".equals(store.meta("source_gap", "false")));
+                result.put("historyMayHaveGaps", PityCalculator.historyMayHaveGaps(records.size(),
+                        lastSync, "true".equals(store.meta("source_gap", "false"))));
                 result.put("historyTruncated", records.size() > DISPLAY_LIMIT);
                 JSONArray banners = new JSONArray();
                 for (PityCalculator.Banner banner : PityCalculator.calculate(records)) {
@@ -158,6 +160,8 @@ public final class WishRepository {
                     throw new WishClient.SafeException("Connect a fresh wish-history link to resume automatic refresh. Your saved wishes are safe.", true);
                 HistoryLink link = HistoryLink.parse(secret);
                 String savedUid = store.meta("uid", "");
+                boolean unverifiedLegacyImport = PityCalculator.historyMayHaveGaps(store.hasRecords() ? 1 : 0,
+                        Long.parseLong(store.meta("last_sync", "0")), false);
                 if (effectiveUid != null) WishIdentity.verify(effectiveUid, savedUid, "", false);
                 // A replacement URL may point to another account. Never let an old checkpoint
                 // stop that account's identity check, and never combine its rows with ours.
@@ -176,7 +180,7 @@ public final class WishRepository {
                     batch.timezone = UigfCodec.inferEstablishedServerTimezone(batch.uid);
                 if (replacement) vault.save(link.canonicalSecret());
                 store.merge(batch.records, batch.uid, batch.timezone, link.lang,
-                        batch.checkpoints, System.currentTimeMillis(), batch.sourceGap);
+                        batch.checkpoints, System.currentTimeMillis(), batch.sourceGap || unverifiedLegacyImport);
                 String message = batch.sourceGap
                         ? "Refresh complete. Some older game records are no longer available; import an older backup to fill any gaps."
                         : "History is up to date with the records currently available from the game.";
@@ -207,8 +211,9 @@ public final class WishRepository {
                 if (!linkedAccountUid.isEmpty()) WishIdentity.verify(linkedAccountUid, savedUid, "", false);
                 UigfCodec.ImportData data = UigfCodec.decode(text, linkedAccountUid.isEmpty() ? savedUid : linkedAccountUid);
                 if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-                // Imports never set network checkpoints: a backup may be incomplete.
-                store.merge(data.records, data.uid, data.timezone, data.lang, null, null, false);
+                // Imports never set network checkpoints or establish continuity. A valid
+                // backup can omit wishes even when it contains a five-star reset anchor.
+                store.merge(data.records, data.uid, data.timezone, data.lang, null, null, !data.records.isEmpty());
                 settings.edit().putString("message", "Backup imported. Existing wishes were kept and duplicate IDs were skipped. Pity depends on complete records since the last rarity anchor.").apply();
             } catch (IllegalArgumentException e) {
                 throw new Exception(e.getMessage());

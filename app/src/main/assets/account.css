@@ -57,3 +57,8 @@
 @keyframes account-breathe { 50% { opacity:.5; } }
 @media(max-width:360px) { .account-plan { padding:13px; } .account-heading h2 { font-size:21px; } .account-roster { gap:7px; } .account-character strong { font-size:10px; } }
 @media(prefers-reduced-motion:reduce) { .account-badge.busy { animation:none; } }
+.credits-panel { margin-top: 20px; }
+.credits-panel p { color: var(--muted, #666b60); font-size: 13px; line-height: 1.65; }
+.credits-panel .license-notice { margin-top: 12px; }
+.credits-panel .license-notice summary { font-size: 13px; }
+.credits-panel pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.65 ui-monospace, monospace; color: var(--ink, #263c32); padding: 12px; border: 1px solid rgba(47, 116, 100, .18); border-radius: 10px; }

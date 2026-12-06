@@ -1,0 +1,36 @@
+{
+  "baselineCommit": "c0d2aa84ba3005f035cb07b68c9e42ed7ce70431",
+  "scope": "The same three synthetic privacy/clock scenarios before and after their fixes. The final five-group suite also checks offline notices and keyboard tabs.",
+  "baseline": {
+    "result": "FAIL",
+    "checks": [],
+    "failures": [
+      {
+        "check": "Demo hides private AI chat, draft, attachment and connection settings, then restores them without sending",
+        "message": "Saved AI conversation must be hidden in demo"
+      },
+      {
+        "check": "Material checks keep their real cooldown and resume after a one-day wall-clock rollback",
+        "message": "page.waitForFunction: Timeout 8500ms exceeded."
+      },
+      {
+        "check": "Talent-detail retries keep their real cooldown after a one-day wall-clock rollback",
+        "message": "page.waitForFunction: Timeout 5500ms exceeded."
+      }
+    ],
+    "browserErrors": [],
+    "evidenceNote": "Bundled frontend with synthetic native bridge; no Android device, live account or model call."
+  },
+  "fixedOriginalScenarios": {
+    "result": "PASS",
+    "checks": [
+      "Demo hides private AI chat, draft, attachment and connection settings, then restores them without sending",
+      "Material checks keep their real cooldown and resume after a one-day wall-clock rollback",
+      "Talent-detail retries keep their real cooldown after a one-day wall-clock rollback"
+    ],
+    "failures": [],
+    "browserErrors": [],
+    "evidenceNote": "Bundled frontend with synthetic native bridge; no Android device, live account or model call."
+  },
+  "finalSuite": "privacy-timing-results.json"
+}

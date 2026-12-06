@@ -9,6 +9,13 @@ import java.util.Map;
 public final class PityCalculator {
     private PityCalculator() {}
 
+    /** A rarity anchor does not prove that a backup includes every intervening wish. */
+    public static boolean historyMayHaveGaps(int recordCount, long lastSync, boolean recordedGap) {
+        // Before import provenance was stored, an archive with records but no completed
+        // game refresh can only have come from a file. Keep that legacy case uncertain.
+        return recordedGap || (recordCount > 0 && lastSync <= 0);
+    }
+
     public static final class Banner {
         public final String key, title;
         public final int cap5;

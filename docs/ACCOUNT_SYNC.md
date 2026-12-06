@@ -1,4 +1,4 @@
-# Automatic account data in Wishkeep 1.2.0
+# Automatic account data in Wishkeep 1.2.1
 
 Wishkeep’s account connection reads the owner’s **Genshin Impact Global** data through the same service families used by HoYoLAB’s tools. After a successful connection, supported readings and current levels update without repeated manual entry. The app also calculates shortages for the upgrade the player selects.
 
@@ -33,7 +33,7 @@ HoYoLAB settings may need to permit the relevant owner-data access. Wishkeep sho
 | Equipped weapons | Reads the equipped item and available level/refinement/ascension fields; supported levels fill the planner | A weapon must be attached to a returned character; choose the equipped copy when several match |
 | Equipped artifacts | Retains returned artifact identifiers, names, rarity, raw 0–20 level, slot, and set summary | No account artifact-shortage planner, full stat optimizer, or inventory of unequipped artifacts; main/substat detail is not imported into this app’s normalized view |
 | Ordinary invested talent levels | On selecting a character in Talent planning, requests calculator detail and uses returned group IDs and base levels | Only named, identifiable, upgradeable max-level-10 groups appear; one talent per account check; no guessed names or universal constellation subtraction |
-| Upgrade material shortages | Requests the selected supported character/weapon/talent plan and shows required and still-needed quantities | Results are per plan, not every bag stack; missing quantities fail visibly rather than becoming zero |
+| Upgrade material shortages | Requests the selected supported character/weapon/talent plan and shows required and still-needed quantities only when account material data is confirmed | Results are per plan, not every bag stack; missing capability or quantities fail visibly rather than becoming zero |
 | Wishes and derived pity | Generates temporary wish authorization when the stronger cookie session is valid, then imports game-published records | Basic notes access alone is insufficient; history URLs remain a fallback; retained-history gaps/publication delays still apply |
 | Farming dates and server reset | Uses the verified account server with the bundled material calendar | Weekday rules come from the catalog; the player still chooses goals/materials to be reminded about |
 | Current Primogems and Fates | Unavailable | Explicit manual wallet only; monthly earnings or wish records are not treated as a spendable balance |
@@ -55,15 +55,15 @@ The linked HoYoLAB UID binds all history mutations even if the archive has never
 
 ## Interpret material counts correctly
 
-The account calculator’s `overall_consume` rows supply a requirement `num` and shortage `lack_num`. Wishkeep uses these for the **specific selected upgrade**:
+The account calculator’s `overall_consume` rows supply a requirement `num` and shortage `lack_num`. Wishkeep accepts an account material result only when the service returns the literal capability flag `has_user_info: true`. A false, missing, or incorrectly typed flag produces **unavailable**, even if quantities were returned. Wishkeep uses verified results for the **specific selected upgrade**:
 
 | Service result | Meaning |
 | --- | --- |
 | 20 required, 7 still needed | The result credits 13 toward this plan and says 7 remain |
-| 20 required, 0 still needed | At least 20 are available for this plan; the actual stack might be 20, 200, or more |
+| 20 required, 0 still needed | The service credits enough for this plan; the actual bag stacks are not disclosed |
 | Required or shortage field missing | The account result is unavailable; missing data is not assumed to be zero |
 
-The interface shows required/remaining or **Enough**. It does not relabel this as a complete exact inventory. A plan result can become stale after crafting, upgrading, farming, or spending. Refresh the material check for an updated response. Several independent plans can each credit the same inventory, so summing their remaining quantities is not a shared-inventory optimizer. Combined local goals deliberately total requirements before deductions.
+The interface shows required/remaining or **Enough**. Service credit can include craftable lower-tier materials; subtracting the shortage from the requirement is not proof of an exact item stack. A plan result can become stale after crafting, upgrading, farming, or spending. Refresh the material check for an updated response. Several independent plans can each credit the same inventory, so summing their remaining quantities is not a shared-inventory optimizer. Combined local goals deliberately total requirements before deductions. The [audit report](AUDIT-2026-12-06.md) records the capability check and its source evidence.
 
 Character/equipped-weapon account checks support ordinary levels through 90. Named ordinary talent checks require an actual returned group identifier, invested level, a target through 10, and talent count 1. The native calculator rejects missing ascension rather than guessing; additional target-cap ascension and higher breakthroughs remain local-planner cases. Partially filled current-level EXP is not returned, so the local budget states that it starts at the level boundary.
 
@@ -72,6 +72,8 @@ Character/equipped-weapon account checks support ordinary levels through 90. Nam
 Each source has a status, last successful timestamp, and fixed user-facing message. Failed refreshes retain previous data with its original successful timestamp. A top-level recent check does not make an older character/notes source fresh. A cached snapshot can be read offline, but cannot reveal changes after its reading.
 
 The account job requests a roughly **15-minute** opportunity and normally refreshes deep roster/wish data about hourly. Opening the app can request a due reading. Explicit refresh is throttled to avoid rapid repeat requests. Character detail and selected-plan requests occur when the user selects the relevant upgrade, rather than fetching every detail continuously.
+
+Version 1.2.1 treats saved cooldown/cache timestamps that lie in the future after a device-clock correction as expired, allowing a fresh check. Existing data timestamps remain visible; a clock correction does not make an old reading current.
 
 The separate saved-history scheduler has its own hourly schedule and switch. Turning account auto-refresh off stops its scheduled reads, not an independently enabled history schedule. Turning history auto-refresh off prevents scheduled wish work, including account-driven background wish retrieval; explicit refresh remains available. **Disconnect history** and **Erase wish history** also pause that automatic wish switch without disconnecting HoYoLAB or clearing its UID binding. An explicit manual account refresh can still retrieve supported wishes. Disconnect both routes if no further authenticated requests are wanted.
 

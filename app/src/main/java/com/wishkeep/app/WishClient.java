@@ -115,7 +115,7 @@ final class WishClient {
                 connection.setInstanceFollowRedirects(false);
                 connection.setUseCaches(false);
                 connection.setRequestProperty("Accept", "application/json");
-                connection.setRequestProperty("User-Agent", "Wishkeep/1.1 Android");
+                connection.setRequestProperty("User-Agent", "Wishkeep/1.2.1 Android");
                 int code = connection.getResponseCode();
                 if ((code == 429 || code == 502 || code == 503 || code == 504) && attempt < 3) {
                     Thread.sleep((attempt + 1L) * 2000); continue;

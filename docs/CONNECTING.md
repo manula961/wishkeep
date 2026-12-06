@@ -1,10 +1,10 @@
-# Connecting Wishkeep 1.2 to Genshin
+# Connecting Wishkeep 1.2.1 to Genshin
 
 Start with **Sync → Connect HoYoLAB**. The new account route can supply supported readings and, when the session includes the additional wish credential, generate wish authorization. A complete game-generated history URL remains a supported fallback. A UID or public profile alone is not authorization.
 
 ## Connect on the phone
 
-1. Install and open `Wishkeep-v1.2.0-preview.apk` on Android 8.0 or newer.
+1. Install and open `Wishkeep-v1.2.1-preview.apk` on Android 8.0 or newer.
 2. Open **Sync → Connect HoYoLAB**. Check the official HTTPS hostname displayed above the page.
 3. Sign in on HoYoLAB’s page using the account that owns the desired Global Genshin role. Complete its verification there. No password, cookie, or one-time code needs to be sent to ChatGPT.
 4. Tap **Connect signed-in account**. The page closes and the main screen shows the actual verification result. Closing the page is not itself proof of a successful connection.
@@ -21,6 +21,7 @@ The login page is a first-party embedded web page, not OAuth. Native code reads 
 | No supported session found | Finish the official sign-in and verification, then tap Connect. Reopen the page if the session is incomplete. |
 | No Global game role | Check that the same HoYoLAB account owns the desired Genshin Global server. This release does not support the Chinese service. |
 | Notes or calculator access needs permission | Open the official HoYoLAB tools, enable the relevant owner-data access there if desired, then refresh. Wishkeep does not change those settings automatically. |
+| Account materials unavailable despite a calculator response | The service must confirm that account material data was included. Check inventory access in the official calculator; a generic cost result is not treated as an account shortage or **Enough**. |
 | Wish access missing | Reopen Connect, visit **HoYoverse account**, sign in with the same account, and connect again. The page may supply the additional session but this is not guaranteed. Use the history-link fallback if needed. |
 | Sign in again / expired | Reconnect on the official page. Cached data keeps its source timestamp; saved wishes remain. |
 | Verification or rate limit | Complete the official check or wait before retrying. The app does not bypass CAPTCHA or rate limits. |
@@ -52,6 +53,8 @@ Account checks are requested about every 15 minutes, with less frequent roster/w
 If the latest pulls are absent, first check whether the game’s own History page shows them. An expired manual URL needs replacement unless the linked account can generate usable authorization. Reconnection preserves saved records. [History behavior](https://snaphutaorp.org/en/features/wish-export)
 
 Use **Import JSON** for an older supported single-account UIGF archive. Accepted rows are merged and duplicate IDs skipped. A linked account’s UID remains binding when the archive is empty/cleared and is restored before mutations on cold start. Disconnect that account before importing a different UID. An independently pasted link with no returned UID cannot use the linked account as proof of its identity.
+
+Nonempty backup imports are conservatively marked as potentially incomplete, even if the file contains a rarity reset. A later live refresh does not certify missing older entries, so this uncertainty remains visible and prevents an exact pity-based budget. Keep original exports when comparing or recovering history.
 
 **Disconnect history** and **Erase wish history** pause wish auto-refresh, while account readings have their own switch. They do not disconnect HoYoLAB. Explicit manual account refresh may retrieve supported wishes again; disabling automatic refresh does not disable a deliberately requested refresh. The screen shows the latest 1,000 wishes, while **Export JSON** includes the entire saved archive and no credential. `≥` means the available history has no known reset for that pity count; `≈` means gaps may affect it.
 

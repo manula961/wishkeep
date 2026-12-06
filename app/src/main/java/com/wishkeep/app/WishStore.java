@@ -41,6 +41,12 @@ final class WishStore extends SQLiteOpenHelper {
         db.execSQL("INSERT OR REPLACE INTO metadata(key,value) VALUES(?,?)", new Object[]{key, value});
     }
 
+    boolean hasRecords() {
+        try (Cursor c = getReadableDatabase().rawQuery("SELECT 1 FROM wishes LIMIT 1", null)) {
+            return c.moveToFirst();
+        }
+    }
+
     List<WishRecord> all() {
         List<WishRecord> output = new ArrayList<>();
         try (Cursor c = getReadableDatabase().query("wishes", null, null, null,

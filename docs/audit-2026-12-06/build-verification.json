@@ -1,0 +1,41 @@
+{
+  "observedOn": "2026-12-06",
+  "apk": "Wishkeep-v1.2.1-preview.apk",
+  "version": "1.2.1",
+  "versionCode": 5,
+  "package": "com.wishkeep.app",
+  "minimumApi": 26,
+  "targetApi": 35,
+  "compileApi": 35,
+  "apkBytes": 9752719,
+  "apkSha256": "cbf4c3f97a8d5c2894d904d8de357f0109c9c27b0228f2237aa20c0c496ae99c",
+  "signingCertificateSha256": "d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565",
+  "signatureSchemes": [
+    "v2",
+    "v3"
+  ],
+  "signatureVerification": "PASS",
+  "zipAlignment": "PASS",
+  "buildMethod": "tools/build_preview.py with Android SDK 35, Build Tools 35.0.0 and Java 8 source/bytecode target",
+  "nativeJavaSources": 36,
+  "packagedAssets": 392,
+  "assetIdentity": "PASS",
+  "assetVerifier": "tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.2.1-preview.apk",
+  "offlineNotices": 3,
+  "artwork": {
+    "characters": 128,
+    "weapons": 243
+  },
+  "artworkBytes": 9387852,
+  "artworkIdentity": "PASS",
+  "localGradleBuild": "NOT_COMPLETED: Gradle distribution download was unreachable",
+  "localAndroidLint": "NOT_RUN",
+  "physicalAndroidPhoneTested": false,
+  "androidEmulatorTested": false,
+  "liveHoYoLabAccountTested": false,
+  "liveAiProviderTested": false,
+  "limits": [
+    "APK metadata, signatures and source asset identity do not prove installation or operation on a phone.",
+    "Same-commit GitHub Actions status must be checked separately; this file records local SDK packaging only."
+  ]
+}

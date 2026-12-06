@@ -21,6 +21,10 @@ public final class LoginPolicyTests {
         check(LoginPolicy.mergeCookies(trio, null).contains("cookie_token_v2=TEST_COOKIE"), "HoYoLAB wish-only trio retained");
         check(LoginPolicy.mergeCookies(null, trio).contains("cookie_token_v2=TEST_COOKIE"), "Explicit account-page trio retained");
         check(LoginPolicy.mergeCookies(basic, trio).contains("cookie_token_v2=TEST_COOKIE"), "Same-account session can add wish capability");
+        String alternateBasic = "account_id_v2=111; ltoken_v2=TEST_SECRET; ltmid_v2=mid";
+        check(LoginPolicy.mergeCookies(alternateBasic, null).contains("ltoken_v2=TEST_SECRET"), "Protocol-supported account_id_v2 basic session is not discarded");
+        check(LoginPolicy.mergeCookies(alternateBasic, trio).contains("cookie_token_v2=TEST_COOKIE"), "Alternate basic identity can add same-account wish capability");
+        check(!LoginPolicy.mergeCookies(alternateBasic, trio.replace("=111", "=222")).contains("cookie_token_v2"), "Alternate basic identity cannot merge another account's wish session");
         check(!LoginPolicy.mergeCookies(basic, trio.replace("=111", "=222")).contains("cookie_token_v2"), "Other account's stronger session never merged");
         check(LoginPolicy.mergeCookies("ltuid=111; ltoken=OLD_TEST", null).contains("ltoken=OLD_TEST"), "Coherent legacy basic session retained");
         reject("ltuid=111; ltoken=TEST_SECRET; " + trio.replace("=111", "=222"), null);

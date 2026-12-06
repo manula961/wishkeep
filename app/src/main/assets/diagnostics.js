@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var UI_VERSION = '1.2.0';
+  var UI_VERSION = '1.2.1';
   var $ = function (id) { return document.getElementById(id); };
   var ui = window.WishkeepUI;
   var bridge = window.WishKeep;

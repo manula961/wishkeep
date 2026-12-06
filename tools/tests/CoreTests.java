@@ -110,6 +110,20 @@ public final class CoreTests {
         check(imported.records.get(0).id.equals("9007199254740991"), "ID retained as string");
         check(imported.records.get(0).time.equals("2026-01-01 12:34:56"), "server-local timestamp unchanged");
         check(!exported.contains("authkey"), "no credential in export");
+        // A schema-valid partial backup can keep a reset anchor while omitting wishes
+        // after it. Do not turn that anchor into a promise of exact pity or wallet gap.
+        JSONObject partialBackup = new JSONObject(exported);
+        partialBackup.remove("wishkeep_extension");
+        partialBackup.getJSONArray("hk4e").getJSONObject(0).put("list", new JSONArray()
+                .put(account.getJSONArray("list").getJSONObject(0))
+                .put(account.getJSONArray("list").getJSONObject(3)));
+        UigfCodec.ImportData partial = UigfCodec.decode(partialBackup.toString(), "800000001");
+        PityCalculator.Banner partialBanner = banner(PityCalculator.calculate(partial.records), "301");
+        check(partialBanner.known5 && partialBanner.pity5 == 1, "partial backup can retain a misleading rarity anchor");
+        check(PityCalculator.historyMayHaveGaps(partial.records.size(), 0, false), "legacy import-only archive remains uncertain despite an anchor");
+        check(PityCalculator.historyMayHaveGaps(partial.records.size(), 1234567890L, true), "import uncertainty survives a later incremental refresh");
+        check(!PityCalculator.historyMayHaveGaps(records.size(), 1234567890L, false), "uninterrupted game archive keeps its source confidence");
+        check(!PityCalculator.historyMayHaveGaps(0, 0, false), "empty archive does not fabricate an import gap");
         WishRecord emptyItemId = new WishRecord("800000001","12345","Synthetic live item","", "Character", "301", "2026-01-01 12:34:56",5,"en-us");
         String emptyIdExport = UigfCodec.encode("800000001",8,"en",Collections.singletonList(emptyItemId),1234567890);
         check(UigfCodec.decode(emptyIdExport,"").records.get(0).itemId.isEmpty(), "empty live API item ID roundtrips without invention");
@@ -143,6 +157,14 @@ public final class CoreTests {
                 .put("list",new JSONArray().put(row("1234567","400",5)));
         check(UigfCodec.decode(v2.toString(),"").records.size() == 1,"v2 import");
         check(UigfCodec.decode(v2.toString(),"").timezone == 8,"known v2 UID timezone");
+        v2.getJSONObject("info").put("region_time_zone", 5.5);
+        rejects(() -> UigfCodec.decode(v2.toString(), ""), "legacy fractional timezone must not be silently rounded");
+        v2.getJSONObject("info").put("region_time_zone", "8");
+        rejects(() -> UigfCodec.decode(v2.toString(), ""), "legacy timezone type must be numeric");
+        v2.getJSONObject("info").put("region_time_zone", -5);
+        UigfCodec.ImportData explicitLegacyZone = UigfCodec.decode(v2.toString(), "");
+        check(explicitLegacyZone.timezone == -5, "valid explicit legacy offset takes precedence over UID inference");
+        check(explicitLegacyZone.records.get(0).time.equals("2026-01-01 12:34:56"), "legacy explicit timezone does not convert wall-time strings");
         v2.getJSONObject("info").put("uigf_version","v3.0");
         rejects(() -> UigfCodec.decode(v2.toString(),""),"v3 not incorrectly interpreted as v2");
 

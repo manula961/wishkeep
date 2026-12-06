@@ -108,7 +108,8 @@
     clearAccountCurrent();
     if (kind !== 'artifact') selectedEntities[kind] = $('planner-entity').value;
     kind = next;
-    document.querySelectorAll('.kind-tab').forEach(function (button) { var active = button.dataset.kind === kind; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); });
+    document.querySelectorAll('.kind-tab').forEach(function (button) { var active = button.dataset.kind === kind; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
+    $('planner-panel').setAttribute('aria-labelledby', 'planner-kind-' + kind);
     $('planner-entity-wrap').hidden = kind === 'artifact';
     $('planner-entity-label').textContent = kind === 'weapon' ? 'Weapon' : 'Character';
     $('planner-entity').setAttribute('aria-label', kind === 'weapon' ? 'Weapon' : 'Character');
@@ -427,27 +428,32 @@
     catch (_) { toast('Could not start that AI action. Please try again.'); return false; }
   }
   function settingsVisible(show) {
+    if (show && isDemo()) return;
     $('ai-settings').hidden = !show;
     $('ai-settings-toggle').setAttribute('aria-expanded', String(show));
     if (show) { $('ai-settings').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
   function renderAi() {
-    var demo = isDemo(); var busy = Boolean(ai.busy) || sendingQuestion;
+    var demo = isDemo(); var busy = !demo && (Boolean(ai.busy) || sendingQuestion);
     $('ai-demo-notice').hidden = !demo;
-    var status = busy ? 'busy' : ai.error ? 'error' : ai.configured ? 'ready' : 'disconnected';
+    $('ai-settings-toggle').disabled = demo;
+    $('ai-messages').hidden = demo;
+    $('ai-chat-form').hidden = demo;
+    if (demo) settingsVisible(false);
+    var status = demo ? 'disconnected' : busy ? 'busy' : ai.error ? 'error' : ai.configured ? 'ready' : 'disconnected';
     $('ai-status').className = 'status-pill ' + status;
     clear($('ai-status')); $('ai-status').appendChild(node('i'));
-    $('ai-status').appendChild(document.createTextNode(busy ? 'Answer in progress' : ai.configured ? 'AI service configured' : 'AI not connected'));
-    $('ai-setup-invite').hidden = Boolean(ai.configured);
-    $('ai-disconnect').hidden = !ai.configured;
+    $('ai-status').appendChild(document.createTextNode(demo ? 'Personal AI data hidden' : busy ? 'Answer in progress' : ai.configured ? 'AI service configured' : 'AI not connected'));
+    $('ai-setup-invite').hidden = demo || Boolean(ai.configured);
+    $('ai-disconnect').hidden = demo || !ai.configured;
     $('ai-thinking').hidden = !busy;
-    $('ai-error').hidden = !ai.error; text('ai-error', ai.error || '');
+    $('ai-error').hidden = demo || !ai.error; text('ai-error', ai.error || '');
     $('ai-save-settings').disabled = demo || busy;
     $('ai-endpoint').disabled = demo || busy; $('ai-access-token').disabled = demo || busy;
     $('ai-question').disabled = demo || busy;
     $('ai-share-wishes').disabled = demo || busy;
     $('ai-send').disabled = demo || busy || !ai.configured || !$('ai-question').value.trim();
-    $('ai-clear-chat').hidden = !ai.messages.length;
+    $('ai-clear-chat').hidden = demo || !ai.messages.length;
     $('ai-clear-chat').disabled = demo;
     $('ai-disconnect').disabled = demo;
     text('ai-token-hint', ai.hasAccessToken ? 'A token is stored securely. Leave this field blank to keep it for the same service URL.' : 'Use your relay’s app token here. Do not enter a game password or a provider API key.');
@@ -455,7 +461,7 @@
     $('ai-access-token').placeholder = ai.hasAccessToken ? 'Stored securely · leave blank to keep' : 'Private access token for your service';
     var signature = JSON.stringify(ai.messages);
     if (signature !== renderedMessages) { renderedMessages = signature; renderMessages(); }
-    $('ai-starters').hidden = ai.messages.length > 0;
+    $('ai-starters').hidden = demo || ai.messages.length > 0;
     $('ai-plan-attachment').hidden = !attachedPlan;
     if (attachedPlan) text('ai-plan-label', String(attachedPlan.title || 'Enhancement plan') + ' · ' + attachedPlan.fromLevel + ' → ' + attachedPlan.toLevel);
     text('ai-question-count', $('ai-question').value.length.toLocaleString('en-US') + ' / 4,000');

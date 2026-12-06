@@ -1,0 +1,54 @@
+{
+  "observedOn": "2026-12-06",
+  "version": "1.2.1",
+  "result": "PASS",
+  "assertions": {
+    "core": 77,
+    "planner": 67,
+    "reminderRules": 88,
+    "protocol": {
+      "total": 330,
+      "suites": {
+        "ai": 25,
+        "savedPlans": 26,
+        "wallet": 24,
+        "diagnostics": 47,
+        "account": 82,
+        "accountResin": 60,
+        "login": 38,
+        "wishIdentity": 28
+      }
+    },
+    "total": 562
+  },
+  "additionalLogicCoverage": {
+    "walletTodayArithmetic": "PASS",
+    "characterRecipes": 128,
+    "weaponRecipes": 243
+  },
+  "browser": {
+    "result": "PASS",
+    "suites": {
+      "account-ui-results.json": 17,
+      "diagnostics-ui-results.json": 9,
+      "feature-results.json": 20,
+      "journey-results.json": 5,
+      "privacy-timing-results.json": 5,
+      "ui-results.json": 12
+    },
+    "totalGroups": 68,
+    "driver": "playwright-core 1.57.0",
+    "nativeBridge": "synthetic"
+  },
+  "aiRelay": {
+    "result": "PASS",
+    "groups": 15,
+    "provider": "mock",
+    "liveModelCall": false
+  },
+  "evidenceLimits": [
+    "Assertion and group counts are separate inventories, not an end-to-end phone test.",
+    "Pure Java fixtures do not execute Android lifecycle, CookieManager, SQLite archive transactions, Keystore, jobs or alarms.",
+    "No live HoYoLAB account or authenticated game response was exercised."
+  ]
+}

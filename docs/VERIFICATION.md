@@ -1,86 +1,67 @@
-# Wishkeep 1.2.0 — Verification
+# Wishkeep 1.2.1 — Verification
 
 Date: **6 December 2026**
 
-## Delivered Android build
+The audit fixes pass the local checks listed below, and the signed SDK preview was built successfully. **The APK has not been installed or run on a physical Android phone or emulator in this audit. No live HoYoLAB account or model provider was used.** Detailed findings are in [AUDIT-2026-12-06.md](AUDIT-2026-12-06.md); reproducible runner instructions are in [TESTING.md](TESTING.md).
 
-| Item | Verified value |
+## Verified preview package
+
+| Item | Observed value |
 | --- | --- |
-| APK | Wishkeep-v1.2.0-preview.apk |
-| Package | com.wishkeep.app |
-| Version | 1.2.0, version code 4 |
+| APK | `Wishkeep-v1.2.1-preview.apk` |
+| Package | `com.wishkeep.app` |
+| Version | 1.2.1, version code 5 |
 | Minimum Android | Android 8.0 / API 26 |
 | Target and compile SDK | 35 |
-| APK size | 9,748,383 bytes |
-| APK SHA-256 | `c187731eef76dbb8ab1ff508ce70a63253ff9acc7b0e118ad5f85207d72afec6` |
+| APK size | 9,752,719 bytes |
+| APK SHA-256 | `cbf4c3f97a8d5c2894d904d8de357f0109c9c27b0228f2237aa20c0c496ae99c` |
 | Signing certificate SHA-256 | `d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565` |
+| APK signature verification | v2 and v3 passed |
+| ZIP alignment | Passed |
 
-The package and signing certificate match the earlier 1.0, 1.1, and 1.1.1 previews. Android can accept an in-place update of a compatible earlier installation. This was established by package/certificate inspection, not by upgrading the user's physical phone. The final package metadata is retained in [build-verification.json](build-verification.json).
+The preview was packaged with `tools/build_preview.py`, Android SDK 35 and Build Tools 35.0.0, with Java 8 source/bytecode compatibility. All 36 native Java source files and Android resources compiled. The package and signing certificate match the 1.2.0 preview; this establishes their identity compatibility, while an actual installed-app upgrade remains untested. Machine-readable values and execution limits are in [the current build report](audit-2026-12-06/build-verification.json).
 
-## Completed automated checks
+`tools/verify_assets.py --apk` passed: all **392 packaged assets** match the current source bytes, with no duplicate or unexpected asset paths. This includes all three offline notice files, and the app contains readable upstream license text. The **128 character and 243 weapon pictures** match pinned byte lengths and Git blob hashes and total **9,387,852 bytes**. Preserving notices does not establish separate rights to all third-party artwork.
 
-| Check | Result | Evidence and scope |
+## Completed local checks
+
+| Check | Observed result | Scope |
 | --- | --- | --- |
-| Native Java and Android resources | Passed | All 36 native source classes and resources compiled against Android SDK 35 with Java 8 source/bytecode compatibility |
-| D8, ZIP alignment, APK signatures | Passed | Final APK verified using signature schemes v2 and v3; alignment and ZIP integrity checked |
-| Manifest inspection | Passed | Version code 4, API 26 minimum, API 35 target, nonexported login Activity, both permission-protected job services, four permissions, and no exact-alarm permission |
-| Packaged interface identity | Passed | All 389 recursively packaged assets are byte-for-byte identical to the validated source files; duplicate paths checked |
-| Bundled pictures | Passed | All 128 character and 243 weapon images match pinned source byte lengths and Git blob hashes; 369 PNG and 2 WebP files total 9,387,852 bytes |
-| Wish-history core | 68 assertions passed | Synthetic URL validation, encoding, large IDs, banner grouping, pity uncertainty, import/export, duplicate/pagination/cancellation cases |
-| UIGF v4.2 export schema | Passed | Actual 1.2.0-generated synthetic export validated against the official schema |
-| Upgrade calculator | 67 assertions passed | Exact EXP, ascensions, talent costs, inventory, cap flags, breakthroughs, input bounds and farm days; all 128 character and 243 weapon recipes also checked |
-| Reminder rules | 88 assertions passed, retained regression | Fixed server offsets, 04:00/Sunday boundaries, timezone/DST independence, delayed/duplicate alarms, manual resin interval/cap edges, clock rollback and reading replacement |
-| Native AI protocol | 25 assertions passed | HTTPS relay boundaries, tokens, questions, opt-in context filtering and safe sources |
-| Saved-plan boundaries | 26 assertions passed | Round-trip fields, inventory, active selection, limits, Unicode and exclusion of unrelated fields |
-| Manual-wallet boundaries | 24 assertions passed | Numeric limits, Fate/banner choices and private stored-state shape |
-| Diagnostic protocol | 47 assertions passed | Fixed report schema, secret exclusion, temporary-resource ownership, status semantics, version boundaries and notification receipt tokens |
-| Account protocol | 71 assertions passed | Cookie identity/capability, DS signature, returned roles/notes/roster, equipped items, invested talents, selected-plan quantities, missing fields, bounds and fixed safe failures |
-| Account resin rules | 60 assertions passed | Partial first interval, recovery deadlines, over-cap readings, malformed inputs, clock rollback and threshold acknowledgment across refreshes |
-| Official login policy | 35 assertions passed | HTTPS host/port boundaries, spoofed origins, unsafe headers, cookie allowlist/merge, cross-identity rejection and stronger wish-only sessions |
-| Account/history identity | 28 assertions passed | Matching/mismatched UIDs, role-authorized empty history, missing identities and manual links that must establish their own returned UID |
-| Wallet/Today arithmetic | Passed | Currency conversion, separate Fate pools, reliable-pity requirement, invalid inputs, manual and account resin, cached sources, clock skew and server reset |
-| AI relay | 12 groups passed, retained regression | Mock-provider tool loop, authentication, context exclusions, sources, quotas, concurrency, unavailable configuration, sanitized errors and timeout cancellation |
-| Wish interface | 12 groups passed | Isolated demo, banners, filters, connection calls, incomplete-history confidence, safe text, confirmation, busy state, shared links and back navigation |
-| Enhancement/AI/reminder interface | 20 groups passed | Calculators, saved plans and drafts, combined raw requirements, reminders, AI setup/consent/citations/retry and demo isolation |
-| Today/wallet interface | 5 groups passed | Native readings, manual wallet persistence/labeling, separate pools, unknown versus zero, responsive widths and demo isolation |
-| Diagnostics/artwork interface | 9 groups passed | Actual frontend probes, PNG/WebP decoding, fallbacks, reduced motion, failure/cancellation states, safe reports and distinct notification outcomes |
-| Account interface | 17 groups passed | Source states, native actions, owned-level locks, equipped-copy selection, real cooldown, plan scoping, stale-response rejection, verified talent IDs/levels, shortage semantics, source-aware resin and demo privacy |
-| Responsive layout | Passed | No horizontal overflow at widths 320, 360, 393, 480 and 900 px in the tested screens; zero recorded browser errors |
+| Wish-history core | 77 assertions passed | Link/secret validation, large IDs, pity grouping and confidence, imported history, legacy timezone rejection, UIGF round trips, UID rules, duplicates, pagination and cancellation fixtures |
+| Upgrade calculator | 67 assertions passed | EXP, ascensions, talents, inventory, cap flags, breakthroughs, bounds and farm days; all 128 character and 243 weapon recipes also checked |
+| Reminder rules | 88 assertions passed | Server offsets, 04:00/Sunday boundaries, delayed/duplicate alarms, resin interval/cap edges, clock rollback and reading replacement |
+| Eight native protocol suites | 330 assertions passed | AI 25; saved plans 26; wallet 24; diagnostics 47; account 82; account resin 60; login policy 38; wish identity 28 |
+| Wallet/Today arithmetic | Passed | Currency conversion, separate Fate pools, reliable-pity requirement, invalid inputs, manual/account resin, cached sources, clock skew and server reset |
+| Six browser suites | 68 groups passed | Core UI 12; enhancement/AI/reminders 20; Today/wallet 5; diagnostics/artwork 9; account 17; privacy/timing/accessibility regressions 5 |
+| AI relay | 15 groups passed | Mock-provider authorization/tool flow, consent boundaries, sources, quotas/reset, concurrency, malformed responses, bounded normalization, cancellation and timeouts |
+| Focused accessibility scan | Zero axe violations in 13 scanned states | Six screens at 393 px and 320 px, plus the destructive dialog; separate keyboard and contrast checks |
 
-The eight protocol suites total **316 assertions**. Together with the core, planner, and retained reminder suites, the assertion inventory is **539**, plus separate arithmetic and catalog coverage. The 1.2 work reran all protocol suites, core/export, planner/arithmetic, and all **five browser suites (63 groups)**. The unchanged manual ReminderRules and AI relay retain their passing 1.1 regression evidence; this does not imply a live notification or model request was made in 1.2.
+The four numbered assertion inventories total **562**. Browser groups, relay groups, catalog checks and arithmetic coverage are separate measures. All listed local runners were rerun during this audit; counts do not imply end-to-end phone or authenticated service coverage. The portable inventory is [automated-checks.json](audit-2026-12-06/automated-checks.json).
 
-Current browser evidence is in [ui-results.json](ui-results.json), [feature-results.json](feature-results.json), [journey-results.json](journey-results.json), [diagnostics-ui-results.json](diagnostics-ui-results.json), and [account-ui-results.json](account-ui-results.json). The account runner covers the actual 5.2-second request cooldown, duplicate equipped weapons, invested talent level 6 versus displayed level 9, unnamed talent exclusions, source/error transitions, long nicknames, checkbox visibility, and unknown balances. Screenshot paths have been removed from the portable reports; screenshots were inspected during development but are not included in this source archive.
+The final browser reports are [core UI](audit-2026-12-06/ui-results.json), [features](audit-2026-12-06/feature-results.json), [Today/wallet](audit-2026-12-06/journey-results.json), [diagnostics](audit-2026-12-06/diagnostics-ui-results.json), [account](audit-2026-12-06/account-ui-results.json), and [privacy/timing](audit-2026-12-06/privacy-timing-results.json). They exercise the actual bundled interface and a synthetic native bridge with Playwright Core 1.57.0 and desktop Chromium. The suites reported no browser errors or tested-layout overflow. Screenshot paths were removed from the portable copies; the images themselves are not included in these reports.
 
-## What account verification establishes
+## Regression evidence
 
-The actual Java account client, encrypted-vault code, official-login Activity, scheduler/services, UID gates, reminder integration, and bundled interface are present and compile together. Pure boundary tests and desktop browser fixtures establish their described parsing, calculation, rendering, and bridge-contract behavior within those tests.
+The [privacy/clock comparison](audit-2026-12-06/privacy-timing-before-after.json) records three failures on the baseline and the same three scenarios passing after the fixes: demo-mode AI privacy, material-check retry after clock rollback, and talent-detail retry after clock rollback. The final five-group suite also covers offline notices and keyboard tabs.
 
-The account integration was reviewed against the pinned primary implementations and official tools listed in [SOURCES.md](SOURCES.md). Requests have fixed endpoints, bounded responses, no authenticated redirects, validated roles and separate source timestamps. A linked HoYoLAB UID binds even an empty or cleared archive. The saved account restores that binding before cold-start history operations; canceled session commits restore only their own binding lease. A pasted empty history link cannot borrow a separate HoYoLAB sign-in as proof of its UID. History and account automatic-refresh settings remain independent.
+The [account comparison](audit-2026-12-06/account-before-after.json) uses the actual baseline and updated native classes with identical synthetic fixtures. Missing inventory capability changes from an available result to unavailable, and the supported alternate basic-session identity is retained. These are parser/protocol observations; they are not live service results.
 
-The Java service lifecycle, binding/rollback concurrency, native cancellation and storage are compiled and source reviewed, but are not exercised by the pure parsing tests or desktop browser mocks. Account fixture values are synthetic. **No personal HoYoLAB account was accessed, no live first-party login succeeded in this environment, and no authenticated notes/roster/material/wish response was verified.** Sign-in compatibility, session-cookie availability, permissions, challenges, service changes and expiry require a real phone/account test.
+The [accessibility summary](audit-2026-12-06/accessibility-summary.json) records final keyboard focus, tab selection/wrapping, linked panel labels and destructive-dialog behavior. The unchecked switch knob now measures **3.9035:1**, the history dropdown arrow **4.7812:1**, and the planner dropdown arrow **5.2483:1** against their adjacent backgrounds. Axe leaves some contrast nodes for manual review because of gradients, SVG backgrounds or transient overlays. Zero reported violations in these states is not WCAG certification or proof of Android assistive-technology behavior.
 
-## On-device test entry point
+## What remains to verify on Android and a live account
 
-The installed app provides **Sync → Test this phone → Run phone checks**. It can execute isolated file, SharedPreferences, SQLite and temporary Android Keystore probes, check interface calculations and image decoding, inspect notification settings and generate a report. These checks have not been run on the user's phone from this environment.
+Pure Java assertions and desktop browser fixtures do not execute the Android JavaScript bridge, CookieManager, native lifecycle/concurrency, SQLite archive transactions, SharedPreferences, hardware Keystore, file pickers, AlarmManager or JobScheduler. Those implementations compile and were source reviewed. Real sign-in compatibility, session issuance, permission/challenge handling, authenticated notes/roster/material/wish data, background behavior and delivery remain unverified.
 
-The immediate test notification uses a separate channel and identity. Its report distinguishes a notification request, a token-bound notification interaction and the user's manual confirmation. It does not change resin readings or farming selections. A visible immediate test does not establish delayed/background reminder delivery.
+Use **Sync → Test this phone → Run phone checks** on the installed APK. Those opt-in diagnostics use isolated temporary resources and exclude player secrets from the safe report. A requested test notification, a token-bound notification interaction and manual confirmation remain distinct outcomes. An immediate test notification does not establish delayed/background reminder delivery. [PHONE_TEST.md](PHONE_TEST.md) and the real-device scenarios in [TESTING.md](TESTING.md) cover the required follow-up.
 
-Reports exclude account UIDs, cookies, wishes, history links, AI messages, relay addresses, tokens, keys, device identifiers and raw exceptions. Copying or saving is explicit; no automatic upload is implemented. Temporary probes use separate private resources. Normal, exceptional and returning timeout paths attempt cleanup; abrupt process death can leave an isolated resource. See [PHONE_TEST.md](PHONE_TEST.md) for the procedure and the separate real-account checklist.
+The account connection supports certain readings and selected-plan shortages; it does not supply a complete exact backpack or current Primogem/Fate wallet. Imported wish archives are conservatively treated as potentially incomplete. Imported-only legacy state can be identified, but old mixed file/network archives lack enough provenance to reconstruct every earlier import. Resin between successful readings is an estimate and cannot detect spending until another reading arrives. Android may defer background work.
 
-## Build and reproducibility
+No AI relay was deployed and no live model request was made. Ask AI needs a separately configured HTTPS relay with a server-side provider key/model and an app token. Real-device TLS, provider/model access, answer quality and current retrieval require their own end-to-end check.
 
-The supplied APK was packaged with `tools/build_preview.py`, official Android SDK 35 / Build Tools 35.0.0 and a JDK 21 compiler targeting Java 8. Resource compilation, native compilation, D8, alignment and signing ran successfully. There is no runtime npm dependency or remotely hosted application UI. Official sign-in pages still need network access.
+## Gradle, CI and historical evidence
 
-The Android Studio/Gradle project and GitHub Actions build/lint workflow are included. The Gradle workflow and Android lint were not executed in this environment. The desktop JSON test dependency is checksum pinned and absent from the APK. Provider API keys, actual account data, session secrets and signing keystores are absent from the source archive. [TESTING.md](TESTING.md) documents the runners.
+The local Gradle attempt could not download its distribution, so this environment did not complete Gradle build or Android lint. The successful local APK evidence above comes from the direct SDK packaging path. The [Android Actions workflow](../.github/workflows/android.yml) runs the host and browser checks, Gradle build/lint and asset verifier; inspect its result for the exact source commit under review. This document does not substitute an earlier commit's CI result for the audited revision.
 
-## Remaining practical boundaries
+The prior verification is preserved unchanged as [VERIFICATION-v1.2.0.md](VERIFICATION-v1.2.0.md). Its [build metadata](build-verification.json) and the five older UI JSON files remain historical 1.2.0 evidence. Current 1.2.1 evidence is kept separately under [audit-2026-12-06](audit-2026-12-06/README.md).
 
-The APK has not run on a physical Android device or emulator. Actual WebView sign-in/bridge behavior, account session issuance, SQLite/preferences persistence across process death, Keystore operations, file pickers, notification prompts/channels, reboot restoration, AlarmManager and JobScheduler still need device validation. The earlier history endpoint's rejection of a synthetic invalid credential is not authenticated-import evidence.
-
-No AI service was deployed and no live model request was made. Ask AI needs an HTTPS relay with a server-side provider key/model and a separate app access token. Provider/model access, answer quality, current-event retrieval and real-device TLS are not established by mock-provider tests.
-
-The account connection can supply supported readings and selected-plan shortages, but it does not expose a complete exact backpack or current Primogem/Fate wallet. Only named, verified invested ordinary talent groups are offered. The bundled recipe/art catalog is a dated snapshot. Local current-level EXP assumptions remain visible. Independently checked plans can reuse the same inventory; their shortages are not a shared-inventory optimizer.
-
-Wish history can be incomplete and authorization can expire. Resin between readings is an estimate; it cannot detect spending before another successful reading. Android can defer inexact notifications, delay jobs, or stop work after force-stop. These limitations are explained in the interface and guides.
-
-This is a signed installation preview and complete source package with the evidence described above. It does not claim Google Play publication, a production security audit, official HoYoverse partnership, successful phone/account testing, or superiority over every competitor feature.
+This is a signed installation preview with the bounded audit evidence described above. It does not establish Google Play publication, production security certification, official HoYoverse partnership, successful phone/account testing or complete superiority over other companion apps.

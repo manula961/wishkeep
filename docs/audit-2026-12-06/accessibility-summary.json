@@ -1,0 +1,285 @@
+{
+  "observedOn": "2026-12-06",
+  "scanner": "axe-core 4.14.1",
+  "browserDriver": "playwright-core 1.57.0",
+  "scope": "Actual bundled frontend, synthetic native data, desktop Chrome headless shell, reduced motion, six screens at two mobile widths plus destructive dialog. Raw HTML and screenshots are intentionally omitted.",
+  "scanStates": [
+    {
+      "width": 393,
+      "screen": "overview",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "history",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 4
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "planner",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 11
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "assistant",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "sync",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "reminders",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 3
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "overview",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "history",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 4
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "planner",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 11
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "assistant",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 1
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "sync",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "reminders",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 9
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "destructive-dialog",
+      "violations": [],
+      "incompleteManualReview": [
+        {
+          "id": "color-contrast",
+          "nodeCount": 8
+        }
+      ]
+    }
+  ],
+  "totalViolations": 0,
+  "pageErrors": [],
+  "keyboard": [
+    {
+      "check": "banner ArrowRight",
+      "before": "Character Event",
+      "after": "Weapon Event",
+      "focusedId": "wish-banner-tab-1"
+    },
+    {
+      "check": "enhancement ArrowRight",
+      "before": "character",
+      "after": "weapon",
+      "focusedId": "planner-kind-weapon"
+    },
+    {
+      "check": "overview Home",
+      "selected": "wish-banner-tab-0",
+      "selectedIndex": 0,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "overview ArrowLeft",
+      "selected": "wish-banner-tab-1",
+      "selectedIndex": 1,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "overview End",
+      "selected": "wish-banner-tab-1",
+      "selectedIndex": 1,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "overview ArrowRight",
+      "selected": "wish-banner-tab-0",
+      "selectedIndex": 0,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "planner Home",
+      "selected": "planner-kind-character",
+      "selectedIndex": 0,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "planner ArrowLeft",
+      "selected": "planner-kind-talent",
+      "selectedIndex": 3,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "planner End",
+      "selected": "planner-kind-talent",
+      "selectedIndex": 3,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "planner ArrowRight",
+      "selected": "planner-kind-character",
+      "selectedIndex": 0,
+      "focusMatches": true,
+      "tabStops": 1,
+      "panelRole": "tabpanel",
+      "panelLabelMatches": true
+    },
+    {
+      "check": "destructive dialog starts safely",
+      "focused": "dialog-cancel",
+      "shown": true
+    },
+    {
+      "check": "dialog reverse trap",
+      "focused": "dialog-confirm"
+    },
+    {
+      "check": "dialog forward trap",
+      "focused": "dialog-cancel"
+    },
+    {
+      "check": "dialog escape and focus return",
+      "hidden": true,
+      "focused": "clear-data"
+    }
+  ],
+  "verifiedNonTextContrast": [
+    {
+      "cue": "Unchecked switch knob",
+      "selector": "#auto-sync-toggle + .switch-track::after",
+      "foreground": "#626e64",
+      "background": "#d7dfd0",
+      "ratio": 3.9035
+    },
+    {
+      "cue": "History select arrow",
+      "selector": "#history-banner",
+      "foreground": "#626e64",
+      "background": "#f3f3e9",
+      "ratio": 4.7812
+    },
+    {
+      "cue": "Planner select arrow",
+      "selector": "#planner-entity",
+      "foreground": "#626e64",
+      "background": "#fffdf7",
+      "ratio": 5.2483
+    }
+  ],
+  "limits": [
+    "Axe incomplete contrast results require manual judgment; they are not counted as confirmed violations.",
+    "No Android TalkBack, Switch Access, user font scaling, physical device or real WebView execution.",
+    "This bounded audit is not a WCAG compliance certification."
+  ]
+}

@@ -1,4 +1,4 @@
-# Using Wishkeep 1.2.0
+# Using Wishkeep 1.2.1
 
 **Traveler’s Journal** is the B redesign: a light paper surface, green controls, clear source labels, character/weapon art, and short animations that respect reduced-motion preferences. The main navigation is **Today**, **Wishes**, **Enhance**, **Ask AI**, and **Sync**; the header bell opens Reminders. Bundled pictures and the local planner work offline. [Artwork attribution](../third-party/ARTWORK.md)
 
@@ -16,7 +16,9 @@ The journal groups the next server reset, estimated resin, selected farming mate
 
 Account server selection sets the reminder calendar. Images come from the bundled catalog, so an account-owned character added after that snapshot can have data without a matching local picture or recipe.
 
-The wish budget is explicitly **manual**. Current Primogem and Fate balances are not exposed by this integration; an unsaved wallet shows **Balance not available**. If you enter a wallet, Intertwined and Acquaint Fates stay separate and the budget uses 160 Primogems per Fate. A budget cannot be spent on two banners at once. A comparison with a five-star limit requires reliable imported pity and does not infer a featured guarantee or predict luck.
+The wish budget is explicitly **manual**. Current Primogem and Fate balances are not exposed by this integration; an unsaved wallet shows **Balance not available**. If you enter a wallet, Intertwined and Acquaint Fates stay separate and the budget uses 160 Primogems per Fate. A budget cannot be spent on two banners at once. A comparison with a five-star limit requires reliable pity and does not infer a featured guarantee or predict luck.
+
+Nonempty JSON wish imports retain a possible-gap flag because a backup cannot establish complete continuity. A known rarity reset in an imported file does not make its pity exact; look for **≈** or **≥** and the history notice. Subsequent live refresh keeps that conservative flag, and the pity-based budget remains unavailable while it is set. Export still retains all accepted records.
 
 ## Calculate an upgrade from account data
 
@@ -24,12 +26,14 @@ The wish budget is explicitly **manual**. Current Primogem and Fate balances are
 2. If the entity matches the owned roster, its known current level fills automatically. For a weapon equipped by several characters, choose which equipped copy to upgrade.
 3. For Talent, wait for the account calculator’s invested levels, choose a **named verified talent**, and set talent count to **1**. Display levels from Battle Chronicle can contain constellation bonuses; those are not substituted for invested levels.
 4. Choose the target. The **What you still need** panel automatically checks the supported upgrade against the account once the selection is ready.
-5. Read the returned **required** and **still needed** quantities. **Enough** means enough for this plan, not that the app knows the full stack size.
+5. Read the returned **required** and **still needed** quantities after the service confirms account material access. **Enough** means the service credits enough for this plan; that credit can include craftable items and does not reveal an exact bag stack.
 6. Use **Remind me to farm** for a matching domain material you still need. This adds a reminder selection; it does not farm or spend resources.
 
 The character and equipped-weapon account route supports ordinary levels through 90. Ordinary named talents use the actual calculator group identifier and invested level, through level 10. Missing ascension, missing talent identification, unsupported current levels, unavailable calculator permission, and invalid targets produce an explicit limitation rather than guessed requirements. An extra ascension at an exact target cap is not verified through this route; use an appropriate higher target or the local cap-aware planner.
 
 Account sources do not supply partially filled EXP in the current level. The local calculation beneath the account panel therefore starts at the level boundary and labels that budget assumption. When an ascension state is absent, a local checkbox remains a manual assumption. The account material result is shown separately and is not overwritten by entered local inventory.
+
+If a calculator response omits account material data, the account result is **unavailable** rather than **Enough**. Check inventory access in the official HoYoLAB calculator and refresh. Wishkeep does not enable that permission automatically.
 
 ## Use the local calculator
 
@@ -85,8 +89,10 @@ Ask open-ended player questions. **Share wish summary** optionally attaches aggr
 
 Web search is disabled by default on the relay; enable it if current banners or new mechanics should be researched. Without current retrieval, fresh facts are not guaranteed. Answers and source links still need judgment. Clear chat removes the saved conversation and pending reply; AI Disconnect removes relay settings while retaining chat until cleared. Model requests may incur usage costs; local calculations and reminders do not require model calls.
 
+Demo hides personal AI chat, the unsent question draft, and connection settings, and disables AI actions. Exit Demo to return to the personal interface. The stored conversation and settings are retained unless explicitly cleared or disconnected.
+
 ## Check the installed phone and protect data
 
 Use **Sync → Test this phone → Run phone checks**, then the separate test-notification control. A report excludes credentials and personal account data. It does not test a real sign-in or prove scheduled delivery. [Phone guide](PHONE_TEST.md) · [Completed verification](VERIFICATION.md)
 
-Version 1.2.0 uses versionCode 4. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish refresh; explicit manual account refresh can retrieve supported wishes again. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)
+Version 1.2.1 uses versionCode 5. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish refresh; explicit manual account refresh can retrieve supported wishes again. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)

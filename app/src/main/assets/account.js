@@ -4,7 +4,7 @@
   if (!document || !ui) return;
   var state = { configured: false, loaded: true, busy: false, status: 'disconnected', roles: [], characters: [], sections: {} };
   var selectedCopies = Object.create(null), expandedRoster = false, pendingTimer = null, requestedKey = '', renderingPlan = false;
-  var selectedTalents = Object.create(null), requestedDetail = '', lastPlanSent = 0, lastDetailSent = 0;
+  var selectedTalents = Object.create(null), requestedDetail = '', lastPlanSent = null, lastDetailSent = null;
   var serverNames = { os_asia: 'Asia', os_usa: 'America', os_euro: 'Europe', os_cht: 'TW / HK / MO' };
   var statusNames = { available: 'Synced', ready: 'Connected', partial: 'Some data unavailable', expired: 'Sign in again', error: 'Needs attention', blocked: 'Needs permission', unavailable: 'Not shared', not_synced: 'Not synced', disconnected: 'Not connected', choosing_role: 'Choose server' };
   function n(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = String(text); return e; }
@@ -12,6 +12,7 @@
   function demo() { return Boolean(ui.isDemo && ui.isDemo()); }
   function availableBridge() { return native && typeof native.getAccountState === 'function'; }
   function number(v) { return Number.isSafeInteger(v) && v >= 0 && v <= 999999999; }
+  function requestDelay(last, interval) { return Math.max(450, last === null ? 0 : interval - (root.performance.now() - last)); }
   function fmt(v) { return number(v) ? v.toLocaleString('en-US') : '—'; }
   function norm(v) { return String(v || '').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' '); }
   function section(key) { return state.sections && state.sections[key] || { status: 'not_synced', updatedAt: 0, message: '' }; }
@@ -200,9 +201,9 @@
         if (!state.busy && !(detail && detail.busy) && !(detail && detail.error) && requestedDetail !== detailKey && plannerPage && !plannerPage.hidden) {
           pendingTimer = setTimeout(function () {
             if (demo() || state.busy || plannerPage.hidden) return;
-            requestedDetail = detailKey; lastDetailSent = Date.now();
+            requestedDetail = detailKey; lastDetailSent = root.performance.now();
             if (!invoke('loadAccountCharacter', [String(character.id)])) requestedDetail = '';
-          }, Math.max(450, lastDetailSent + 2200 - Date.now()));
+          }, requestDelay(lastDetailSent, 2200));
         }
         return;
       }
@@ -257,9 +258,9 @@
       pendingTimer = setTimeout(function () {
         pendingTimer = null;
         if (demo() || page.hidden || !state.configured || state.busy) return;
-        requestedKey = key; lastPlanSent = Date.now();
+        requestedKey = key; lastPlanSent = root.performance.now();
         if (!invoke('calculateAccountPlan', [JSON.stringify(request)])) requestedKey = '';
-      }, Math.max(450, lastPlanSent + 5200 - Date.now()));
+      }, requestDelay(lastPlanSent, 5200));
     }
   }
   function render() { renderOverview(); renderSync(); renderPlan(); }
