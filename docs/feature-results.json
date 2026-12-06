@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Named character costs and materials",
+    "EXP inventory and material inventory updates",
+    "Level95/100 breakthrough and inventory",
+    "Named weapon rarity and current/target cap ascension",
+    "Artifact rarity caps and EXP",
+    "Talent costs and invalid-range errors",
+    "Selected saved goals combine raw costs without double-deducting shared inventory",
+    "Named plans preserve levels, caps, talent count and inventory across reloads",
+    "Saved plan errors and background callbacks preserve unsaved edits",
+    "Saved plan deletion needs confirmation and preserves a working draft",
+    "Demo uses separate drafts and never saves personal enhancement plans",
+    "Material reminders, resin estimate, server and permission bridges",
+    "Honest AI setup and native encrypted-settings bridge",
+    "Real chat calls, safe AI text, inline source offsets and validated fallback links",
+    "Optional wish context excludes UID and raw history",
+    "Enhancement plan context requires explicit attachment",
+    "Failed AI requests retain the question and consented plan for retry",
+    "Clear conversation confirmation",
+    "Five-tab navigation, reminders back and responsive layouts",
+    "Demo permits offline calculator and blocks real AI/reminder writes"
+  ],
+  "overflow": [],
+  "errors": [],
+  "release": "1.2.0",
+  "scope": "Actual bundled UI and local catalog in desktop Chrome headless shell; synthetic native callbacks and account fixtures. Not live HoYoLAB, physical Android, or model-service verification.",
+  "screenshots_in_archive": false
+}

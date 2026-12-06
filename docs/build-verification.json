@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "versionCode": 4,
+  "package": "com.wishkeep.app",
+  "minimumApi": 26,
+  "targetApi": 35,
+  "apkBytes": 9748383,
+  "apkSha256": "c187731eef76dbb8ab1ff508ce70a63253ff9acc7b0e118ad5f85207d72afec6",
+  "signingCertificateSha256": "d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565",
+  "signatureSchemes": [
+    "v2",
+    "v3"
+  ],
+  "nativeJavaSources": 36,
+  "packagedAssets": 389,
+  "artwork": {
+    "characters": 128,
+    "weapons": 243
+  },
+  "artworkBytes": 9387852,
+  "permissions": [
+    "uses-permission: name='android.permission.INTERNET'",
+    "uses-permission: name='android.permission.ACCESS_NETWORK_STATE'",
+    "uses-permission: name='android.permission.RECEIVE_BOOT_COMPLETED'",
+    "uses-permission: name='android.permission.POST_NOTIFICATIONS'"
+  ],
+  "zipIntegrity": "PASS",
+  "zipAlignment": "PASS",
+  "assetIdentity": "PASS",
+  "artworkIdentity": "PASS",
+  "uigfExportVersion": "1.2.0",
+  "uigf42Schema": "PASS"
+}

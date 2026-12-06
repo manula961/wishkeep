@@ -1,0 +1,59 @@
+/* Account facts and provenance in the Traveler's Journal. */
+.account-overview-mount:empty, #account-plan-mount:empty, #account-sync-mount:empty { display:none; }
+.account-section { margin:20px 0 26px; padding:20px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.account-section h2 { margin:0; font-size:24px; }
+.account-section h3 { margin:0; font-family:var(--serif); font-size:19px; }
+.account-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.account-heading>div { min-width:0; }
+.account-heading h2 { min-width:0; overflow-wrap:anywhere; }
+.account-kicker { color:var(--gold); font-size:9px; letter-spacing:1.3px; text-transform:uppercase; display:block; margin-bottom:5px; }
+.account-note { font-size:12px; line-height:1.7; color:var(--muted); margin:8px 0 13px; overflow-wrap:anywhere; }
+.account-note.small { font-size:10px; }
+.account-badge { display:inline-flex; flex-shrink:0; align-items:center; padding:5px 8px; border:1px solid #c8d5c3; border-radius:5px; background:var(--jade-soft); font-size:9px; color:var(--jade); }
+.account-badge.error,.account-badge.expired,.account-badge.blocked { border-color:#d6b7a1; background:#f8eedf; color:#8b5c25; }
+.account-badge.unavailable,.account-badge.not_synced,.account-badge.disconnected { background:#efeee5; border-color:var(--border); color:var(--muted); }
+.account-badge.busy { animation:account-breathe 1.5s ease-in-out infinite; }
+.account-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:13px 0 5px; }
+.account-actions .button { min-height:44px; padding:10px 14px; font-size:11px; flex:1 1 120px; }
+.account-actions .text-button { min-height:40px; padding:7px 0; }
+.account-profile { padding:17px 0; border-bottom:1px solid var(--border); }
+.account-profile strong { font-family:var(--serif); font-size:23px; font-weight:500; overflow-wrap:anywhere; }
+.account-profile small { display:block; font-size:10px; color:var(--muted); margin-top:5px; line-height:1.6; }
+.account-facts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; margin-top:12px; }
+.account-fact { min-width:0; padding:13px 10px 13px 0; border-bottom:1px solid var(--border); }
+.account-fact:nth-child(even) { padding-left:16px; border-left:1px solid var(--border); }
+.account-fact>span { font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; }
+.account-fact>strong { display:block; font-family:var(--serif); font-size:26px; line-height:1.4; font-weight:400; }
+.account-fact>small { color:var(--muted); font-size:10px; }
+.account-privacy { margin-top:14px; font-size:11px; color:var(--muted); line-height:1.7; }
+.account-details { margin-top:16px; border-top:1px solid var(--border); padding-top:14px; }
+.account-details>summary { font-size:12px; font-weight:600; cursor:pointer; min-height:32px; color:var(--jade); }
+.account-source-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px; padding:13px 0; border-bottom:1px solid var(--border); }
+.account-source-row>strong { font-size:12px; font-weight:500; }
+.account-source-row>p { grid-column:1/-1; margin:0; font-size:10px; line-height:1.6; color:var(--muted); }
+.account-error { margin:10px 0; padding:11px 13px; background:#f8eae4; color:#8a4032; border-left:2px solid #a76752; font-size:11px; line-height:1.7; overflow-wrap:anywhere; }
+.account-toggle { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:14px 0; border-bottom:1px solid var(--border); font-size:12px; line-height:1.6; }
+.account-toggle input { -webkit-appearance:checkbox; appearance:auto; width:20px; height:20px; accent-color:var(--jade); flex-shrink:0; }
+.account-role { display:block; width:100%; text-align:left; padding:13px; margin:8px 0; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.account-role strong { display:block; font-size:14px; }
+.account-role small { display:block; color:var(--muted); font-size:11px; margin-top:5px; }
+.account-roster { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.account-character { min-width:0; border:1px solid var(--border); background:var(--surface); border-radius:9px; padding:9px 6px; text-align:center; }
+.account-character img { display:block; margin:0 auto 7px; width:54px; height:54px; border-radius:10px; background:#e9eddf; object-fit:cover; }
+.account-character strong { display:block; font-size:11px; font-weight:500; line-height:1.5; overflow-wrap:anywhere; }
+.account-character small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
+.account-roster-more { min-height:40px; margin-top:8px; }
+.account-plan { margin:17px 0 24px; padding:17px; background:#edf2e7; border:1px solid #cbd9c3; border-radius:12px; }
+.account-plan h3 { font-size:21px; font-family:var(--serif); margin:0; font-weight:500; }
+.account-plan select { width:100%; min-height:44px; padding:10px 12px; background:var(--surface); border:1px solid #bdcbb5; border-radius:7px; font-size:12px; margin-top:6px; }
+.account-plan label { display:block; font-size:11px; color:var(--muted); margin:12px 0; }
+.account-plan .account-note:last-child { margin-bottom:0; }
+.account-material-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 9px; border-bottom:1px solid #ced9c3; padding:12px 0; }
+.account-material-row>strong { font-size:12px; font-weight:500; overflow-wrap:anywhere; }
+.account-material-row>span { font-family:var(--serif); font-size:21px; }
+.account-material-row>small { grid-column:1/-1; font-size:10px; color:var(--muted); line-height:1.6; }
+.account-material-row.enough>span { color:var(--jade); font-family:inherit; font-size:11px; align-self:center; }
+.account-material-row .text-button { justify-self:start; grid-column:1/-1; min-height:32px; }
+@keyframes account-breathe { 50% { opacity:.5; } }
+@media(max-width:360px) { .account-plan { padding:13px; } .account-heading h2 { font-size:21px; } .account-roster { gap:7px; } .account-character strong { font-size:10px; } }
+@media(prefers-reduced-motion:reduce) { .account-badge.busy { animation:none; } }

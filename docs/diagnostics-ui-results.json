@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Phone checks are opt-in and reachable from Sync without a sixth tab",
+    "Ten actual local assertions run without player data and preserve untested network statuses",
+    "Posted, opened and manually confirmed notifications stay distinct; export and permission actions are explicit",
+    "Wrong calculations, missing modules and mismatched native versions cannot produce passing reports",
+    "Missing bundled pictures fail and abandoned image probes cannot start a stale native test",
+    "Bridge exceptions use safe messages and report content renders as plain text",
+    "Both bundled WebP character images decode in the same local image flow",
+    "Character and weapon pictures load locally, unknown names keep icons, and reduced motion disables image transitions",
+    "Diagnostics stay within mobile viewports and demo cannot run, notify, copy or export"
+  ],
+  "errors": [],
+  "overflow": [],
+  "release": "1.2.0",
+  "scope": "Actual bundled UI and local catalog in desktop Chrome headless shell; synthetic native callbacks and account fixtures. Not live HoYoLAB, physical Android, or model-service verification.",
+  "screenshots_in_archive": false
+}

@@ -1,0 +1,2986 @@
+{
+  "sourceCommit": "f6b24bb174ddf1ae3a2db0539b4daf992beec529",
+  "copyright": "Genshin Impact artwork belongs to HoYoverse; repository code MIT does not establish separate game-art licensing.",
+  "catalog": {
+    "characters": {
+      "matched": [
+        {
+          "id": "aino",
+          "name": "Aino",
+          "file": "aino.png",
+          "bytes": 7443,
+          "gitBlobSha": "2a42517a68ff95b5f40e639a5a7b100c7e9f83bc",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/aino.png"
+        },
+        {
+          "id": "albedo",
+          "name": "Albedo",
+          "file": "albedo.png",
+          "bytes": 21347,
+          "gitBlobSha": "5a33166a226e124adf54ec7c4c6bfd7965957b82",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/albedo.png"
+        },
+        {
+          "id": "alhaitham",
+          "name": "Alhaitham",
+          "file": "alhaitham.png",
+          "bytes": 15943,
+          "gitBlobSha": "969b7c7988d22d016c3cb3e4b037ad5ec45d379d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/alhaitham.png"
+        },
+        {
+          "id": "aloy",
+          "name": "Aloy",
+          "file": "aloy.png",
+          "bytes": 7070,
+          "gitBlobSha": "30e54e5132aed6b919bc635e4f18f849342077a2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/aloy.png"
+        },
+        {
+          "id": "alyosha",
+          "name": "Alyosha",
+          "file": "alyosha.png",
+          "bytes": 13664,
+          "gitBlobSha": "389f617327f5a0d46a40d4aa03e4dae520252899",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/alyosha.png",
+          "format": "webp"
+        },
+        {
+          "id": "amber",
+          "name": "Amber",
+          "file": "amber.png",
+          "bytes": 6474,
+          "gitBlobSha": "c96a143f49b4dce2aa7ce84a87dd6455ba02a5a6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/amber.png"
+        },
+        {
+          "id": "arataki_itto",
+          "name": "Arataki Itto",
+          "file": "arataki_itto.png",
+          "bytes": 27813,
+          "gitBlobSha": "fdf4f9b7ab716a7bbc864cd1064f7328a0dfbd34",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/arataki_itto.png"
+        },
+        {
+          "id": "arlecchino",
+          "name": "Arlecchino",
+          "file": "arlecchino.png",
+          "bytes": 22019,
+          "gitBlobSha": "3ab312e1e9b0d644fc73e24680ab7dbbb0bb42d2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/arlecchino.png"
+        },
+        {
+          "id": "baizhu",
+          "name": "Baizhu",
+          "file": "baizhu.png",
+          "bytes": 16907,
+          "gitBlobSha": "b9ae8b7e88d950051b569db356f007cfd7f85974",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/baizhu.png"
+        },
+        {
+          "id": "barbara",
+          "name": "Barbara",
+          "file": "barbara.png",
+          "bytes": 8162,
+          "gitBlobSha": "94e95bd5fbbb6b2b9e013a9c6186207c69f4e44b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/barbara.png"
+        },
+        {
+          "id": "beidou",
+          "name": "Beidou",
+          "file": "beidou.png",
+          "bytes": 6791,
+          "gitBlobSha": "c71cb0782a1e9ea3d5cda81af8fb8bfa932a7618",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/beidou.png"
+        },
+        {
+          "id": "bennett",
+          "name": "Bennett",
+          "file": "bennett.png",
+          "bytes": 6046,
+          "gitBlobSha": "d054650f5b74fc940b0fb769facb588ac3a82fa5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/bennett.png"
+        },
+        {
+          "id": "candace",
+          "name": "Candace",
+          "file": "candace.png",
+          "bytes": 17177,
+          "gitBlobSha": "214759e15be8bcab386209976083a21873e0018e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/candace.png"
+        },
+        {
+          "id": "charlotte",
+          "name": "Charlotte",
+          "file": "charlotte.png",
+          "bytes": 18579,
+          "gitBlobSha": "0fbf8701d3eaac99f1076f46d5eb11d88cfe3b7b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/charlotte.png"
+        },
+        {
+          "id": "chasca",
+          "name": "Chasca",
+          "file": "chasca.png",
+          "bytes": 8134,
+          "gitBlobSha": "5dab0333ba5eeda7f78f6ef5266747e2a3909020",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/chasca.png"
+        },
+        {
+          "id": "chevreuse",
+          "name": "Chevreuse",
+          "file": "chevreuse.png",
+          "bytes": 29875,
+          "gitBlobSha": "022002de1304804d24f1d2781105273e0cd3f986",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/chevreuse.png"
+        },
+        {
+          "id": "chiori",
+          "name": "Chiori",
+          "file": "chiori.png",
+          "bytes": 22113,
+          "gitBlobSha": "4ef846da95078bae4f4ae1a3baaebd6bd4797a76",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/chiori.png"
+        },
+        {
+          "id": "chongyun",
+          "name": "Chongyun",
+          "file": "chongyun.png",
+          "bytes": 6348,
+          "gitBlobSha": "8c37cb6c140b5d749d5fcd2d99d2c77d8971fddf",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/chongyun.png"
+        },
+        {
+          "id": "citlali",
+          "name": "Citlali",
+          "file": "citlali.png",
+          "bytes": 7885,
+          "gitBlobSha": "2715c96e58df2237d6e868dfa0ce1f5e9b761b26",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/citlali.png"
+        },
+        {
+          "id": "clorinde",
+          "name": "Clorinde",
+          "file": "clorinde.png",
+          "bytes": 26637,
+          "gitBlobSha": "09ddc3e626852afab50824f54a9371da91915c21",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/clorinde.png"
+        },
+        {
+          "id": "collei",
+          "name": "Collei",
+          "file": "collei.png",
+          "bytes": 17687,
+          "gitBlobSha": "fd41a2ce3ba1d47e5d8882ad8197f90bbbd4e281",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/collei.png"
+        },
+        {
+          "id": "columbina",
+          "name": "Columbina",
+          "file": "columbina.png",
+          "bytes": 8143,
+          "gitBlobSha": "39412f736b5299380145c8c14023776ac231ca80",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/columbina.png"
+        },
+        {
+          "id": "cyno",
+          "name": "Cyno",
+          "file": "cyno.png",
+          "bytes": 16210,
+          "gitBlobSha": "4cbd75da067e68c62fb44cdfc4c810955d32ca1e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/cyno.png"
+        },
+        {
+          "id": "dahlia",
+          "name": "Dahlia",
+          "file": "dahlia.png",
+          "bytes": 19713,
+          "gitBlobSha": "629865707fc44d3563868a7bf8e748b34e4d85de",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/dahlia.png"
+        },
+        {
+          "id": "dehya",
+          "name": "Dehya",
+          "file": "dehya.png",
+          "bytes": 17769,
+          "gitBlobSha": "8fa59c8deb6a7c1361dd09b33610176d99c07558",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/dehya.png"
+        },
+        {
+          "id": "diluc",
+          "name": "Diluc",
+          "file": "diluc.png",
+          "bytes": 7498,
+          "gitBlobSha": "ba958291ac2e3c2bd175c79902db0305f90579f4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/diluc.png"
+        },
+        {
+          "id": "diona",
+          "name": "Diona",
+          "file": "diona.png",
+          "bytes": 20289,
+          "gitBlobSha": "5338a8183564c6aaedfe5c7d29737b4f4a055759",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/diona.png"
+        },
+        {
+          "id": "dori",
+          "name": "Dori",
+          "file": "dori.png",
+          "bytes": 22904,
+          "gitBlobSha": "67317f97df0f1fe737b7b3ef1a079241b0de1c75",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/dori.png"
+        },
+        {
+          "id": "durin",
+          "name": "Durin",
+          "file": "durin.png",
+          "bytes": 7558,
+          "gitBlobSha": "d426373001b198e605e6a6fb91ca88dedcb5ba2c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/durin.png"
+        },
+        {
+          "id": "emilie",
+          "name": "Emilie",
+          "file": "emilie.png",
+          "bytes": 26701,
+          "gitBlobSha": "33d4089bdaf74b8853c6780b7a7d645e4e965ac7",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/emilie.png"
+        },
+        {
+          "id": "escoffier",
+          "name": "Escoffier",
+          "file": "escoffier.png",
+          "bytes": 21533,
+          "gitBlobSha": "e554f6869b4481d31a6aff2e76107f6528f1756c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/escoffier.png"
+        },
+        {
+          "id": "eula",
+          "name": "Eula",
+          "file": "eula.png",
+          "bytes": 26560,
+          "gitBlobSha": "982907211c29bbd8361c72d03d87344f78f34398",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/eula.png"
+        },
+        {
+          "id": "faruzan",
+          "name": "Faruzan",
+          "file": "faruzan.png",
+          "bytes": 18279,
+          "gitBlobSha": "a361202a2bb0f90c061d5afd230abfcf298402ca",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/faruzan.png"
+        },
+        {
+          "id": "fischl",
+          "name": "Fischl",
+          "file": "fischl.png",
+          "bytes": 7668,
+          "gitBlobSha": "c7e7d8a4542be55bf2a7f489405744d04e5a85ec",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/fischl.png"
+        },
+        {
+          "id": "flins",
+          "name": "Flins",
+          "file": "flins.png",
+          "bytes": 7820,
+          "gitBlobSha": "22183bf756e22b4f528da50934eafdd14376c5dd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/flins.png"
+        },
+        {
+          "id": "freminet",
+          "name": "Freminet",
+          "file": "freminet.png",
+          "bytes": 17029,
+          "gitBlobSha": "c42e8c2d594932cc8e2f52229078812c8729ed60",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/freminet.png"
+        },
+        {
+          "id": "furina",
+          "name": "Furina",
+          "file": "furina.png",
+          "bytes": 21041,
+          "gitBlobSha": "0c4e4f8d9bea6ef2ae00092fd547c8adbf1a0c37",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/furina.png"
+        },
+        {
+          "id": "gaming",
+          "name": "Gaming",
+          "file": "gaming.png",
+          "bytes": 10177,
+          "gitBlobSha": "c03ee7ad0b11e2f11dbbebb20e670e4325360cc6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/gaming.png"
+        },
+        {
+          "id": "ganyu",
+          "name": "Ganyu",
+          "file": "ganyu.png",
+          "bytes": 8547,
+          "gitBlobSha": "17d4c7dcf3d161e6ca5f59f99943a6048cf54c18",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/ganyu.png"
+        },
+        {
+          "id": "gorou",
+          "name": "Gorou",
+          "file": "gorou.png",
+          "bytes": 27256,
+          "gitBlobSha": "9efae7a07be8c5f92b9a5b8ca8477e4d61472305",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/gorou.png"
+        },
+        {
+          "id": "hu_tao",
+          "name": "Hu Tao",
+          "file": "hu_tao.png",
+          "bytes": 25324,
+          "gitBlobSha": "8caab169c6df49cf3a88dec7a39cb82590e1f478",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/hu_tao.png"
+        },
+        {
+          "id": "iansan",
+          "name": "Iansan",
+          "file": "iansan.png",
+          "bytes": 21884,
+          "gitBlobSha": "47f60240a911f21c706cbc6347ccf57cf32e8800",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/iansan.png"
+        },
+        {
+          "id": "ifa",
+          "name": "Ifa",
+          "file": "ifa.png",
+          "bytes": 22475,
+          "gitBlobSha": "4111e4a1ea4181611aa87850e22341135f699881",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/ifa.png"
+        },
+        {
+          "id": "illuga",
+          "name": "Illuga",
+          "file": "illuga.png",
+          "bytes": 5114,
+          "gitBlobSha": "9073d6b63e5c995476929096de659a997becdde6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/illuga.png"
+        },
+        {
+          "id": "ineffa",
+          "name": "Ineffa",
+          "file": "ineffa.png",
+          "bytes": 24965,
+          "gitBlobSha": "9dfc2165b03a9cb150f4e72e1ef2e749f22b1227",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/ineffa.png"
+        },
+        {
+          "id": "jahoda",
+          "name": "Jahoda",
+          "file": "jahoda.png",
+          "bytes": 8450,
+          "gitBlobSha": "364b89c66cd322c3de62927b6622dbc5c43fe5fa",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/jahoda.png"
+        },
+        {
+          "id": "jean",
+          "name": "Jean",
+          "file": "jean.png",
+          "bytes": 6328,
+          "gitBlobSha": "86b96af31b7702b803d23a4f0452e25f923e4bf8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/jean.png"
+        },
+        {
+          "id": "kachina",
+          "name": "Kachina",
+          "file": "kachina.png",
+          "bytes": 31009,
+          "gitBlobSha": "6cb345995faf9dbc986ffc648d6a706ed35b55cd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kachina.png"
+        },
+        {
+          "id": "kaedehara_kazuha",
+          "name": "Kaedehara Kazuha",
+          "file": "kaedehara_kazuha.png",
+          "bytes": 24140,
+          "gitBlobSha": "caa485455c65c2be9e04f3b21023d55266dc6c1b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kaedehara_kazuha.png"
+        },
+        {
+          "id": "kaeya",
+          "name": "Kaeya",
+          "file": "kaeya.png",
+          "bytes": 7010,
+          "gitBlobSha": "ba8eff240a53de8a1d343dd700a965b01c5dae3a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kaeya.png"
+        },
+        {
+          "id": "kamisato_ayaka",
+          "name": "Kamisato Ayaka",
+          "file": "kamisato_ayaka.png",
+          "bytes": 19571,
+          "gitBlobSha": "da496cdabdcff66b29b81777e5de361622a42b87",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kamisato_ayaka.png"
+        },
+        {
+          "id": "kamisato_ayato",
+          "name": "Kamisato Ayato",
+          "file": "kamisato_ayato.png",
+          "bytes": 23591,
+          "gitBlobSha": "0ec90538ad157b26f71e02bda676568ed981f4b7",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kamisato_ayato.png"
+        },
+        {
+          "id": "kaveh",
+          "name": "Kaveh",
+          "file": "kaveh.png",
+          "bytes": 18499,
+          "gitBlobSha": "0d509bcb6dcbf0a9cf29c9902f2b17fd199afffc",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kaveh.png"
+        },
+        {
+          "id": "keqing",
+          "name": "Keqing",
+          "file": "keqing.png",
+          "bytes": 7319,
+          "gitBlobSha": "5ccd3ccaa9be8b6dd3d687c9ef8d782e35637ffb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/keqing.png"
+        },
+        {
+          "id": "kinich",
+          "name": "Kinich",
+          "file": "kinich.png",
+          "bytes": 7390,
+          "gitBlobSha": "39c457dac62bcab390cc11a7e1c614faaa5c3e5e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kinich.png"
+        },
+        {
+          "id": "kirara",
+          "name": "Kirara",
+          "file": "kirara.png",
+          "bytes": 16831,
+          "gitBlobSha": "c2641b76dde789f4fb17c311aba0058d352b931a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kirara.png"
+        },
+        {
+          "id": "klee",
+          "name": "Klee",
+          "file": "klee.png",
+          "bytes": 7900,
+          "gitBlobSha": "e0aec6d2167eff1f48726d2638c7503ed8b6075f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/klee.png"
+        },
+        {
+          "id": "kujou_sara",
+          "name": "Kujou Sara",
+          "file": "kujou_sara.png",
+          "bytes": 7530,
+          "gitBlobSha": "cb82b3e1c72b25f6c6563394e911bb8fd5799d0f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kujou_sara.png"
+        },
+        {
+          "id": "kuki_shinobu",
+          "name": "Kuki Shinobu",
+          "file": "kuki_shinobu.png",
+          "bytes": 20403,
+          "gitBlobSha": "dfe34329649a547ca69b5ce882574ed7f032ee87",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/kuki_shinobu.png"
+        },
+        {
+          "id": "lan_yan",
+          "name": "Lan Yan",
+          "file": "lan_yan.png",
+          "bytes": 8240,
+          "gitBlobSha": "732a964b8e558b0cb26245c9e06251fcd808126d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lan_yan.png"
+        },
+        {
+          "id": "lauma",
+          "name": "Lauma",
+          "file": "lauma.png",
+          "bytes": 23806,
+          "gitBlobSha": "670d5f533fdf46d17bb8de2ff733f8daf18dc480",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lauma.png"
+        },
+        {
+          "id": "layla",
+          "name": "Layla",
+          "file": "layla.png",
+          "bytes": 17407,
+          "gitBlobSha": "248459fb3cb8ca874fa6b4153f5d8b7707c6d89e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/layla.png"
+        },
+        {
+          "id": "linnea",
+          "name": "Linnea",
+          "file": "linnea.png",
+          "bytes": 7485,
+          "gitBlobSha": "4d86b3bc248999e5cabb529cb494e368a5144434",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/linnea.png"
+        },
+        {
+          "id": "lisa",
+          "name": "Lisa",
+          "file": "lisa.png",
+          "bytes": 8126,
+          "gitBlobSha": "8b0b073795f8b5eed8a8374f427cdeb9104a1c35",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lisa.png"
+        },
+        {
+          "id": "lohen",
+          "name": "Lohen",
+          "file": "lohen.png",
+          "bytes": 7607,
+          "gitBlobSha": "60f765b486f63406688e3df535a2167bab958cd9",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lohen.png"
+        },
+        {
+          "id": "lynette",
+          "name": "Lynette",
+          "file": "lynette.png",
+          "bytes": 17563,
+          "gitBlobSha": "ce2c363d19bb7f676b553a5b672152a6988839a1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lynette.png"
+        },
+        {
+          "id": "lyney",
+          "name": "Lyney",
+          "file": "lyney.png",
+          "bytes": 15476,
+          "gitBlobSha": "3e4083d2e4b6c969a3dd64492ee3a2a5117f7c0e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/lyney.png"
+        },
+        {
+          "id": "mavuika",
+          "name": "Mavuika",
+          "file": "mavuika.png",
+          "bytes": 8215,
+          "gitBlobSha": "21389810470c7a602567550c3f8ed8a3342c39fe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/mavuika.png"
+        },
+        {
+          "id": "mika",
+          "name": "Mika",
+          "file": "mika.png",
+          "bytes": 16019,
+          "gitBlobSha": "d813b321d4d85697b05466251902a2731dbe07e1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/mika.png"
+        },
+        {
+          "id": "mitya",
+          "name": "Mitya",
+          "file": "mitya.png",
+          "bytes": 9110,
+          "gitBlobSha": "da0893f8c09502b39453527530d09c9a3b496f36",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/mitya.png"
+        },
+        {
+          "id": "mona",
+          "name": "Mona",
+          "file": "mona.png",
+          "bytes": 8245,
+          "gitBlobSha": "c32a83795764ccd7703355acc875aff785f5e063",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/mona.png"
+        },
+        {
+          "id": "mualani",
+          "name": "Mualani",
+          "file": "mualani.png",
+          "bytes": 25522,
+          "gitBlobSha": "ac467523d7cbada85545b127be8c85ca324772bc",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/mualani.png"
+        },
+        {
+          "id": "nahida",
+          "name": "Nahida",
+          "file": "nahida.png",
+          "bytes": 20003,
+          "gitBlobSha": "b11adb1ba8ea53e42ce70fc0385971e65e6f9b9c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/nahida.png"
+        },
+        {
+          "id": "navia",
+          "name": "Navia",
+          "file": "navia.png",
+          "bytes": 9531,
+          "gitBlobSha": "ed9e80d4540f238caf9fbf71adfb608e053052ab",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/navia.png"
+        },
+        {
+          "id": "nefer",
+          "name": "Nefer",
+          "file": "nefer.png",
+          "bytes": 7061,
+          "gitBlobSha": "d8bf4fd6fb8b052f8b8a52e9145eeddeba5c5ab9",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/nefer.png"
+        },
+        {
+          "id": "neuvillette",
+          "name": "Neuvillette",
+          "file": "neuvillette.png",
+          "bytes": 16625,
+          "gitBlobSha": "cd5043051d6fa79c3e1ab839b1b7267f28e2cf9c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/neuvillette.png"
+        },
+        {
+          "id": "nicole",
+          "name": "Nicole",
+          "file": "nicole.png",
+          "bytes": 7538,
+          "gitBlobSha": "deec8aaf730a315d5aee365350744ad6c2e7e9b4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/nicole.png"
+        },
+        {
+          "id": "nilou",
+          "name": "Nilou",
+          "file": "nilou.png",
+          "bytes": 17882,
+          "gitBlobSha": "72b24aa6256f7124d32e95d742de744821805dff",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/nilou.png"
+        },
+        {
+          "id": "ningguang",
+          "name": "Ningguang",
+          "file": "ningguang.png",
+          "bytes": 6851,
+          "gitBlobSha": "fad74a28156392a237cd43d48b765c56b54ef491",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/ningguang.png"
+        },
+        {
+          "id": "noelle",
+          "name": "Noelle",
+          "file": "noelle.png",
+          "bytes": 7349,
+          "gitBlobSha": "a385bac51d4aeda69a9b2c88b2a4edd696dc6d97",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/noelle.png"
+        },
+        {
+          "id": "odette",
+          "name": "Odette",
+          "file": "odette.png",
+          "bytes": 16186,
+          "gitBlobSha": "5c48bdd2c31d0a735d9b3334121b12370420f06d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/odette.png",
+          "format": "webp"
+        },
+        {
+          "id": "ororon",
+          "name": "Ororon",
+          "file": "ororon.png",
+          "bytes": 8237,
+          "gitBlobSha": "e112eea5c7ec467fd5962cd71534d958f21be6c7",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/ororon.png"
+        },
+        {
+          "id": "prune",
+          "name": "Prune",
+          "file": "prune.png",
+          "bytes": 8286,
+          "gitBlobSha": "23dbd133678f9072e3e84de7e5782ff28d32744d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/prune.png"
+        },
+        {
+          "id": "qiqi",
+          "name": "Qiqi",
+          "file": "qiqi.png",
+          "bytes": 6993,
+          "gitBlobSha": "ffc366ae51bcd7cb95212af25e3efccc60bf90c5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/qiqi.png"
+        },
+        {
+          "id": "raiden_shogun",
+          "name": "Raiden Shogun",
+          "file": "raiden_shogun.png",
+          "bytes": 8315,
+          "gitBlobSha": "8b017fdd50f4f8ac4ef8161a15683ba5262c98ce",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/raiden_shogun.png"
+        },
+        {
+          "id": "razor",
+          "name": "Razor",
+          "file": "razor.png",
+          "bytes": 6782,
+          "gitBlobSha": "430bb69ba5299ca7c11fee134aa2a52f53e39605",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/razor.png"
+        },
+        {
+          "id": "rosaria",
+          "name": "Rosaria",
+          "file": "rosaria.png",
+          "bytes": 25557,
+          "gitBlobSha": "e1f7b7eb2eb76b14658f0a2ad963bc79068883cd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/rosaria.png"
+        },
+        {
+          "id": "sandrone",
+          "name": "Sandrone",
+          "file": "sandrone.png",
+          "bytes": 7971,
+          "gitBlobSha": "c6b6a16735dbc42ba9c18ee84afd8a4551fba925",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sandrone.png"
+        },
+        {
+          "id": "sangonomiya_kokomi",
+          "name": "Sangonomiya Kokomi",
+          "file": "sangonomiya_kokomi.png",
+          "bytes": 21960,
+          "gitBlobSha": "72d7fb583903db53a6658df18681fa07269b6ed1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sangonomiya_kokomi.png"
+        },
+        {
+          "id": "sayu",
+          "name": "Sayu",
+          "file": "sayu.png",
+          "bytes": 25834,
+          "gitBlobSha": "1f87339c9375a668316383f743ebc544ec2f26c7",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sayu.png"
+        },
+        {
+          "id": "sethos",
+          "name": "Sethos",
+          "file": "sethos.png",
+          "bytes": 26879,
+          "gitBlobSha": "75ba4fc1bd59444d7bfa9c5d73348596769a505e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sethos.png"
+        },
+        {
+          "id": "shenhe",
+          "name": "Shenhe",
+          "file": "shenhe.png",
+          "bytes": 16415,
+          "gitBlobSha": "da451bc4da5e4d308c5a15b61cc36d1957cb82ec",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/shenhe.png"
+        },
+        {
+          "id": "shikanoin_heizou",
+          "name": "Shikanoin Heizou",
+          "file": "shikanoin_heizou.png",
+          "bytes": 14835,
+          "gitBlobSha": "5792ea146cd3258437eec2727aec55df5e93fadc",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/shikanoin_heizou.png"
+        },
+        {
+          "id": "sigewinne",
+          "name": "Sigewinne",
+          "file": "sigewinne.png",
+          "bytes": 27405,
+          "gitBlobSha": "b73c0ee8b33c5adce53425e261c5a9b713e68f2e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sigewinne.png"
+        },
+        {
+          "id": "skirk",
+          "name": "Skirk",
+          "file": "skirk.png",
+          "bytes": 22279,
+          "gitBlobSha": "edfc22274fd95b086eb1e1d95a3100f3cac75246",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/skirk.png"
+        },
+        {
+          "id": "sucrose",
+          "name": "Sucrose",
+          "file": "sucrose.png",
+          "bytes": 7846,
+          "gitBlobSha": "6858d8812a5539e4f063dcc90c0b8b8a021ac61f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/sucrose.png"
+        },
+        {
+          "id": "tartaglia",
+          "name": "Tartaglia",
+          "file": "tartaglia.png",
+          "bytes": 21575,
+          "gitBlobSha": "67732b422fdc1c10484d36d4f1960f47d1eaec8c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/tartaglia.png"
+        },
+        {
+          "id": "thoma",
+          "name": "Thoma",
+          "file": "thoma.png",
+          "bytes": 6648,
+          "gitBlobSha": "c3f23304efdd7691cf419dd2ff2a51fcd11de7e1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/thoma.png"
+        },
+        {
+          "id": "tighnari",
+          "name": "Tighnari",
+          "file": "tighnari.png",
+          "bytes": 16775,
+          "gitBlobSha": "19a128b744c2200b24f520acbf64eddfd301a5fb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/tighnari.png"
+        },
+        {
+          "id": "traveler_anemo",
+          "name": "Traveler (Anemo)",
+          "file": "traveler_anemo.png",
+          "bytes": 18295,
+          "gitBlobSha": "7bb9114b7a99cd0b6e33f9bd16c1cf4a392d89cd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_anemo.png"
+        },
+        {
+          "id": "traveler_dendro",
+          "name": "Traveler (Dendro)",
+          "file": "traveler_dendro.png",
+          "bytes": 18033,
+          "gitBlobSha": "2122080b46ca62d4f749d76880caf25bdde309ae",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_dendro.png"
+        },
+        {
+          "id": "traveler_electro",
+          "name": "Traveler (Electro)",
+          "file": "traveler_electro.png",
+          "bytes": 18295,
+          "gitBlobSha": "7bb9114b7a99cd0b6e33f9bd16c1cf4a392d89cd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_electro.png"
+        },
+        {
+          "id": "traveler_geo",
+          "name": "Traveler (Geo)",
+          "file": "traveler_geo.png",
+          "bytes": 18033,
+          "gitBlobSha": "2122080b46ca62d4f749d76880caf25bdde309ae",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_geo.png"
+        },
+        {
+          "id": "traveler_hydro",
+          "name": "Traveler (Hydro)",
+          "file": "traveler_hydro.png",
+          "bytes": 18295,
+          "gitBlobSha": "7bb9114b7a99cd0b6e33f9bd16c1cf4a392d89cd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_hydro.png"
+        },
+        {
+          "id": "traveler_pyro",
+          "name": "Traveler (Pyro)",
+          "file": "traveler_pyro.png",
+          "bytes": 18033,
+          "gitBlobSha": "2122080b46ca62d4f749d76880caf25bdde309ae",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/traveler_pyro.png"
+        },
+        {
+          "id": "valeriy",
+          "name": "Valeriy",
+          "file": "valeriy.png",
+          "bytes": 8134,
+          "gitBlobSha": "b74975785a49719097d9baa1824c7e5b418ea80e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/valeriy.png"
+        },
+        {
+          "id": "varesa",
+          "name": "Varesa",
+          "file": "varesa.png",
+          "bytes": 26002,
+          "gitBlobSha": "14e32e6dfccd5c27669b4ea29e0a88d324222362",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/varesa.png"
+        },
+        {
+          "id": "varka",
+          "name": "Varka",
+          "file": "varka.png",
+          "bytes": 5722,
+          "gitBlobSha": "b6226c70aa02388ed28518436665fb6b71078e08",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/varka.png"
+        },
+        {
+          "id": "venti",
+          "name": "Venti",
+          "file": "venti.png",
+          "bytes": 6738,
+          "gitBlobSha": "661ada1ff4a5a190c6e71ebdf0b8f615cb828af1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/venti.png"
+        },
+        {
+          "id": "vesna",
+          "name": "Vesna",
+          "file": "vesna.png",
+          "bytes": 8213,
+          "gitBlobSha": "18af8a7a351232e7c6bec39fcd1af29ed6101f83",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/vesna.png"
+        },
+        {
+          "id": "vodyanitsa",
+          "name": "Vodyanitsa",
+          "file": "vodyanitsa.png",
+          "bytes": 8633,
+          "gitBlobSha": "4117227230a3738e76d7b45a45df1d6e3c008ce9",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/vodyanitsa.png"
+        },
+        {
+          "id": "wanderer",
+          "name": "Wanderer",
+          "file": "wanderer.png",
+          "bytes": 14952,
+          "gitBlobSha": "e410df757878692ece68cd60c23347e9db0c02bd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/wanderer.png"
+        },
+        {
+          "id": "wriothesley",
+          "name": "Wriothesley",
+          "file": "wriothesley.png",
+          "bytes": 14777,
+          "gitBlobSha": "30b13822bb9e7825efdff201e6e5207197cee1c0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/wriothesley.png"
+        },
+        {
+          "id": "xiangling",
+          "name": "Xiangling",
+          "file": "xiangling.png",
+          "bytes": 6094,
+          "gitBlobSha": "774b8b4b4bc23c7b20df96a129476f689c393954",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xiangling.png"
+        },
+        {
+          "id": "xianyun",
+          "name": "Xianyun",
+          "file": "xianyun.png",
+          "bytes": 10596,
+          "gitBlobSha": "baadcdbde63cc381df96039264314e66c5e89123",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xianyun.png"
+        },
+        {
+          "id": "xiao",
+          "name": "Xiao",
+          "file": "xiao.png",
+          "bytes": 7089,
+          "gitBlobSha": "e611d3c90a9a12f939338b1cc054165bab42a2ca",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xiao.png"
+        },
+        {
+          "id": "xilonen",
+          "name": "Xilonen",
+          "file": "xilonen.png",
+          "bytes": 8981,
+          "gitBlobSha": "7b2c0425793e1de22395d341c93225a91b3efcef",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xilonen.png"
+        },
+        {
+          "id": "xingqiu",
+          "name": "Xingqiu",
+          "file": "xingqiu.png",
+          "bytes": 5395,
+          "gitBlobSha": "f561f7c001c3716404ed80c92ca6b4ad99dc47c5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xingqiu.png"
+        },
+        {
+          "id": "xinyan",
+          "name": "Xinyan",
+          "file": "xinyan.png",
+          "bytes": 7729,
+          "gitBlobSha": "c219ee8c38982b4f6cd9d7aa4939ea82dec186f3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/xinyan.png"
+        },
+        {
+          "id": "yae_miko",
+          "name": "Yae Miko",
+          "file": "yae_miko.png",
+          "bytes": 28024,
+          "gitBlobSha": "db0c8c51dcbff9a9fdbd58a78d613f9effb2382c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yae_miko.png"
+        },
+        {
+          "id": "yanfei",
+          "name": "Yanfei",
+          "file": "yanfei.png",
+          "bytes": 28784,
+          "gitBlobSha": "146dce8594fb949bf4b63ed6954750d33b144576",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yanfei.png"
+        },
+        {
+          "id": "yaoyao",
+          "name": "Yaoyao",
+          "file": "yaoyao.png",
+          "bytes": 18012,
+          "gitBlobSha": "f00f88992019d7589e5c7078c16040bbb08827f0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yaoyao.png"
+        },
+        {
+          "id": "yelan",
+          "name": "Yelan",
+          "file": "yelan.png",
+          "bytes": 21038,
+          "gitBlobSha": "d62a754af4b9d6b6e7a11dcda4395b736270d238",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yelan.png"
+        },
+        {
+          "id": "yoimiya",
+          "name": "Yoimiya",
+          "file": "yoimiya.png",
+          "bytes": 26156,
+          "gitBlobSha": "0e811d03a3c41241eecfee8f8d7031fab849a967",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yoimiya.png"
+        },
+        {
+          "id": "yumemizuki_mizuki",
+          "name": "Yumemizuki Mizuki",
+          "file": "yumemizuki_mizuki.png",
+          "bytes": 8859,
+          "gitBlobSha": "6177b466e8d34bc8a392d8592d56cdcaa8d438a8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yumemizuki_mizuki.png"
+        },
+        {
+          "id": "yun_jin",
+          "name": "Yun Jin",
+          "file": "yun_jin.png",
+          "bytes": 15848,
+          "gitBlobSha": "ce69c13c450f9de779bbc8df834cc31bbe083c48",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/yun_jin.png"
+        },
+        {
+          "id": "zhongli",
+          "name": "Zhongli",
+          "file": "zhongli.png",
+          "bytes": 6013,
+          "gitBlobSha": "5c2772dd13301fa11c19fa8a1932714a6319d2f3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/zhongli.png"
+        },
+        {
+          "id": "zibai",
+          "name": "Zibai",
+          "file": "zibai.png",
+          "bytes": 15886,
+          "gitBlobSha": "35e0290a20288c924d0627cd02d78d4dc5de34b2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/characters/zibai.png"
+        }
+      ],
+      "missing": []
+    },
+    "weapons": {
+      "matched": [
+        {
+          "id": "the_catch",
+          "name": "\"The Catch\"",
+          "file": "the_catch.png",
+          "bytes": 30666,
+          "gitBlobSha": "5e9f4d3032e312a5f131776fa09fa692fc45efc8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_catch.png"
+        },
+        {
+          "id": "ultimate_overlords_mega_magic_sword",
+          "name": "\"Ultimate Overlord's Mega Magic Sword\"",
+          "file": "ultimate_overlords_mega_magic_sword.png",
+          "bytes": 53065,
+          "gitBlobSha": "b34abda2a2a48423cfc40fe6c04cc82c590b66ff",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ultimate_overlords_mega_magic_sword.png"
+        },
+        {
+          "id": "a_teaspoon_of_transcendence",
+          "name": "A Teaspoon of Transcendence",
+          "file": "a_teaspoon_of_transcendence.png",
+          "bytes": 24795,
+          "gitBlobSha": "640621c5a9d033c84d1cf6dfa6d2dd283ded4a51",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/a_teaspoon_of_transcendence.png"
+        },
+        {
+          "id": "a_thousand_blazing_suns",
+          "name": "A Thousand Blazing Suns",
+          "file": "a_thousand_blazing_suns.png",
+          "bytes": 25644,
+          "gitBlobSha": "79a86101322dac1ea0c877cb0dc7766b76f1a593",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/a_thousand_blazing_suns.png"
+        },
+        {
+          "id": "a_thousand_floating_dreams",
+          "name": "A Thousand Floating Dreams",
+          "file": "a_thousand_floating_dreams.png",
+          "bytes": 48832,
+          "gitBlobSha": "a6d0972916be2a674bb6dc747992d92c0ff6d192",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/a_thousand_floating_dreams.png"
+        },
+        {
+          "id": "absolution",
+          "name": "Absolution",
+          "file": "absolution.png",
+          "bytes": 15457,
+          "gitBlobSha": "2fc2821830350c3147bbcc79cf4de60bda17f17e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/absolution.png"
+        },
+        {
+          "id": "akuoumaru",
+          "name": "Akuoumaru",
+          "file": "akuoumaru.png",
+          "bytes": 31242,
+          "gitBlobSha": "d7eb19b7cfe6ce45a9aaf17523949558f188891b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/akuoumaru.png"
+        },
+        {
+          "id": "alley_hunter",
+          "name": "Alley Hunter",
+          "file": "alley_hunter.png",
+          "bytes": 39391,
+          "gitBlobSha": "37aa02903f2556977382a3d1ef44ac3de6b79f6c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/alley_hunter.png"
+        },
+        {
+          "id": "amenoma_kageuchi",
+          "name": "Amenoma Kageuchi",
+          "file": "amenoma_kageuchi.png",
+          "bytes": 7935,
+          "gitBlobSha": "e32bb37f2f0a3cfea64dab881ebe3d897e6b44f3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/amenoma_kageuchi.png"
+        },
+        {
+          "id": "amos_bow",
+          "name": "Amos' Bow",
+          "file": "amos_bow.png",
+          "bytes": 48767,
+          "gitBlobSha": "77011511df88bcdf3e186d06c9c28bb86605adaa",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/amos_bow.png"
+        },
+        {
+          "id": "angelos_heptades",
+          "name": "Angelos' Heptades",
+          "file": "angelos_heptades.png",
+          "bytes": 29253,
+          "gitBlobSha": "53a31dbefb65e5c82f21e57f87a92a7a4d2c3cd5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/angelos_heptades.png"
+        },
+        {
+          "id": "aqua_simulacra",
+          "name": "Aqua Simulacra",
+          "file": "aqua_simulacra.png",
+          "bytes": 212508,
+          "gitBlobSha": "ca5b2385bcf12a5fb768d265b82cab36c1aa4d56",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/aqua_simulacra.png"
+        },
+        {
+          "id": "aquila_favonia",
+          "name": "Aquila Favonia",
+          "file": "aquila_favonia.png",
+          "bytes": 34881,
+          "gitBlobSha": "2a7a564d59be38d6436125acd9a349ce7ba55813",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/aquila_favonia.png"
+        },
+        {
+          "id": "ash-graven_drinking_horn",
+          "name": "Ash-Graven Drinking Horn",
+          "file": "ash-graven_drinking_horn.png",
+          "bytes": 19820,
+          "gitBlobSha": "6951a74d862a4227d03e6d2d3f0c0269db4b6df2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ash-graven_drinking_horn.png"
+        },
+        {
+          "id": "astral_vultures_crimson_plumage",
+          "name": "Astral Vulture's Crimson Plumage",
+          "file": "astral_vultures_crimson_plumage.png",
+          "bytes": 23097,
+          "gitBlobSha": "fbffaf2a107027499724a9a0b0042131775a0365",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/astral_vultures_crimson_plumage.png"
+        },
+        {
+          "id": "athame_artis",
+          "name": "Athame Artis",
+          "file": "athame_artis.png",
+          "bytes": 16516,
+          "gitBlobSha": "b4c3b4a3a07c4c90ff62ee53647d28f28dac8ed0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/athame_artis.png"
+        },
+        {
+          "id": "azurelight",
+          "name": "Azurelight",
+          "file": "azurelight.png",
+          "bytes": 19096,
+          "gitBlobSha": "8d9dbcba99d931d2e2de25a82a676d4adb43d053",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/azurelight.png"
+        },
+        {
+          "id": "ballad_of_the_boundless_blue",
+          "name": "Ballad of the Boundless Blue",
+          "file": "ballad_of_the_boundless_blue.png",
+          "bytes": 55900,
+          "gitBlobSha": "1059470c69afbeb66334571015709da61dbe042c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ballad_of_the_boundless_blue.png"
+        },
+        {
+          "id": "ballad_of_the_fjords",
+          "name": "Ballad of the Fjords",
+          "file": "ballad_of_the_fjords.png",
+          "bytes": 11312,
+          "gitBlobSha": "b7019c3d962ff73e7522273973a84a0b22d9cd95",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ballad_of_the_fjords.png"
+        },
+        {
+          "id": "beacon_of_the_reed_sea",
+          "name": "Beacon of the Reed Sea",
+          "file": "beacon_of_the_reed_sea.png",
+          "bytes": 37250,
+          "gitBlobSha": "6892e26bc80ff76b333b20d1d3f866e4395790ae",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/beacon_of_the_reed_sea.png"
+        },
+        {
+          "id": "beyond_the_chrysalis",
+          "name": "Beyond the Chrysalis",
+          "file": "beyond_the_chrysalis.png",
+          "bytes": 17433,
+          "gitBlobSha": "3222a3ac5e5b864e083a75b6007b51b703c4da42",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/beyond_the_chrysalis.png"
+        },
+        {
+          "id": "black_tassel",
+          "name": "Black Tassel",
+          "file": "black_tassel.png",
+          "bytes": 27418,
+          "gitBlobSha": "96c3e09df486fc80f9137896d3157b6a8378daf0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/black_tassel.png"
+        },
+        {
+          "id": "blackcliff_agate",
+          "name": "Blackcliff Agate",
+          "file": "blackcliff_agate.png",
+          "bytes": 30657,
+          "gitBlobSha": "f34138d14f43c0b2a00ec948371209c64bbc8725",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackcliff_agate.png"
+        },
+        {
+          "id": "blackcliff_longsword",
+          "name": "Blackcliff Longsword",
+          "file": "blackcliff_longsword.png",
+          "bytes": 30552,
+          "gitBlobSha": "d0a243cb2da2441e231151af2e69648113f8b6d8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackcliff_longsword.png"
+        },
+        {
+          "id": "blackcliff_pole",
+          "name": "Blackcliff Pole",
+          "file": "blackcliff_pole.png",
+          "bytes": 23453,
+          "gitBlobSha": "ce04162a60ffe81507ee2ca5b110802e78f57a0f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackcliff_pole.png"
+        },
+        {
+          "id": "blackcliff_slasher",
+          "name": "Blackcliff Slasher",
+          "file": "blackcliff_slasher.png",
+          "bytes": 36091,
+          "gitBlobSha": "bd18a0695045997812ffdaffcafa36b67f059b3f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackcliff_slasher.png"
+        },
+        {
+          "id": "blackcliff_warbow",
+          "name": "Blackcliff Warbow",
+          "file": "blackcliff_warbow.png",
+          "bytes": 29070,
+          "gitBlobSha": "654f935a016e8e4806669cace6fe58f7175617e0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackcliff_warbow.png"
+        },
+        {
+          "id": "blackmarrow_lantern",
+          "name": "Blackmarrow Lantern",
+          "file": "blackmarrow_lantern.png",
+          "bytes": 20897,
+          "gitBlobSha": "d6ce4c7f805aa051bcb1d7a31821f81b524300e4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blackmarrow_lantern.png"
+        },
+        {
+          "id": "blade_of_atonement",
+          "name": "Blade of Atonement",
+          "file": "blade_of_atonement.png",
+          "bytes": 13679,
+          "gitBlobSha": "65909d55f7c9fe4abbd4eef414d29e4bb0d7121f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/blade_of_atonement.png"
+        },
+        {
+          "id": "bloodsoaked_ruins",
+          "name": "Bloodsoaked Ruins",
+          "file": "bloodsoaked_ruins.png",
+          "bytes": 50368,
+          "gitBlobSha": "8f6975b92b2521f117f1364ca69dde41b3a30531",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/bloodsoaked_ruins.png"
+        },
+        {
+          "id": "bloodtainted_greatsword",
+          "name": "Bloodtainted Greatsword",
+          "file": "bloodtainted_greatsword.png",
+          "bytes": 36385,
+          "gitBlobSha": "3abc08aff0429a29e11b09e6e0090b0ed875b9d2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/bloodtainted_greatsword.png"
+        },
+        {
+          "id": "breezeborne_refrain",
+          "name": "Breezeborne Refrain",
+          "file": "breezeborne_refrain.png",
+          "bytes": 18648,
+          "gitBlobSha": "de2dbbd8a77e8b308996aed38cf602ae57df3ade",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/breezeborne_refrain.png"
+        },
+        {
+          "id": "calamity_of_eshu",
+          "name": "Calamity of Eshu",
+          "file": "calamity_of_eshu.png",
+          "bytes": 12966,
+          "gitBlobSha": "8aa8a710fd3ed86cf3a063a77e6d77efdb3d0ada",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/calamity_of_eshu.png"
+        },
+        {
+          "id": "calamity_queller",
+          "name": "Calamity Queller",
+          "file": "calamity_queller.png",
+          "bytes": 34982,
+          "gitBlobSha": "11096d641071ba78fef19a29aa979d6504cb7d3d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/calamity_queller.png"
+        },
+        {
+          "id": "cashflow_supervision",
+          "name": "Cashflow Supervision",
+          "file": "cashflow_supervision.png",
+          "bytes": 48651,
+          "gitBlobSha": "06b20f619f1d8d54b9ef3a676548a16c4d6a6bb5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/cashflow_supervision.png"
+        },
+        {
+          "id": "chain_breaker",
+          "name": "Chain Breaker",
+          "file": "chain_breaker.png",
+          "bytes": 18263,
+          "gitBlobSha": "b7809fb49dd4e2f2b33cd4f904a21495ae8724b6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/chain_breaker.png"
+        },
+        {
+          "id": "cinnabar_spindle",
+          "name": "Cinnabar Spindle",
+          "file": "cinnabar_spindle.png",
+          "bytes": 36622,
+          "gitBlobSha": "0d8f675516b9b7a55463df7ff267d4505cf3e91f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/cinnabar_spindle.png"
+        },
+        {
+          "id": "clash_of_kings",
+          "name": "Clash of Kings",
+          "file": "clash_of_kings.png",
+          "bytes": 19718,
+          "gitBlobSha": "37538934106bc4637bc69289ff5daa73135ff863",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/clash_of_kings.png"
+        },
+        {
+          "id": "cloudforged",
+          "name": "Cloudforged",
+          "file": "cloudforged.png",
+          "bytes": 16875,
+          "gitBlobSha": "bd315c899362e0dc2dbf72b3f9926a98a318ecc2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/cloudforged.png"
+        },
+        {
+          "id": "compound_bow",
+          "name": "Compound Bow",
+          "file": "compound_bow.png",
+          "bytes": 43815,
+          "gitBlobSha": "6fe3f0b4bfbf0663e479fa4587ed3267c0f476d8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/compound_bow.png"
+        },
+        {
+          "id": "cool_steel",
+          "name": "Cool Steel",
+          "file": "cool_steel.png",
+          "bytes": 31869,
+          "gitBlobSha": "2bcd98d11ad420396864b907b44a6ddc32a18d9d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/cool_steel.png"
+        },
+        {
+          "id": "covenant_of_frost_and_snow",
+          "name": "Covenant of Frost and Snow",
+          "file": "covenant_of_frost_and_snow.png",
+          "bytes": 20355,
+          "gitBlobSha": "c8581e6919183bcb583edb625e4d8ea9e3175831",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/covenant_of_frost_and_snow.png"
+        },
+        {
+          "id": "cranes_echoing_call",
+          "name": "Crane's Echoing Call",
+          "file": "cranes_echoing_call.png",
+          "bytes": 58620,
+          "gitBlobSha": "a4c11185d0386fd96869a4cfeecbf5a617b0eb3b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/cranes_echoing_call.png"
+        },
+        {
+          "id": "crescent_pike",
+          "name": "Crescent Pike",
+          "file": "crescent_pike.png",
+          "bytes": 25017,
+          "gitBlobSha": "8fede2cd282a408a1c6b02244012d2af85e859fe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/crescent_pike.png"
+        },
+        {
+          "id": "crimson_moons_semblance",
+          "name": "Crimson Moon's Semblance",
+          "file": "crimson_moons_semblance.png",
+          "bytes": 9191,
+          "gitBlobSha": "9cdba9f8578682da3f4ae60ecaa697a9c5af5080",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/crimson_moons_semblance.png"
+        },
+        {
+          "id": "dark_iron_sword",
+          "name": "Dark Iron Sword",
+          "file": "dark_iron_sword.png",
+          "bytes": 22067,
+          "gitBlobSha": "7ae05cbce2eb6bdf3ad83bbbd009acd3ef192f65",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dark_iron_sword.png"
+        },
+        {
+          "id": "dawning_frost",
+          "name": "Dawning Frost",
+          "file": "dawning_frost.png",
+          "bytes": 14687,
+          "gitBlobSha": "bf262029af94582537618141e0bc9b227eac046c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dawning_frost.png"
+        },
+        {
+          "id": "deathmatch",
+          "name": "Deathmatch",
+          "file": "deathmatch.png",
+          "bytes": 37116,
+          "gitBlobSha": "861d76dcf6a2918119699c2c08ee96d69a8029f7",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/deathmatch.png"
+        },
+        {
+          "id": "debate_club",
+          "name": "Debate Club",
+          "file": "debate_club.png",
+          "bytes": 32816,
+          "gitBlobSha": "82399518f42305abd2680d0b5bfc7133aeaefcc6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/debate_club.png"
+        },
+        {
+          "id": "dialogues_of_the_desert_sages",
+          "name": "Dialogues of the Desert Sages",
+          "file": "dialogues_of_the_desert_sages.png",
+          "bytes": 34779,
+          "gitBlobSha": "c79dbaedfa44d2df3851ba0424cfff32d696ac60",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dialogues_of_the_desert_sages.png"
+        },
+        {
+          "id": "disaster_and_remorse",
+          "name": "Disaster and Remorse",
+          "file": "disaster_and_remorse.png",
+          "bytes": 14441,
+          "gitBlobSha": "998aabb71f2679767f234e9b3588df57ae97a4d2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/disaster_and_remorse.png"
+        },
+        {
+          "id": "dodoco_tales",
+          "name": "Dodoco Tales",
+          "file": "dodoco_tales.png",
+          "bytes": 44408,
+          "gitBlobSha": "7cd765c2a8685bd8dfa3fa56a83a396e291bb776",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dodoco_tales.png"
+        },
+        {
+          "id": "dragons_bane",
+          "name": "Dragon's Bane",
+          "file": "dragons_bane.png",
+          "bytes": 29323,
+          "gitBlobSha": "1214d383bad7cb725d9c65a9d120b4031f5c44ca",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dragons_bane.png"
+        },
+        {
+          "id": "dragonspine_spear",
+          "name": "Dragonspine Spear",
+          "file": "dragonspine_spear.png",
+          "bytes": 27530,
+          "gitBlobSha": "96aafd6cccb7ba65fb9f26bc750595af28a55b39",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/dragonspine_spear.png"
+        },
+        {
+          "id": "earth_shaker",
+          "name": "Earth Shaker",
+          "file": "earth_shaker.png",
+          "bytes": 14351,
+          "gitBlobSha": "f7eb0b432c7bcd5e65a045eab7588fcf0f75f186",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/earth_shaker.png"
+        },
+        {
+          "id": "echoes_of_the_heart",
+          "name": "Echoes of the Heart",
+          "file": "echoes_of_the_heart.png",
+          "bytes": 17596,
+          "gitBlobSha": "d6c938767b39129d9fe6e8acf41c57c7ff4c1c16",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/echoes_of_the_heart.png"
+        },
+        {
+          "id": "elegy_for_the_end",
+          "name": "Elegy for the End",
+          "file": "elegy_for_the_end.png",
+          "bytes": 57761,
+          "gitBlobSha": "18b6249c7f386ea7180e6d24eeb22e3933852eb8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/elegy_for_the_end.png"
+        },
+        {
+          "id": "emberwell",
+          "name": "Emberwell",
+          "file": "emberwell.png",
+          "bytes": 11537,
+          "gitBlobSha": "393150c9f5e46d6c64fda57be95c7115001a7fdd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/emberwell.png"
+        },
+        {
+          "id": "emerald_orb",
+          "name": "Emerald Orb",
+          "file": "emerald_orb.png",
+          "bytes": 35003,
+          "gitBlobSha": "69233584a069427529789165d280bd99cc0433af",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/emerald_orb.png"
+        },
+        {
+          "id": "end_of_the_line",
+          "name": "End of the Line",
+          "file": "end_of_the_line.png",
+          "bytes": 49035,
+          "gitBlobSha": "7efba51c105950334f505cbb429d90415d6cc1fe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/end_of_the_line.png"
+        },
+        {
+          "id": "engulfing_lightning",
+          "name": "Engulfing Lightning",
+          "file": "engulfing_lightning.png",
+          "bytes": 26642,
+          "gitBlobSha": "4b15e8b2531129045a7d4cdc8f60788b1a479541",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/engulfing_lightning.png"
+        },
+        {
+          "id": "etherlight_spindlelute",
+          "name": "Etherlight Spindlelute",
+          "file": "etherlight_spindlelute.png",
+          "bytes": 18586,
+          "gitBlobSha": "80c392e4b8f81d8743f577963701551dd33189ea",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/etherlight_spindlelute.png"
+        },
+        {
+          "id": "everlasting_moonglow",
+          "name": "Everlasting Moonglow",
+          "file": "everlasting_moonglow.png",
+          "bytes": 15590,
+          "gitBlobSha": "e6158674114aa01a3887eb3754be04ace0d4878f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/everlasting_moonglow.png"
+        },
+        {
+          "id": "exaiphanes_blade",
+          "name": "Exaiphanes Blade",
+          "file": "exaiphanes_blade.png",
+          "bytes": 14958,
+          "gitBlobSha": "80514beba9dfb68bdddfb9fd545ff06bbb0ee117",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/exaiphanes_blade.png"
+        },
+        {
+          "id": "eye_of_perception",
+          "name": "Eye of Perception",
+          "file": "eye_of_perception.png",
+          "bytes": 42562,
+          "gitBlobSha": "ebe37ef99ee9bea351593f8500c831e6954999c0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/eye_of_perception.png"
+        },
+        {
+          "id": "fading_twilight",
+          "name": "Fading Twilight",
+          "file": "fading_twilight.png",
+          "bytes": 60992,
+          "gitBlobSha": "3104b3fd16bbfdd79f98cdddf5699e0d324fc557",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fading_twilight.png"
+        },
+        {
+          "id": "fang_of_the_mountain_king",
+          "name": "Fang of the Mountain King",
+          "file": "fang_of_the_mountain_king.png",
+          "bytes": 15310,
+          "gitBlobSha": "8f2d538005c60c87cf0ad8caefe0624456b8571b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fang_of_the_mountain_king.png"
+        },
+        {
+          "id": "favonius_codex",
+          "name": "Favonius Codex",
+          "file": "favonius_codex.png",
+          "bytes": 42561,
+          "gitBlobSha": "cfa7c0cb6d202b0637bee9bfbd5599d723038550",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/favonius_codex.png"
+        },
+        {
+          "id": "favonius_greatsword",
+          "name": "Favonius Greatsword",
+          "file": "favonius_greatsword.png",
+          "bytes": 40312,
+          "gitBlobSha": "e2e76a3e318004b56ab48ac874ef094be8054b42",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/favonius_greatsword.png"
+        },
+        {
+          "id": "favonius_lance",
+          "name": "Favonius Lance",
+          "file": "favonius_lance.png",
+          "bytes": 28670,
+          "gitBlobSha": "b3bd512e06d6cf41b68ba5b0f96d8d758c154317",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/favonius_lance.png"
+        },
+        {
+          "id": "favonius_sword",
+          "name": "Favonius Sword",
+          "file": "favonius_sword.png",
+          "bytes": 30538,
+          "gitBlobSha": "ffc24c44dc5a48196f2addd4bc965163e1065f53",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/favonius_sword.png"
+        },
+        {
+          "id": "favonius_warbow",
+          "name": "Favonius Warbow",
+          "file": "favonius_warbow.png",
+          "bytes": 42143,
+          "gitBlobSha": "f56ca4c04d515a14f533acf8d7bd04f2e61f8659",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/favonius_warbow.png"
+        },
+        {
+          "id": "ferrous_shadow",
+          "name": "Ferrous Shadow",
+          "file": "ferrous_shadow.png",
+          "bytes": 35723,
+          "gitBlobSha": "1b3840deab426d359dba45cdd2937b258aea4d70",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ferrous_shadow.png"
+        },
+        {
+          "id": "festering_desire",
+          "name": "Festering Desire",
+          "file": "festering_desire.png",
+          "bytes": 31816,
+          "gitBlobSha": "8026bf9502a097805997e22ebd66d714f9ecfa44",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/festering_desire.png"
+        },
+        {
+          "id": "fillet_blade",
+          "name": "Fillet Blade",
+          "file": "fillet_blade.png",
+          "bytes": 25354,
+          "gitBlobSha": "6d3655e73b2f1246b2cb72841a074510d75b2fe5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fillet_blade.png"
+        },
+        {
+          "id": "finale_of_the_deep",
+          "name": "Finale of the Deep",
+          "file": "finale_of_the_deep.png",
+          "bytes": 9738,
+          "gitBlobSha": "6c8f921550736719e2367d1e7ed9c9aa2c3d1e8f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/finale_of_the_deep.png"
+        },
+        {
+          "id": "flame-forged_insight",
+          "name": "Flame-Forged Insight",
+          "file": "flame-forged_insight.png",
+          "bytes": 21979,
+          "gitBlobSha": "4d0d204b188e4cd33e3368daafd1f943e01b7fc1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/flame-forged_insight.png"
+        },
+        {
+          "id": "fleuve_cendre_ferryman",
+          "name": "Fleuve Cendre Ferryman",
+          "file": "fleuve_cendre_ferryman.png",
+          "bytes": 9377,
+          "gitBlobSha": "9c9e5f9d96ffc669026d311919494e1dfdc017d3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fleuve_cendre_ferryman.png"
+        },
+        {
+          "id": "flower-wreathed_feathers",
+          "name": "Flower-Wreathed Feathers",
+          "file": "flower-wreathed_feathers.png",
+          "bytes": 22296,
+          "gitBlobSha": "b5466bed95b30f8b8971cdeef7f8ea7054f8e959",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/flower-wreathed_feathers.png"
+        },
+        {
+          "id": "flowing_purity",
+          "name": "Flowing Purity",
+          "file": "flowing_purity.png",
+          "bytes": 15160,
+          "gitBlobSha": "4715858c50c80c4177a4c525556c46eb2c24b6e0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/flowing_purity.png"
+        },
+        {
+          "id": "flute_of_ezpitzal",
+          "name": "Flute of Ezpitzal",
+          "file": "flute_of_ezpitzal.png",
+          "bytes": 11203,
+          "gitBlobSha": "9fc83486927120c41d39c1c5a8767e89416b1f18",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/flute_of_ezpitzal.png"
+        },
+        {
+          "id": "footprint_of_the_rainbow",
+          "name": "Footprint of the Rainbow",
+          "file": "footprint_of_the_rainbow.png",
+          "bytes": 10372,
+          "gitBlobSha": "436ebf388cf0c63ef0601e7f78fbb5b94908199d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/footprint_of_the_rainbow.png"
+        },
+        {
+          "id": "forest_regalia",
+          "name": "Forest Regalia",
+          "file": "forest_regalia.png",
+          "bytes": 38671,
+          "gitBlobSha": "8c51c96bc15ac8c4246b6c930a320fe8f92d1cf6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/forest_regalia.png"
+        },
+        {
+          "id": "forged_by_the_golden_melody",
+          "name": "Forged by the Golden Melody",
+          "file": "forged_by_the_golden_melody.png",
+          "bytes": 17779,
+          "gitBlobSha": "b5c7be6fae0b590fff095f124b097d518713f416",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/forged_by_the_golden_melody.png"
+        },
+        {
+          "id": "fractured_halo",
+          "name": "Fractured Halo",
+          "file": "fractured_halo.png",
+          "bytes": 24011,
+          "gitBlobSha": "ce140a00b794f93acff4044ebc1bc0dc2e1ca214",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fractured_halo.png"
+        },
+        {
+          "id": "freedom-sworn",
+          "name": "Freedom-Sworn",
+          "file": "freedom-sworn.png",
+          "bytes": 29316,
+          "gitBlobSha": "25bbf85c90bb14e68f2184d42abad3c0e65248ba",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/freedom-sworn.png"
+        },
+        {
+          "id": "frostbearer",
+          "name": "Frostbearer",
+          "file": "frostbearer.png",
+          "bytes": 42044,
+          "gitBlobSha": "b0525388156c4b9059fb269e96291cd654855092",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/frostbearer.png"
+        },
+        {
+          "id": "frostbreath",
+          "name": "Frostbreath",
+          "file": "frostbreath.png",
+          "bytes": 13885,
+          "gitBlobSha": "31e8fcbc4292a0fafa59502eebe6b940f26275e3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/frostbreath.png"
+        },
+        {
+          "id": "fruit_of_fulfillment",
+          "name": "Fruit of Fulfillment",
+          "file": "fruit_of_fulfillment.png",
+          "bytes": 33193,
+          "gitBlobSha": "5f7bd84b5b2fac49dbe64e9728b83b100a46fad3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fruit_of_fulfillment.png"
+        },
+        {
+          "id": "fruitful_hook",
+          "name": "Fruitful Hook",
+          "file": "fruitful_hook.png",
+          "bytes": 13382,
+          "gitBlobSha": "05a485ba9c43656235832c3a5ed9b8a9784d9d48",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/fruitful_hook.png"
+        },
+        {
+          "id": "gest_of_the_mighty_wolf",
+          "name": "Gest of the Mighty Wolf",
+          "file": "gest_of_the_mighty_wolf.png",
+          "bytes": 26409,
+          "gitBlobSha": "e1a3231065b5ebe810ca98dd30de1d4e3d502d20",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/gest_of_the_mighty_wolf.png"
+        },
+        {
+          "id": "golden_frostbound_oath",
+          "name": "Golden Frostbound Oath",
+          "file": "golden_frostbound_oath.png",
+          "bytes": 21734,
+          "gitBlobSha": "d0629fedb77fed2d13d8f60603c15fe9f9d06473",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/golden_frostbound_oath.png"
+        },
+        {
+          "id": "hakushin_ring",
+          "name": "Hakushin Ring",
+          "file": "hakushin_ring.png",
+          "bytes": 41582,
+          "gitBlobSha": "170538c754faa984f2da012695442d159ea8458e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/hakushin_ring.png"
+        },
+        {
+          "id": "halberd",
+          "name": "Halberd",
+          "file": "halberd.png",
+          "bytes": 34399,
+          "gitBlobSha": "590cae5fefe72153ef05b693cc837516e6b27310",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/halberd.png"
+        },
+        {
+          "id": "hamayumi",
+          "name": "Hamayumi",
+          "file": "hamayumi.png",
+          "bytes": 30773,
+          "gitBlobSha": "73d8f85c83ba1cb82f91afb76e42bb6f7ce33164",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/hamayumi.png"
+        },
+        {
+          "id": "haran_geppaku_futsu",
+          "name": "Haran Geppaku Futsu",
+          "file": "haran_geppaku_futsu.png",
+          "bytes": 36032,
+          "gitBlobSha": "aa80fdbcb4b049403db26e369f60a2f33b259a51",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/haran_geppaku_futsu.png"
+        },
+        {
+          "id": "harbinger_of_dawn",
+          "name": "Harbinger of Dawn",
+          "file": "harbinger_of_dawn.png",
+          "bytes": 32148,
+          "gitBlobSha": "2d408424b619a89f1bf37a87f10b484f80cb9c9c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/harbinger_of_dawn.png"
+        },
+        {
+          "id": "heretics_molten_blade",
+          "name": "Heretic's Molten Blade",
+          "file": "heretics_molten_blade.png",
+          "bytes": 14685,
+          "gitBlobSha": "adaac5dc99f555e0444fce71a9e52e89a2622377",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/heretics_molten_blade.png"
+        },
+        {
+          "id": "hunters_path",
+          "name": "Hunter's Path",
+          "file": "hunters_path.png",
+          "bytes": 14575,
+          "gitBlobSha": "cbe578dc963c5925c99a86502fee61052ced841d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/hunters_path.png"
+        },
+        {
+          "id": "hymn_of_the_maelstrom",
+          "name": "Hymn of the Maelstrom",
+          "file": "hymn_of_the_maelstrom.png",
+          "bytes": 22385,
+          "gitBlobSha": "a3dfcb2b75cfd6a2bd4692ad980b021be1f42313",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/hymn_of_the_maelstrom.png"
+        },
+        {
+          "id": "ibis_piercer",
+          "name": "Ibis Piercer",
+          "file": "ibis_piercer.png",
+          "bytes": 51834,
+          "gitBlobSha": "853198dd4a162a5b87945d4ab1aef4f56be54c66",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ibis_piercer.png"
+        },
+        {
+          "id": "iron_sting",
+          "name": "Iron Sting",
+          "file": "iron_sting.png",
+          "bytes": 27793,
+          "gitBlobSha": "ac0e8e26cb255ac5344b5ae65350f07be7dd2ae8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/iron_sting.png"
+        },
+        {
+          "id": "jade_vista",
+          "name": "Jade Vista",
+          "file": "jade_vista.png",
+          "bytes": 20347,
+          "gitBlobSha": "1d3d282efeb275ed672347c4f828f3e88a0c91bf",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/jade_vista.png"
+        },
+        {
+          "id": "jadefalls_splendor",
+          "name": "Jadefall's Splendor",
+          "file": "jadefalls_splendor.png",
+          "bytes": 68289,
+          "gitBlobSha": "157b3cf92a19e7e447947988589f8598f8598c57",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/jadefalls_splendor.png"
+        },
+        {
+          "id": "kagotsurube_isshin",
+          "name": "Kagotsurube Isshin",
+          "file": "kagotsurube_isshin.png",
+          "bytes": 9146,
+          "gitBlobSha": "28d8310f83b60b90651f0a60bc26eec8f38186aa",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/kagotsurube_isshin.png"
+        },
+        {
+          "id": "kaguras_verity",
+          "name": "Kagura's Verity",
+          "file": "kaguras_verity.png",
+          "bytes": 40954,
+          "gitBlobSha": "b75405c91f5e5f265b5e6373c2cc5791aae55139",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/kaguras_verity.png"
+        },
+        {
+          "id": "katsuragikiri_nagamasa",
+          "name": "Katsuragikiri Nagamasa",
+          "file": "katsuragikiri_nagamasa.png",
+          "bytes": 32243,
+          "gitBlobSha": "3a4f4854fb154ff9e7ea6239b513b558258ab074",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/katsuragikiri_nagamasa.png"
+        },
+        {
+          "id": "key_of_khaj-nisut",
+          "name": "Key of Khaj-Nisut",
+          "file": "key_of_khaj-nisut.png",
+          "bytes": 13344,
+          "gitBlobSha": "e77428aa3832b2bed1a15f1d62749bac0ddd8f93",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/key_of_khaj-nisut.png"
+        },
+        {
+          "id": "kings_squire",
+          "name": "King's Squire",
+          "file": "kings_squire.png",
+          "bytes": 45770,
+          "gitBlobSha": "06ab4a8d931c6591124218482c0b630abbb66e6e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/kings_squire.png"
+        },
+        {
+          "id": "kitain_cross_spear",
+          "name": "Kitain Cross Spear",
+          "file": "kitain_cross_spear.png",
+          "bytes": 27876,
+          "gitBlobSha": "220de0c0a02e2c96b459e57906521ce520e37a6c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/kitain_cross_spear.png"
+        },
+        {
+          "id": "light_of_foliar_incision",
+          "name": "Light of Foliar Incision",
+          "file": "light_of_foliar_incision.png",
+          "bytes": 11504,
+          "gitBlobSha": "7c65289e9fed5199bcc3a822ce6c989a3231e0bd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/light_of_foliar_incision.png"
+        },
+        {
+          "id": "lightbearing_moonshard",
+          "name": "Lightbearing Moonshard",
+          "file": "lightbearing_moonshard.png",
+          "bytes": 16629,
+          "gitBlobSha": "b4acbdbfe0b0d15bc72fdb467a93a1141df8237b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lightbearing_moonshard.png"
+        },
+        {
+          "id": "lions_roar",
+          "name": "Lion's Roar",
+          "file": "lions_roar.png",
+          "bytes": 27534,
+          "gitBlobSha": "91b10bf8052ec6a655e534b6cd0e83c14a38d761",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lions_roar.png"
+        },
+        {
+          "id": "lithic_blade",
+          "name": "Lithic Blade",
+          "file": "lithic_blade.png",
+          "bytes": 41309,
+          "gitBlobSha": "1b966667b00cd3c88338bab93a75dbcca5302ddb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lithic_blade.png"
+        },
+        {
+          "id": "lithic_spear",
+          "name": "Lithic Spear",
+          "file": "lithic_spear.png",
+          "bytes": 28856,
+          "gitBlobSha": "6d62b7be4b06740c5bf1069a7a84837f7a8a8d5e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lithic_spear.png"
+        },
+        {
+          "id": "lost_prayer_to_the_sacred_winds",
+          "name": "Lost Prayer to the Sacred Winds",
+          "file": "lost_prayer_to_the_sacred_winds.png",
+          "bytes": 48049,
+          "gitBlobSha": "dfea372c96b7f89b57b321d401e820847910747f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lost_prayer_to_the_sacred_winds.png"
+        },
+        {
+          "id": "lumidouce_elegy",
+          "name": "Lumidouce Elegy",
+          "file": "lumidouce_elegy.png",
+          "bytes": 14800,
+          "gitBlobSha": "5f4053a32a5a79d904447dbcd996741641decf77",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/lumidouce_elegy.png"
+        },
+        {
+          "id": "luxurious_sea-lord",
+          "name": "Luxurious Sea-Lord",
+          "file": "luxurious_sea-lord.png",
+          "bytes": 26928,
+          "gitBlobSha": "e9a3312264a3107449c911f4074228e45c9ec9d6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/luxurious_sea-lord.png"
+        },
+        {
+          "id": "magic_guide",
+          "name": "Magic Guide",
+          "file": "magic_guide.png",
+          "bytes": 32330,
+          "gitBlobSha": "5e8b0817267592e9cf9373f2118bcd16725965ed",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/magic_guide.png"
+        },
+        {
+          "id": "mailed_flower",
+          "name": "Mailed Flower",
+          "file": "mailed_flower.png",
+          "bytes": 38757,
+          "gitBlobSha": "07bac879cfa830729977fa46913bdf131efb224b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mailed_flower.png"
+        },
+        {
+          "id": "makhaira_aquamarine",
+          "name": "Makhaira Aquamarine",
+          "file": "makhaira_aquamarine.png",
+          "bytes": 37576,
+          "gitBlobSha": "e60141050ebe756a30a4d1a323f7b7b74f65f600",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/makhaira_aquamarine.png"
+        },
+        {
+          "id": "mappa_mare",
+          "name": "Mappa Mare",
+          "file": "mappa_mare.png",
+          "bytes": 50252,
+          "gitBlobSha": "4e2e16d23a133840c7cbc76e95b28e39abf95abf",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mappa_mare.png"
+        },
+        {
+          "id": "master_key",
+          "name": "Master Key",
+          "file": "master_key.png",
+          "bytes": 22450,
+          "gitBlobSha": "604ee5bf721152cafdef03d96eedee4b5ae7acf8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/master_key.png"
+        },
+        {
+          "id": "memory_of_dust",
+          "name": "Memory of Dust",
+          "file": "memory_of_dust.png",
+          "bytes": 47836,
+          "gitBlobSha": "48dd7ce01225298186afdd8ffcb70e30054f69d5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/memory_of_dust.png"
+        },
+        {
+          "id": "messenger",
+          "name": "Messenger",
+          "file": "messenger.png",
+          "bytes": 27604,
+          "gitBlobSha": "0c8e56858ad0feb059d36ddfcf6eed78422b0ae9",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/messenger.png"
+        },
+        {
+          "id": "missive_windspear",
+          "name": "Missive Windspear",
+          "file": "missive_windspear.png",
+          "bytes": 11659,
+          "gitBlobSha": "224e1b3b6c9777c85bf2211c15f1730688514fe0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/missive_windspear.png"
+        },
+        {
+          "id": "mistsplitter_reforged",
+          "name": "Mistsplitter Reforged",
+          "file": "mistsplitter_reforged.png",
+          "bytes": 72927,
+          "gitBlobSha": "6ff02b5f26bc81e1b8cd6d7d3bbaa4db2aa89154",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mistsplitter_reforged.png"
+        },
+        {
+          "id": "mitternachts_waltz",
+          "name": "Mitternachts Waltz",
+          "file": "mitternachts_waltz.png",
+          "bytes": 43783,
+          "gitBlobSha": "901c30103c157cbb9058add106394b81eac30d39",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mitternachts_waltz.png"
+        },
+        {
+          "id": "moonpiercer",
+          "name": "Moonpiercer",
+          "file": "moonpiercer.png",
+          "bytes": 23315,
+          "gitBlobSha": "52b9f790f88d13e3e55b0cdec844e86121a5ce1b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/moonpiercer.png"
+        },
+        {
+          "id": "moonweavers_dawn",
+          "name": "Moonweaver's Dawn",
+          "file": "moonweavers_dawn.png",
+          "bytes": 10607,
+          "gitBlobSha": "d162349a0c9697d21166199f15bc3371cb718902",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/moonweavers_dawn.png"
+        },
+        {
+          "id": "mountain-bracing_bolt",
+          "name": "Mountain-Bracing Bolt",
+          "file": "mountain-bracing_bolt.png",
+          "bytes": 15199,
+          "gitBlobSha": "9525d6a206faccc202539d04902f063c99abe4dd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mountain-bracing_bolt.png"
+        },
+        {
+          "id": "mouuns_moon",
+          "name": "Mouun's Moon",
+          "file": "mouuns_moon.png",
+          "bytes": 45320,
+          "gitBlobSha": "77e4ddb76f9c41a2f5be314877d4514410ddaa7a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/mouuns_moon.png"
+        },
+        {
+          "id": "new_bough",
+          "name": "New Bough",
+          "file": "new_bough.png",
+          "bytes": 11512,
+          "gitBlobSha": "e472b3ee9aba44b51ca7a956f0c1601132490633",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/new_bough.png"
+        },
+        {
+          "id": "nightweavers_looking_glass",
+          "name": "Nightweaver's Looking Glass",
+          "file": "nightweavers_looking_glass.png",
+          "bytes": 27007,
+          "gitBlobSha": "ffca26435409e5fafb2c61122fb260d038bc0cba",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/nightweavers_looking_glass.png"
+        },
+        {
+          "id": "nocturnes_curtain_call",
+          "name": "Nocturne's Curtain Call",
+          "file": "nocturnes_curtain_call.png",
+          "bytes": 27055,
+          "gitBlobSha": "12ba86c2b8a7f596035b976a4d7a354e71cd83be",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/nocturnes_curtain_call.png"
+        },
+        {
+          "id": "oathsworn_eye",
+          "name": "Oathsworn Eye",
+          "file": "oathsworn_eye.png",
+          "bytes": 38877,
+          "gitBlobSha": "c209f6784592e0c5f560eb11bc0bc5da4795feea",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/oathsworn_eye.png"
+        },
+        {
+          "id": "otherworldly_story",
+          "name": "Otherworldly Story",
+          "file": "otherworldly_story.png",
+          "bytes": 38270,
+          "gitBlobSha": "7c39dd60c961f2288c9c1d84519a47a463b021d1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/otherworldly_story.png"
+        },
+        {
+          "id": "peak_patrol_song",
+          "name": "Peak Patrol Song",
+          "file": "peak_patrol_song.png",
+          "bytes": 17917,
+          "gitBlobSha": "738088398496c54da9ce85601567bb156c59af17",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/peak_patrol_song.png"
+        },
+        {
+          "id": "polar_star",
+          "name": "Polar Star",
+          "file": "polar_star.png",
+          "bytes": 40936,
+          "gitBlobSha": "bf6c674f37f97acae7ebea6463e2b00214b35698",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/polar_star.png"
+        },
+        {
+          "id": "portable_power_saw",
+          "name": "Portable Power Saw",
+          "file": "portable_power_saw.png",
+          "bytes": 46906,
+          "gitBlobSha": "70b82ae214c4da6e077e6cbf77b8674d8e1a4a7a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/portable_power_saw.png"
+        },
+        {
+          "id": "predator",
+          "name": "Predator",
+          "file": "predator.png",
+          "bytes": 36400,
+          "gitBlobSha": "8929cfecb97ae1f9d541dd2e9f15a371df75aa65",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/predator.png"
+        },
+        {
+          "id": "primordial_jade_cutter",
+          "name": "Primordial Jade Cutter",
+          "file": "primordial_jade_cutter.png",
+          "bytes": 27640,
+          "gitBlobSha": "23b6eb4da0be864fa6f098ef268627af0297ccb4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/primordial_jade_cutter.png"
+        },
+        {
+          "id": "primordial_jade_winged-spear",
+          "name": "Primordial Jade Winged-Spear",
+          "file": "primordial_jade_winged-spear.png",
+          "bytes": 36734,
+          "gitBlobSha": "1e6518ba73221dc705fd967ca734bdc99023e98a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/primordial_jade_winged-spear.png"
+        },
+        {
+          "id": "prospectors_drill",
+          "name": "Prospector's Drill",
+          "file": "prospectors_drill.png",
+          "bytes": 28490,
+          "gitBlobSha": "7b916b50ba4bc20a3c5f026421d696f1cbbe2d15",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prospectors_drill.png"
+        },
+        {
+          "id": "prospectors_shovel",
+          "name": "Prospector's Shovel",
+          "file": "prospectors_shovel.png",
+          "bytes": 12124,
+          "gitBlobSha": "1be8a55577c2c7d57f459a4746eeb00c2b86b782",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prospectors_shovel.png"
+        },
+        {
+          "id": "prototype_amber",
+          "name": "Prototype Amber",
+          "file": "prototype_amber.png",
+          "bytes": 34993,
+          "gitBlobSha": "e7dee1eb9ecdfce9824ee340c6b997b325e3a1c0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prototype_amber.png"
+        },
+        {
+          "id": "prototype_archaic",
+          "name": "Prototype Archaic",
+          "file": "prototype_archaic.png",
+          "bytes": 34799,
+          "gitBlobSha": "e0c91435d05ac197aba0698751871fb14b77f2da",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prototype_archaic.png"
+        },
+        {
+          "id": "prototype_crescent",
+          "name": "Prototype Crescent",
+          "file": "prototype_crescent.png",
+          "bytes": 32717,
+          "gitBlobSha": "2bbca2a624560b0b5f13645a0281c9d61e34a50c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prototype_crescent.png"
+        },
+        {
+          "id": "prototype_rancour",
+          "name": "Prototype Rancour",
+          "file": "prototype_rancour.png",
+          "bytes": 33282,
+          "gitBlobSha": "16287b0c14933968a1844c72c83a110a45dbe98d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prototype_rancour.png"
+        },
+        {
+          "id": "prototype_starglitter",
+          "name": "Prototype Starglitter",
+          "file": "prototype_starglitter.png",
+          "bytes": 24283,
+          "gitBlobSha": "5c86f6dd36f17b77cf81bda73c4d2be4d878f62d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/prototype_starglitter.png"
+        },
+        {
+          "id": "rainbow_serpents_rain_bow",
+          "name": "Rainbow Serpent's Rain Bow",
+          "file": "rainbow_serpents_rain_bow.png",
+          "bytes": 17942,
+          "gitBlobSha": "1446d6ba74e4814f3ca0fe0624eba3dc57b605eb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/rainbow_serpents_rain_bow.png"
+        },
+        {
+          "id": "rainslasher",
+          "name": "Rainslasher",
+          "file": "rainslasher.png",
+          "bytes": 42524,
+          "gitBlobSha": "b850a587fbf79740c8a8b47600238243012e6c97",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/rainslasher.png"
+        },
+        {
+          "id": "range_gauge",
+          "name": "Range Gauge",
+          "file": "range_gauge.png",
+          "bytes": 52390,
+          "gitBlobSha": "d9937e98f19ea6d2b2072ca9efb14c4de9de5267",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/range_gauge.png"
+        },
+        {
+          "id": "raven_bow",
+          "name": "Raven Bow",
+          "file": "raven_bow.png",
+          "bytes": 37336,
+          "gitBlobSha": "0f5fbadc97ffd46da2dccfae7118f4ff99c6db65",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/raven_bow.png"
+        },
+        {
+          "id": "recurve_bow",
+          "name": "Recurve Bow",
+          "file": "recurve_bow.png",
+          "bytes": 37744,
+          "gitBlobSha": "31f6cbc62b85ef1608fb4320d4269c7f8d01411b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/recurve_bow.png"
+        },
+        {
+          "id": "redhorn_stonethresher",
+          "name": "Redhorn Stonethresher",
+          "file": "redhorn_stonethresher.png",
+          "bytes": 35057,
+          "gitBlobSha": "71b8ecb6b3d4112a3078c2455d6ac65d76350444",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/redhorn_stonethresher.png"
+        },
+        {
+          "id": "reliquary_of_truth",
+          "name": "Reliquary of Truth",
+          "file": "reliquary_of_truth.png",
+          "bytes": 23376,
+          "gitBlobSha": "429c738729cdc2ebea5f2e4a9b86fa339e4f191d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/reliquary_of_truth.png"
+        },
+        {
+          "id": "rightful_reward",
+          "name": "Rightful Reward",
+          "file": "rightful_reward.png",
+          "bytes": 9467,
+          "gitBlobSha": "922283fd18cb4a6d3ebec2cab03c4d35fbdea99f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/rightful_reward.png"
+        },
+        {
+          "id": "ring_of_yaxche",
+          "name": "Ring of Yaxche",
+          "file": "ring_of_yaxche.png",
+          "bytes": 17981,
+          "gitBlobSha": "a19820983c03abfaf8eb75c71ccef5f18fc55e3c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/ring_of_yaxche.png"
+        },
+        {
+          "id": "royal_bow",
+          "name": "Royal Bow",
+          "file": "royal_bow.png",
+          "bytes": 29760,
+          "gitBlobSha": "b95baea0d37431caa86edbb5047515f1e84dd61c",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/royal_bow.png"
+        },
+        {
+          "id": "royal_greatsword",
+          "name": "Royal Greatsword",
+          "file": "royal_greatsword.png",
+          "bytes": 41845,
+          "gitBlobSha": "939d0eef4ed368a3dbc208aa6479d942c9f3f7b0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/royal_greatsword.png"
+        },
+        {
+          "id": "royal_grimoire",
+          "name": "Royal Grimoire",
+          "file": "royal_grimoire.png",
+          "bytes": 50758,
+          "gitBlobSha": "8debcc2d3466ad42e73c59bbac588a65a0c532b8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/royal_grimoire.png"
+        },
+        {
+          "id": "royal_longsword",
+          "name": "Royal Longsword",
+          "file": "royal_longsword.png",
+          "bytes": 28347,
+          "gitBlobSha": "e7dd22d983225b4b8f2aa4b4198ceb680709b620",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/royal_longsword.png"
+        },
+        {
+          "id": "royal_spear",
+          "name": "Royal Spear",
+          "file": "royal_spear.png",
+          "bytes": 36276,
+          "gitBlobSha": "c75384360406bb5011552baa85521904b479f565",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/royal_spear.png"
+        },
+        {
+          "id": "rust",
+          "name": "Rust",
+          "file": "rust.png",
+          "bytes": 48724,
+          "gitBlobSha": "87a791ad8a5cc686a0cfaa903997ea221ba70222",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/rust.png"
+        },
+        {
+          "id": "sacrificers_staff",
+          "name": "Sacrificer's Staff",
+          "file": "sacrificers_staff.png",
+          "bytes": 10437,
+          "gitBlobSha": "47293b49e6635c3b814ed564246b6aa8da4f269f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificers_staff.png"
+        },
+        {
+          "id": "sacrificial_bow",
+          "name": "Sacrificial Bow",
+          "file": "sacrificial_bow.png",
+          "bytes": 30323,
+          "gitBlobSha": "d391581b5a73f9d3cef29b479cb7bec92042a631",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificial_bow.png"
+        },
+        {
+          "id": "sacrificial_fragments",
+          "name": "Sacrificial Fragments",
+          "file": "sacrificial_fragments.png",
+          "bytes": 50497,
+          "gitBlobSha": "ee9a7d66fbd1dab929660daa542544070d0f235f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificial_fragments.png"
+        },
+        {
+          "id": "sacrificial_greatsword",
+          "name": "Sacrificial Greatsword",
+          "file": "sacrificial_greatsword.png",
+          "bytes": 43775,
+          "gitBlobSha": "e8e5bf442b3a63418d4d6edf18e02eb173fa2c3a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificial_greatsword.png"
+        },
+        {
+          "id": "sacrificial_jade",
+          "name": "Sacrificial Jade",
+          "file": "sacrificial_jade.png",
+          "bytes": 14792,
+          "gitBlobSha": "af71e6bfd634b9bdf3e816464c5f76cea9886abe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificial_jade.png"
+        },
+        {
+          "id": "sacrificial_sword",
+          "name": "Sacrificial Sword",
+          "file": "sacrificial_sword.png",
+          "bytes": 28428,
+          "gitBlobSha": "96014616d0b236446081c4981081a0038ca78cfe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sacrificial_sword.png"
+        },
+        {
+          "id": "sapwood_blade",
+          "name": "Sapwood Blade",
+          "file": "sapwood_blade.png",
+          "bytes": 8890,
+          "gitBlobSha": "3668ed9cd109267667814d810396d96f16863563",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sapwood_blade.png"
+        },
+        {
+          "id": "scion_of_the_blazing_sun",
+          "name": "Scion of the Blazing Sun",
+          "file": "scion_of_the_blazing_sun.png",
+          "bytes": 17570,
+          "gitBlobSha": "ddace815d54bb6bfeffedfc1203eeda14dc50f47",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/scion_of_the_blazing_sun.png"
+        },
+        {
+          "id": "sequence_of_solitude",
+          "name": "Sequence of Solitude",
+          "file": "sequence_of_solitude.png",
+          "bytes": 24332,
+          "gitBlobSha": "32fea3c095f70caf6688c3b53566aec591ff0cdb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sequence_of_solitude.png"
+        },
+        {
+          "id": "serenitys_call",
+          "name": "Serenity's Call",
+          "file": "serenitys_call.png",
+          "bytes": 12745,
+          "gitBlobSha": "f9f3bc5f929a810ce651f297f37f8b1bc2d7e59e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/serenitys_call.png"
+        },
+        {
+          "id": "serpent_spine",
+          "name": "Serpent Spine",
+          "file": "serpent_spine.png",
+          "bytes": 47533,
+          "gitBlobSha": "9751b10c7c231192b9d6c32edd2b940b74652a2e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/serpent_spine.png"
+        },
+        {
+          "id": "sharpshooters_oath",
+          "name": "Sharpshooter's Oath",
+          "file": "sharpshooters_oath.png",
+          "bytes": 38671,
+          "gitBlobSha": "3efe06103d7ab0c91740d3f6c501efe8e08f2e55",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sharpshooters_oath.png"
+        },
+        {
+          "id": "silver_light",
+          "name": "Silver Light",
+          "file": "silver_light.png",
+          "bytes": 15081,
+          "gitBlobSha": "d5ad7e68693dfacceed91d75b34469fd2257b42e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/silver_light.png"
+        },
+        {
+          "id": "silvershower_heartstrings",
+          "name": "Silvershower Heartstrings",
+          "file": "silvershower_heartstrings.png",
+          "bytes": 22273,
+          "gitBlobSha": "d16a7092e8537a1dd63bc4da056c85f39d84c8e3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/silvershower_heartstrings.png"
+        },
+        {
+          "id": "skyrider_greatsword",
+          "name": "Skyrider Greatsword",
+          "file": "skyrider_greatsword.png",
+          "bytes": 41041,
+          "gitBlobSha": "0bf209e21f63801d4ce48783b87a62e75024e36a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyrider_greatsword.png"
+        },
+        {
+          "id": "skyrider_sword",
+          "name": "Skyrider Sword",
+          "file": "skyrider_sword.png",
+          "bytes": 24435,
+          "gitBlobSha": "f0ee65ded077eb69b91cdc82742522c27ca531dd",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyrider_sword.png"
+        },
+        {
+          "id": "skyward_atlas",
+          "name": "Skyward Atlas",
+          "file": "skyward_atlas.png",
+          "bytes": 45270,
+          "gitBlobSha": "dc01c6538539cd052bcf02cccd9f7da43a36d839",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyward_atlas.png"
+        },
+        {
+          "id": "skyward_blade",
+          "name": "Skyward Blade",
+          "file": "skyward_blade.png",
+          "bytes": 41039,
+          "gitBlobSha": "f27c5cf4bb26dbc2e56a4991152a8683a9881738",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyward_blade.png"
+        },
+        {
+          "id": "skyward_harp",
+          "name": "Skyward Harp",
+          "file": "skyward_harp.png",
+          "bytes": 50220,
+          "gitBlobSha": "6e2d04f9ebd8349ad1f253373a13a02b5128e02f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyward_harp.png"
+        },
+        {
+          "id": "skyward_pride",
+          "name": "Skyward Pride",
+          "file": "skyward_pride.png",
+          "bytes": 41688,
+          "gitBlobSha": "ef9c614ef1dcc174002a44106f23c4320d03e48a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyward_pride.png"
+        },
+        {
+          "id": "skyward_spine",
+          "name": "Skyward Spine",
+          "file": "skyward_spine.png",
+          "bytes": 33299,
+          "gitBlobSha": "d877852cbf90ea13bad8a3bdcb354ebb34015600",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/skyward_spine.png"
+        },
+        {
+          "id": "slingshot",
+          "name": "Slingshot",
+          "file": "slingshot.png",
+          "bytes": 29296,
+          "gitBlobSha": "4d9743051aa05924d0db380738533750888ccc87",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/slingshot.png"
+        },
+        {
+          "id": "snare_hook",
+          "name": "Snare Hook",
+          "file": "snare_hook.png",
+          "bytes": 16019,
+          "gitBlobSha": "03a6c62f98808d35274d01f011be44304c3c6347",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/snare_hook.png"
+        },
+        {
+          "id": "snow-tombed_starsilver",
+          "name": "Snow-Tombed Starsilver",
+          "file": "snow-tombed_starsilver.png",
+          "bytes": 40170,
+          "gitBlobSha": "1e5b53ddcc054f5a7937dced2bd1938a948ef982",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/snow-tombed_starsilver.png"
+        },
+        {
+          "id": "solar_pearl",
+          "name": "Solar Pearl",
+          "file": "solar_pearl.png",
+          "bytes": 38619,
+          "gitBlobSha": "3bad87fcd41db6ed43b7dd86a6dd60c19f6bbb3f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/solar_pearl.png"
+        },
+        {
+          "id": "song_of_broken_pines",
+          "name": "Song of Broken Pines",
+          "file": "song_of_broken_pines.png",
+          "bytes": 41384,
+          "gitBlobSha": "7f1135d22aecca685d42f0ab8e2290e0ec8bdd59",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/song_of_broken_pines.png"
+        },
+        {
+          "id": "song_of_stillness",
+          "name": "Song of Stillness",
+          "file": "song_of_stillness.png",
+          "bytes": 16020,
+          "gitBlobSha": "0eb54ef83106ea8663108ddc74112c672c6da17b",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/song_of_stillness.png"
+        },
+        {
+          "id": "song_of_the_vigil",
+          "name": "Song of the Vigil",
+          "file": "song_of_the_vigil.png",
+          "bytes": 11810,
+          "gitBlobSha": "70196e1a9d1d49a7e45215c111073597ee71c3af",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/song_of_the_vigil.png"
+        },
+        {
+          "id": "splendor_of_tranquil_waters",
+          "name": "Splendor of Tranquil Waters",
+          "file": "splendor_of_tranquil_waters.png",
+          "bytes": 50384,
+          "gitBlobSha": "981bcb873ec31237daa20d9e8b87577b44972b19",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/splendor_of_tranquil_waters.png"
+        },
+        {
+          "id": "staff_of_homa",
+          "name": "Staff of Homa",
+          "file": "staff_of_homa.png",
+          "bytes": 36035,
+          "gitBlobSha": "036601b6d52e95ae5b9064cd30c7ff2980ee1fcb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/staff_of_homa.png"
+        },
+        {
+          "id": "staff_of_the_scarlet_sands",
+          "name": "Staff of the Scarlet Sands",
+          "file": "staff_of_the_scarlet_sands.png",
+          "bytes": 14197,
+          "gitBlobSha": "7cfb606bd0c6914a3a3299dfdc8422b69c26ccf3",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/staff_of_the_scarlet_sands.png"
+        },
+        {
+          "id": "starcallers_watch",
+          "name": "Starcaller's Watch",
+          "file": "starcallers_watch.png",
+          "bytes": 22944,
+          "gitBlobSha": "3691bec2a0143651824779344d277ca1c9f8284f",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/starcallers_watch.png"
+        },
+        {
+          "id": "starsealed_edict",
+          "name": "Starsealed Edict",
+          "file": "starsealed_edict.png",
+          "bytes": 28338,
+          "gitBlobSha": "d7e2d2558d856da90fc70aed3aea075389d15a07",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/starsealed_edict.png"
+        },
+        {
+          "id": "sturdy_bone",
+          "name": "Sturdy Bone",
+          "file": "sturdy_bone.png",
+          "bytes": 11037,
+          "gitBlobSha": "13d4438502e6d0cb6661c630cdac205781663a47",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sturdy_bone.png"
+        },
+        {
+          "id": "summit_shaper",
+          "name": "Summit Shaper",
+          "file": "summit_shaper.png",
+          "bytes": 29164,
+          "gitBlobSha": "a45aefe5f5eaf02ee888cf3cf94656df0d16c302",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/summit_shaper.png"
+        },
+        {
+          "id": "sunny_morning_sleep-in",
+          "name": "Sunny Morning Sleep-In",
+          "file": "sunny_morning_sleep-in.png",
+          "bytes": 21367,
+          "gitBlobSha": "87c3ad95e1412b19e972ca45a8b16bbf9c491cfe",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sunny_morning_sleep-in.png"
+        },
+        {
+          "id": "surfs_up",
+          "name": "Surf's Up",
+          "file": "surfs_up.png",
+          "bytes": 24702,
+          "gitBlobSha": "9120bb33386102b502235d017036d1aa24a8c6be",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/surfs_up.png"
+        },
+        {
+          "id": "sword_of_descension",
+          "name": "Sword of Descension",
+          "file": "sword_of_descension.png",
+          "bytes": 28897,
+          "gitBlobSha": "b63b5eede4c377fbd5ef2e5f2976ae257d74f5e4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sword_of_descension.png"
+        },
+        {
+          "id": "sword_of_narzissenkreuz",
+          "name": "Sword of Narzissenkreuz",
+          "file": "sword_of_narzissenkreuz.png",
+          "bytes": 36855,
+          "gitBlobSha": "aec0c35991c7997f62349149f1bb1871593ae6c2",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/sword_of_narzissenkreuz.png"
+        },
+        {
+          "id": "symphonist_of_scents",
+          "name": "Symphonist of Scents",
+          "file": "symphonist_of_scents.png",
+          "bytes": 19371,
+          "gitBlobSha": "d44486663577226eda81660d4d87036b9376b645",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/symphonist_of_scents.png"
+        },
+        {
+          "id": "talking_stick",
+          "name": "Talking Stick",
+          "file": "talking_stick.png",
+          "bytes": 13350,
+          "gitBlobSha": "edfc7e49721d0117c11e3c178f0caa27f0bdb9e1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/talking_stick.png"
+        },
+        {
+          "id": "tamayuratei_no_ohanashi",
+          "name": "Tamayuratei no Ohanashi",
+          "file": "tamayuratei_no_ohanashi.png",
+          "bytes": 16073,
+          "gitBlobSha": "e353d16a0df709105c33799c899dfba1b35056b0",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/tamayuratei_no_ohanashi.png"
+        },
+        {
+          "id": "the_alley_flash",
+          "name": "The Alley Flash",
+          "file": "the_alley_flash.png",
+          "bytes": 30275,
+          "gitBlobSha": "749a9b44947c5206e32f5565fc591a41478b70a4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_alley_flash.png"
+        },
+        {
+          "id": "the_bell",
+          "name": "The Bell",
+          "file": "the_bell.png",
+          "bytes": 48287,
+          "gitBlobSha": "573c68d17e32bc449aa23a89f5da4e7475748700",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_bell.png"
+        },
+        {
+          "id": "the_black_sword",
+          "name": "The Black Sword",
+          "file": "the_black_sword.png",
+          "bytes": 31989,
+          "gitBlobSha": "a262256b1c47cd4d81f2a2f07ee2412f3a4992a5",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_black_sword.png"
+        },
+        {
+          "id": "the_daybreak_chronicles",
+          "name": "The Daybreak Chronicles",
+          "file": "the_daybreak_chronicles.png",
+          "bytes": 23389,
+          "gitBlobSha": "aac3cbcd3f43e4fb403ec83fa3b6ff91fdb468a4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_daybreak_chronicles.png"
+        },
+        {
+          "id": "the_dockhands_assistant",
+          "name": "The Dockhand's Assistant",
+          "file": "the_dockhands_assistant.png",
+          "bytes": 27592,
+          "gitBlobSha": "7a4a0805e9ee38a003115102ca1f64beb29aa3a9",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_dockhands_assistant.png"
+        },
+        {
+          "id": "the_first_great_magic",
+          "name": "The First Great Magic",
+          "file": "the_first_great_magic.png",
+          "bytes": 35580,
+          "gitBlobSha": "d416ad9b0a72693a4b56020b444e76f9b07ccf2d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_first_great_magic.png"
+        },
+        {
+          "id": "the_flute",
+          "name": "The Flute",
+          "file": "the_flute.png",
+          "bytes": 29091,
+          "gitBlobSha": "14e76acc0c517969324c26f28e090f6e29ede770",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_flute.png"
+        },
+        {
+          "id": "the_stringless",
+          "name": "The Stringless",
+          "file": "the_stringless.png",
+          "bytes": 49003,
+          "gitBlobSha": "bf2b160c9379396cece1508109e0be4380c5f26d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_stringless.png"
+        },
+        {
+          "id": "the_unforged",
+          "name": "The Unforged",
+          "file": "the_unforged.png",
+          "bytes": 45199,
+          "gitBlobSha": "d71098fc927c04f0b5ab3ba13965cf5b812ee68e",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_unforged.png"
+        },
+        {
+          "id": "the_viridescent_hunt",
+          "name": "The Viridescent Hunt",
+          "file": "the_viridescent_hunt.png",
+          "bytes": 45254,
+          "gitBlobSha": "76f3e8eec03d121c2abd2143979c017d2da578ca",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_viridescent_hunt.png"
+        },
+        {
+          "id": "the_widsith",
+          "name": "The Widsith",
+          "file": "the_widsith.png",
+          "bytes": 38019,
+          "gitBlobSha": "ff66f75ee68afd7300e520b26e13c1425101b3db",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/the_widsith.png"
+        },
+        {
+          "id": "thrilling_tales_of_dragon_slayers",
+          "name": "Thrilling Tales of Dragon Slayers",
+          "file": "thrilling_tales_of_dragon_slayers.png",
+          "bytes": 40069,
+          "gitBlobSha": "c4453b541b1ab787bebfb7924fa4301a35087482",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/thrilling_tales_of_dragon_slayers.png"
+        },
+        {
+          "id": "thundering_pulse",
+          "name": "Thundering Pulse",
+          "file": "thundering_pulse.png",
+          "bytes": 85657,
+          "gitBlobSha": "0b6b76d396294339a0f1baef747e78d16265c7af",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/thundering_pulse.png"
+        },
+        {
+          "id": "tidal_shadow",
+          "name": "Tidal Shadow",
+          "file": "tidal_shadow.png",
+          "bytes": 13189,
+          "gitBlobSha": "854f80369095d2bfe2e14263701f74fc29822a72",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/tidal_shadow.png"
+        },
+        {
+          "id": "tome_of_the_eternal_flow",
+          "name": "Tome of the Eternal Flow",
+          "file": "tome_of_the_eternal_flow.png",
+          "bytes": 60645,
+          "gitBlobSha": "93fdf148ea4ebe0e507d7001bee2891763c612d4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/tome_of_the_eternal_flow.png"
+        },
+        {
+          "id": "toukabou_shigure",
+          "name": "Toukabou Shigure",
+          "file": "toukabou_shigure.png",
+          "bytes": 11878,
+          "gitBlobSha": "774dfecb7cc46e2593b4357443d5deb3687495ab",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/toukabou_shigure.png"
+        },
+        {
+          "id": "travelers_handy_sword",
+          "name": "Traveler's Handy Sword",
+          "file": "travelers_handy_sword.png",
+          "bytes": 26817,
+          "gitBlobSha": "49c765e55a93e6c37b37597e6ce2e307751c9c4d",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/travelers_handy_sword.png"
+        },
+        {
+          "id": "tulaytullahs_remembrance",
+          "name": "Tulaytullah's Remembrance",
+          "file": "tulaytullahs_remembrance.png",
+          "bytes": 14384,
+          "gitBlobSha": "e1984e328a448c17da9f5919551830d1da246e90",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/tulaytullahs_remembrance.png"
+        },
+        {
+          "id": "twin_nephrite",
+          "name": "Twin Nephrite",
+          "file": "twin_nephrite.png",
+          "bytes": 42712,
+          "gitBlobSha": "f9e8047bad88a9dfe6d9124566fcf43140c3fc31",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/twin_nephrite.png"
+        },
+        {
+          "id": "uraku_misugiri",
+          "name": "Uraku Misugiri",
+          "file": "uraku_misugiri.png",
+          "bytes": 23816,
+          "gitBlobSha": "87d2e46e3bc12840cdd073db16a9342f61f62217",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/uraku_misugiri.png"
+        },
+        {
+          "id": "verdict",
+          "name": "Verdict",
+          "file": "verdict.png",
+          "bytes": 52294,
+          "gitBlobSha": "1c1d7ec4f23817fd098a80ff0f57207ac8226c76",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/verdict.png"
+        },
+        {
+          "id": "vivid_notions",
+          "name": "Vivid Notions",
+          "file": "vivid_notions.png",
+          "bytes": 22260,
+          "gitBlobSha": "2d0847c2e846918e6883c5e156d9e90cf60c4b1a",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/vivid_notions.png"
+        },
+        {
+          "id": "vortex_vanquisher",
+          "name": "Vortex Vanquisher",
+          "file": "vortex_vanquisher.png",
+          "bytes": 32162,
+          "gitBlobSha": "274f2c5abd057505887c83323da2a828a65517be",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/vortex_vanquisher.png"
+        },
+        {
+          "id": "wandering_evenstar",
+          "name": "Wandering Evenstar",
+          "file": "wandering_evenstar.png",
+          "bytes": 15986,
+          "gitBlobSha": "ed1382f14138ca91c857d9b2d016b9c1e5a06307",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/wandering_evenstar.png"
+        },
+        {
+          "id": "wavebreakers_fin",
+          "name": "Wavebreaker's Fin",
+          "file": "wavebreakers_fin.png",
+          "bytes": 28641,
+          "gitBlobSha": "5b6f8af19133ea0f65106b817d72f008a4461ff4",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/wavebreakers_fin.png"
+        },
+        {
+          "id": "waveriding_whirl",
+          "name": "Waveriding Whirl",
+          "file": "waveriding_whirl.png",
+          "bytes": 17951,
+          "gitBlobSha": "54ce8de6e91b3a63946cf7703ecfccf7fe2bf8e6",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/waveriding_whirl.png"
+        },
+        {
+          "id": "white_iron_greatsword",
+          "name": "White Iron Greatsword",
+          "file": "white_iron_greatsword.png",
+          "bytes": 37722,
+          "gitBlobSha": "7d25960998c63c6fcf56bde8ee410d4128a870eb",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/white_iron_greatsword.png"
+        },
+        {
+          "id": "white_tassel",
+          "name": "White Tassel",
+          "file": "white_tassel.png",
+          "bytes": 26909,
+          "gitBlobSha": "2fda1dc5c16b8efb552ab9f5666301d7cd8fc326",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/white_tassel.png"
+        },
+        {
+          "id": "whiteblind",
+          "name": "Whiteblind",
+          "file": "whiteblind.png",
+          "bytes": 43399,
+          "gitBlobSha": "5c7b33c4ee50f13c11c64bcd58fa3635253572ac",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/whiteblind.png"
+        },
+        {
+          "id": "whitelake_frostfeather",
+          "name": "Whitelake Frostfeather",
+          "file": "whitelake_frostfeather.png",
+          "bytes": 16320,
+          "gitBlobSha": "41f55fb3eccb1aaf40fd7d072f99dd7321f55070",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/whitelake_frostfeather.png"
+        },
+        {
+          "id": "windblume_ode",
+          "name": "Windblume Ode",
+          "file": "windblume_ode.png",
+          "bytes": 42380,
+          "gitBlobSha": "904d3af4d7ad67ecf4e8efd59576a38f192f0446",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/windblume_ode.png"
+        },
+        {
+          "id": "wine_and_song",
+          "name": "Wine and Song",
+          "file": "wine_and_song.png",
+          "bytes": 44074,
+          "gitBlobSha": "4d3a89d74912d85020b60150604b506e5f979db1",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/wine_and_song.png"
+        },
+        {
+          "id": "winters_heavy_heart",
+          "name": "Winter's Heavy Heart",
+          "file": "winters_heavy_heart.png",
+          "bytes": 15060,
+          "gitBlobSha": "7aaae468b0dfc3ed6db5133210ff6bf9b819cc47",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/winters_heavy_heart.png"
+        },
+        {
+          "id": "wolfs_gravestone",
+          "name": "Wolf's Gravestone",
+          "file": "wolfs_gravestone.png",
+          "bytes": 40906,
+          "gitBlobSha": "1b2046e0dd481c88c8dc000c3e8f7b47d1985507",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/wolfs_gravestone.png"
+        },
+        {
+          "id": "wolf-fang",
+          "name": "Wolf-Fang",
+          "file": "wolf-fang.png",
+          "bytes": 11052,
+          "gitBlobSha": "a2d72b2e992c21f0f1ad4035d5b5776b80595378",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/wolf-fang.png"
+        },
+        {
+          "id": "xiphos_moonlight",
+          "name": "Xiphos' Moonlight",
+          "file": "xiphos_moonlight.png",
+          "bytes": 27234,
+          "gitBlobSha": "31062cd6cfe0aa7de57e963cb0b2f5f4ebd184d8",
+          "url": "https://raw.githubusercontent.com/MadeBaruna/paimon-moe/f6b24bb174ddf1ae3a2db0539b4daf992beec529/static/images/weapons/xiphos_moonlight.png"
+        }
+      ],
+      "missing": []
+    }
+  }
+}

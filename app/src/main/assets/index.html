@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f5ed">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Wishkeep · Your wish journal</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="journey.css">
+  <link rel="stylesheet" href="diagnostics.css">
+  <link rel="stylesheet" href="art-ui.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="account.css">
+</head>
+<body>
+  <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.7 7.3L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-2.7L12 2Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 7H1V4m.8 2.8A10 10 0 1 1 2 17M12 6v6l4 2"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 7a9 9 0 0 0-15-2L2 8m0-5v5h5m-3 9a9 9 0 0 0 15 2l3-3m0 5v-5h-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5l8-3Z"/><path d="m8 11 3 3 5-5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 7-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m14 3 7-1-1 7-10 10-5-5L14 3Zm-9 11-2-2m7 7 2 2m-5-4-5 5m0-4 4 4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5C8 2 4 3 2 4v16c3-2 6-2 10 0 4-2 7-2 10 0V4c-2-1-6-2-10 1Zm0 0v15"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m9 3 2.3 6.7L18 12l-6.7 2.3L9 21l-2.3-6.7L0 12l6.7-2.3L9 3Zm11-2 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 4h1m6 0h1"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11a9 9 0 0 1-9 9H4l-3 2 1-7a9 9 0 1 1 19-4Z"/><path d="m12 6 1.2 3.8L17 11l-3.8 1.2L12 16l-1.2-3.8L7 11l3.8-1.2L12 6Z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM9 21h6"/></symbol>
+    <symbol id="i-droplet" viewBox="0 0 24 24"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M8 15a4 4 0 0 0 4 4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m3 3 19 9-19 9 3-9-3-9Zm3 9h16"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4 9 9 0 1 0 20 15Z"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="brand" id="brand-home" aria-label="Wishkeep overview">
+        <span class="brand-mark"><svg class="icon"><use href="#i-star"/></svg><i></i></span>
+        <span>Wishkeep<span class="brand-subtitle">A TRAVELER’S JOURNAL</span></span>
+      </button>
+      <div class="header-actions"><button id="header-reminders" class="icon-button" aria-label="Farming and resin reminders"><svg class="icon"><use href="#i-bell"/></svg></button><button id="header-sync" class="icon-button" aria-label="Refresh wish history"><svg class="icon"><use href="#i-sync"/></svg></button></div>
+    </header>
+
+    <div id="demo-bar" class="demo-bar" hidden><span><i></i> DEMO PREVIEW <span class="demo-caption">· Sample wishes</span></span><button id="exit-demo">Exit demo</button></div>
+    <div id="busy-bar" class="busy-bar" role="status" hidden><span class="tiny-spinner"></span><span id="busy-message">Refreshing wishes…</span></div>
+
+    <main id="main">
+      <section id="page-overview" class="page" aria-labelledby="overview-heading">
+        <div class="page-intro">
+          <div><p class="eyebrow">YOUR ADVENTURE, AT A GLANCE</p><h1 id="overview-heading">Today<span>.</span></h1></div>
+          <p class="account-line"><span id="overview-status" class="status-pill"><i></i>Not connected</span><span id="overview-uid"></span></p>
+        </div>
+
+        <section class="journal-goal" id="journal-goal" aria-labelledby="journal-goal-title">
+          <div class="journal-goal-copy"><span class="journal-goal-label" id="journal-goal-label">YOUR NEXT CHAPTER</span><h2 class="journal-goal-title" id="journal-goal-title">Make room for adventure.</h2><p class="journal-goal-note" id="journal-goal-note">Choose an upgrade goal. Keep every step together.</p><button id="journal-goal-open" class="text-button journal-goal-action">Plan an upgrade <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+          <div id="journal-goal-art" class="journal-goal-art" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div>
+        </section>
+        <section id="account-overview-mount" class="account-overview-mount"></section>
+
+        <div id="connect-invite" class="connect-invite"><div class="invite-star"><svg class="icon"><use href="#i-link"/></svg></div><div><h3>Bring your wishes home</h3><p>Connect a history link. Keep every imported wish.</p></div><button id="invite-connect" class="icon-button" aria-label="Connect wish history"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div id="banner-tabs" class="banner-tabs" role="tablist" aria-label="Wish banner"></div>
+
+        <article class="pity-card" id="pity-card" aria-label="Selected banner pity">
+          <div class="constellation" aria-hidden="true"><svg viewBox="0 0 350 360"><path d="m260 25 45 35-18 60 36 50M23 250l30 49 59-13 22 40M48 48l24 16 30-22"/><circle cx="260" cy="25" r="2"/><circle cx="305" cy="60" r="3"/><circle cx="287" cy="120" r="2"/><circle cx="323" cy="170" r="2"/><circle cx="23" cy="250" r="2"/><circle cx="53" cy="299" r="3"/><circle cx="112" cy="286" r="2"/><circle cx="134" cy="326" r="2"/><circle cx="48" cy="48" r="2"/><circle cx="72" cy="64" r="1.5"/><circle cx="102" cy="42" r="2"/></svg></div>
+          <div class="card-kicker"><span id="pity-banner-title">Character Event</span><span class="small-tag" id="pity-tag">SHARED PITY</span></div>
+          <div class="pity-orbit">
+            <svg class="pity-ring" viewBox="0 0 230 230" aria-hidden="true"><defs><linearGradient id="ring-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#baa6ed"/><stop offset="100%" stop-color="#f2d797"/></linearGradient></defs><circle class="ring-orbit" cx="115" cy="115" r="105"/><circle class="ring-track" cx="115" cy="115" r="89"/><circle id="ring-fill" class="ring-fill" cx="115" cy="115" r="89"/><circle cx="115" cy="10" r="3" class="orbit-star"/><circle cx="24.1" cy="167.5" r="2" class="orbit-star faint"/><circle cx="205.9" cy="167.5" r="2" class="orbit-star faint"/></svg>
+            <div class="pity-content"><span id="pity-label" class="pity-label">CURRENT 5★ PITY</span><div id="pity-number" class="pity-number">—</div><span id="pity-denominator" class="pity-denominator">Your story starts here</span></div>
+          </div>
+          <div class="pity-caption"><svg class="icon"><use href="#i-star"/></svg><span id="pity-caption">Connect your history to see your progress</span></div>
+          <div class="pity-footer"><div><span id="four-pity" class="footer-value">—</span><span>since last 4★+</span></div><div><span id="banner-total" class="footer-value">0</span><span>wishes saved here</span></div></div>
+        </article>
+        <p id="pity-confidence" class="context-note">Pity is based on imported history. Missing older wishes can make it a lower bound.</p>
+
+        <div class="stats-grid" aria-label="Wish totals">
+          <div class="stat-cell"><svg class="icon purple"><use href="#i-sparkles"/></svg><strong id="total-wishes">0</strong><span>Total wishes</span></div>
+          <div class="stat-cell"><svg class="icon gold"><use href="#i-star"/></svg><strong id="total-five">0</strong><span>5★ pulls</span></div>
+          <div class="stat-cell"><svg class="icon purple"><use href="#i-star"/></svg><strong id="total-four">0</strong><span>4★ pulls</span></div>
+        </div>
+
+        <div class="section-heading"><h2>Recent wishes</h2><button class="text-button" id="view-all">View all <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div id="recent-list" class="wish-list"></div>
+        <button id="try-demo" class="demo-link">Take a look around with sample wishes <svg class="icon"><use href="#i-arrow"/></svg></button>
+        <div class="page-footnote"><svg class="icon"><use href="#i-shield"/></svg><span>Your history stays on this device.</span></div>
+      </section>
+
+      <section id="page-history" class="page" aria-labelledby="history-heading" hidden>
+        <div class="page-intro"><p class="eyebrow">THE JOURNEY SO FAR</p><h1 id="history-heading">Wish history<span>.</span></h1><p class="page-subtitle">The characters, weapons, and moments along the way.</p></div>
+        <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="history-search" type="search" autocomplete="off" placeholder="Search characters & weapons" aria-label="Search wishes"></label>
+        <div class="history-filters"><label class="select-wrap"><span>Banner</span><select id="history-banner" aria-label="Filter by banner"><option value="all">All banners</option></select></label><label class="select-wrap rarity-select"><span>Rarity</span><select id="history-rarity" aria-label="Filter by rarity"><option value="all">All rarities</option><option value="5">5★ only</option><option value="4">4★ only</option><option value="3">3★ only</option></select></label></div>
+        <div class="archive-heading"><span id="history-count">0 wishes</span><span>Newest first</span></div>
+        <div id="history-list" class="wish-list archive-list"></div>
+        <button id="history-more" class="button secondary wide" hidden>Show more wishes</button>
+        <p id="history-limit" class="context-note" hidden>The most recent 1,000 saved wishes are searchable here. Export your archive for the full history.</p>
+      </section>
+
+      <section id="page-planner" class="page feature-page" aria-labelledby="planner-heading" hidden>
+        <div class="page-intro feature-intro"><p class="eyebrow">PREPARE FOR WHAT’S NEXT</p><div class="feature-title-line"><h1 id="planner-heading">Enhancement<span>.</span></h1><span class="feature-badge">OFFLINE</span></div><p class="page-subtitle">See what your next upgrade really needs.</p></div>
+        <details id="saved-plans-panel" class="inventory-panel saved-plans-panel"><summary><span><svg class="icon"><use href="#i-book"/></svg>Saved enhancement plans</span><span id="saved-plans-count" class="optional-tag">0 / 20</span></summary><form id="planner-save-form"><label class="feature-field"><span>Choose a plan</span><select id="saved-plan-select" aria-label="Saved enhancement plan"><option value="">New draft</option></select></label><label class="feature-field saved-plan-name"><span>Plan name</span><input id="saved-plan-name" type="text" maxlength="60" autocomplete="off" placeholder="For example, Venti to level 90"></label><p id="saved-plan-status" class="field-hint" aria-live="polite">Save your levels, inventory, and material counts on this device.</p><div class="saved-plan-buttons"><button id="saved-plan-save" class="button secondary" type="submit">Save plan</button><button id="saved-plan-new" class="button secondary" type="button" hidden>Save as new</button></div><button id="saved-plan-delete" class="text-button saved-plan-delete" type="button" hidden><svg class="icon"><use href="#i-trash"/></svg>Delete saved plan</button><p id="saved-plan-error" class="feature-error" role="alert" hidden></p><p class="feature-note">Plans stay on this device. Save changes before switching plans; loading a plan restores its saved levels and inventory.</p></form></details>
+        <details id="combined-goals-panel" class="combined-goals-panel" hidden><summary><span>Combine saved goals</span><span class="optional-tag">RAW TOTALS</span></summary><p class="feature-note">Add up the saved versions of your selected plans. These totals are before inventory deductions, so shared materials are never deducted twice. Avoid selecting overlapping upgrades.</p><div id="combined-goal-choices" class="combined-goal-choices" role="group" aria-label="Saved goals to combine"></div><div class="combined-goals-total"><span id="combined-goals-count">0 goals selected</span><div><strong id="combined-goals-mora">0</strong><span>Mora required</span></div></div><div id="combined-goals-materials" class="combined-goals-materials"></div><p id="combined-goals-error" class="feature-error" role="alert" hidden></p></details>
+        <div class="kind-tabs" role="tablist" aria-label="Enhancement category">
+          <button class="kind-tab active" data-kind="character" role="tab" aria-selected="true"><svg class="icon"><use href="#i-person"/></svg><span>Character</span></button>
+          <button class="kind-tab" data-kind="weapon" role="tab" aria-selected="false"><svg class="icon"><use href="#i-sword"/></svg><span>Weapon</span></button>
+          <button class="kind-tab" data-kind="artifact" role="tab" aria-selected="false"><svg class="icon"><use href="#i-star"/></svg><span>Artifact</span></button>
+          <button class="kind-tab" data-kind="talent" role="tab" aria-selected="false"><svg class="icon"><use href="#i-book"/></svg><span>Talent</span></button>
+        </div>
+        <div id="planner-art-card" class="planner-art-card" hidden><div id="planner-art-visual" class="planner-art-visual" aria-hidden="true"><svg class="icon"><use href="#i-person"/></svg></div><div class="planner-art-copy"><span id="planner-art-category" class="planner-art-category">CHARACTER</span><h2 id="planner-art-name"></h2><p id="planner-art-range"></p><span id="planner-art-stars" class="planner-art-stars" aria-hidden="true"></span></div></div>
+        <form id="planner-form" class="planner-form" novalidate>
+          <div class="feature-panel">
+            <div class="entity-fields">
+              <label class="feature-field" id="planner-entity-wrap"><span id="planner-entity-label">Character</span><select id="planner-entity" aria-label="Character or weapon"><option value="">General character costs</option></select></label>
+              <label class="feature-field compact-field" id="planner-rarity-wrap" hidden><span>Rarity</span><select id="planner-rarity"><option value="5">5★</option><option value="4">4★</option><option value="3">3★</option></select></label>
+            </div>
+            <div class="level-fields"><label class="feature-field"><span>Current level</span><select id="planner-from" aria-label="Current level"></select></label><span class="level-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span><label class="feature-field"><span>Target level</span><select id="planner-to" aria-label="Target level"></select></label></div>
+            <p id="planner-current-source" class="field-hint planner-current-source" hidden></p>
+            <div class="ascension-choices" id="planner-ascensions"><label class="check-line" id="planner-current-ascension-wrap" hidden><input type="checkbox" id="planner-current-ascended"><span>Already ascended at the current cap</span></label><label class="check-line" id="planner-target-ascension-wrap" hidden><input type="checkbox" id="planner-target-ascended"><span>Include ascension at the target cap</span></label></div>
+            <label class="feature-field" id="planner-progress-wrap"><span>EXP already filled in current level <em>optional</em></span><input id="planner-progress" type="number" min="0" max="99999999" step="1" inputmode="numeric" value="0"><small id="planner-account-exp-note" class="planner-account-exp-note" hidden>Not shared by HoYoLAB; budget starts at level boundary.</small></label>
+            <label class="feature-field" id="planner-talent-count-wrap" hidden><span>Talents with these same levels</span><select id="planner-talent-count"><option value="1">1 talent</option><option value="2">2 talents</option><option value="3">3 talents</option></select></label>
+          </div>
+          <details class="inventory-panel" id="inventory-panel"><summary><span><svg class="icon"><use href="#i-book"/></svg>What you already have</span><span class="optional-tag">OPTIONAL</span></summary><div class="inventory-grid">
+            <label class="feature-field"><span>Mora</span><input id="owned-mora" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-character"><span>Hero’s Wit</span><input id="owned-heroWit" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-character"><span>Adventurer’s Experience</span><input id="owned-adventurerExp" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-character"><span>Wanderer’s Advice</span><input id="owned-wandererAdvice" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-weapon" hidden><span>Mystic Enhancement Ore</span><input id="owned-mysticOre" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-weapon" hidden><span>Fine Enhancement Ore</span><input id="owned-fineOre" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-weapon" hidden><span>Enhancement Ore</span><input id="owned-ore" type="number" min="0" max="999999" step="1" inputmode="numeric" value="0"></label>
+            <label class="feature-field owned-artifact" hidden><span>Available artifact EXP</span><input id="owned-artifactExp" type="number" min="0" max="999999999" step="1" inputmode="numeric" value="0"></label>
+          </div><p class="feature-note">Enter levels and inventory manually. Wish history does not contain your current materials.</p></details>
+          <button type="submit" id="planner-calculate" class="button primary wide"><svg class="icon"><use href="#i-calc"/></svg>Calculate enhancement</button>
+        </form>
+        <section id="account-plan-mount"></section>
+        <p id="planner-error" class="feature-error" role="alert" hidden></p>
+        <div id="planner-result" class="planner-result" hidden>
+          <div class="section-heading"><h2>Your upgrade plan</h2><span id="planner-range" class="quiet-label"></span></div>
+          <div class="plan-totals"><div><span>EXP to collect</span><strong id="plan-exp">0</strong><small id="plan-exp-total"></small></div><div><span>Mora to collect</span><strong id="plan-mora">0</strong><small id="plan-mora-total"></small></div></div>
+          <div class="resource-heading"><span>Material</span><span>Still needed</span></div><div id="plan-resources" class="resource-list"></div>
+          <ul id="plan-notes" class="plan-notes"></ul>
+          <button id="plan-ask" class="button secondary wide"><svg class="icon"><use href="#i-chat"/></svg>Ask AI about this plan</button>
+        </div>
+        <button id="planner-open-reminders" class="planner-reminders-link text-button"><svg class="icon"><use href="#i-bell"/></svg>Farming &amp; resin reminders</button>
+        <details class="data-details"><summary>Calculation scope &amp; sources</summary><p id="planner-data-note">Uses bundled enhancement data. Normal level upgrades, ascensions, and talent recipes are calculated from the selected inputs. Check any listed exceptions before farming.</p><div id="planner-sources" class="source-links"></div></details>
+      </section>
+
+      <section id="page-assistant" class="page feature-page" aria-labelledby="assistant-heading" hidden>
+        <div class="page-intro feature-intro"><p class="eyebrow">A SECOND OPINION IN TEYVAT</p><div class="feature-title-line"><h1 id="assistant-heading">Your companion<span>.</span></h1><button id="ai-settings-toggle" class="icon-button" aria-label="AI connection settings" aria-expanded="false"><svg class="icon"><use href="#i-settings"/></svg></button></div><p class="page-subtitle">Teams, builds, farming, quests. Start anywhere.</p></div>
+        <div id="ai-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>AI messages are disabled in demo. Exit demo to connect your own assistant.</p></div>
+        <div class="ai-status-line"><span class="status-pill" id="ai-status"><i></i>AI not connected</span><span class="ai-status-caption">Your questions. Your service.</span></div>
+        <div id="ai-setup-invite" class="ai-setup-invite"><div class="ai-orbit" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg><i></i><b></b></div><h2>A little help for your next adventure.</h2><p>Connect an AI service to ask questions and get personalized guidance. The enhancement calculator already works offline.</p><button id="ai-open-setup" class="button secondary wide">Set up AI connection <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <form id="ai-settings" class="feature-panel ai-settings" hidden>
+          <h2>Connect your assistant</h2><p class="feature-note">Use the private AI relay included with the project, or a compatible service. Its provider key stays on the server.</p>
+          <label class="feature-field"><span>AI service URL</span><input id="ai-endpoint" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://your-service.example/chat"></label>
+          <label class="feature-field"><span>App access token</span><input id="ai-access-token" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Private access token for your service"></label>
+          <p class="feature-note" id="ai-token-hint">Use your relay’s app token here. Do not enter a game password or a provider API key.</p>
+          <button type="submit" id="ai-save-settings" class="button primary wide">Save AI connection</button>
+          <button type="button" id="ai-disconnect" class="text-button ai-disconnect" hidden>Disconnect AI service</button>
+        </form>
+        <div id="ai-starters" class="ai-starters"><p class="quiet-label">A FEW PLACES TO START</p><button data-question="Help me build a Genshin team. Ask which characters I own first.">Build a team with me <svg class="icon"><use href="#i-arrow"/></svg></button><button data-question="How should I prioritize resin and materials when building a new character?">Make a farming plan <svg class="icon"><use href="#i-arrow"/></svg></button><button data-question="Explain how pity and featured guarantees work in Genshin, including what wish history cannot tell me.">Understand my wishes <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div id="ai-messages" class="ai-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <div id="ai-thinking" class="ai-thinking" role="status" hidden><span class="tiny-spinner"></span><span>Thinking about your question…</span></div>
+        <p id="ai-error" class="feature-error" role="alert" hidden></p>
+        <form id="ai-chat-form" class="ai-chat-form">
+          <div id="ai-plan-attachment" class="plan-attachment" hidden><div><svg class="icon"><use href="#i-calc"/></svg><span id="ai-plan-label">Enhancement plan attached</span></div><button type="button" id="ai-remove-plan" aria-label="Remove attached enhancement plan"><svg class="icon"><use href="#i-close"/></svg></button></div>
+          <label for="ai-question" class="sr-only">Your question for the assistant</label><textarea id="ai-question" rows="3" maxlength="4000" placeholder="What would you like to know?" autocomplete="off"></textarea>
+          <div class="composer-bottom"><span id="ai-question-count">0 / 4,000</span><button id="ai-send" type="submit" class="button primary"><span>Send</span><svg class="icon"><use href="#i-send"/></svg></button></div>
+          <label class="check-line ai-context-choice"><input type="checkbox" id="ai-share-wishes"><span>Include my wish totals and pity counters<small>Your UID, wish-history link, and individual pulls are excluded.</small></span></label>
+          <p class="feature-note">Your question and selected context are sent to the configured AI service. Provider charges may apply. Check important advice in the game; current-event answers depend on your service’s search support.</p>
+        </form>
+        <button id="ai-clear-chat" class="text-button ai-clear-chat" hidden><svg class="icon"><use href="#i-trash"/></svg>Clear this conversation</button>
+      </section>
+
+      <section id="page-reminders" class="page feature-page" aria-labelledby="reminders-heading" hidden>
+        <div class="page-intro feature-intro"><p class="eyebrow">A GOOD TIME TO RETURN</p><h1 id="reminders-heading">Farming &amp; resin<span>.</span></h1><p class="page-subtitle">A nudge for resin. The right day to farm.</p></div>
+        <div id="reminder-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Your account readings and saved reminders are hidden in demo. Exit demo to manage them.</p></div>
+        <div id="reminder-permission" class="permission-notice"><svg class="icon"><use href="#i-bell"/></svg><div><strong>Allow reminder notifications</strong><p>Your selections stay saved if notifications are off.</p><button id="reminder-allow" class="text-button">Allow notifications <svg class="icon"><use href="#i-arrow"/></svg></button></div></div>
+        <p id="reminder-error" class="feature-error" role="alert" hidden></p>
+        <div class="feature-panel server-panel"><label class="feature-field"><span>Game server</span><select id="reminder-server"><option value="asia">Asia · UTC+8</option><option value="europe">Europe · UTC+1</option><option value="america">America · UTC−5</option><option value="tw">TW / HK / MO · UTC+8</option></select></label><div class="server-day-line"><span id="reminder-server-day">Loading game day…</span><span id="reminder-next-reset"></span></div><p id="reminder-server-note" class="feature-note">Domain availability follows the selected server’s 04:00 reset. Times below are shown in your phone’s local time.</p></div>
+        <div class="section-heading"><h2>Original Resin</h2><span id="resin-source-badge" class="feature-badge">MANUAL ESTIMATE</span></div>
+        <article class="resin-card"><div class="resin-heading"><span class="resin-symbol"><svg class="icon"><use href="#i-droplet"/></svg></span><div><span id="resin-estimate-label" class="resin-eyebrow">ESTIMATED NOW</span><div class="resin-number"><strong id="resin-estimated">—</strong><span id="resin-capacity">/ 200</span></div></div><span id="resin-recorded" class="resin-recorded">No reading saved</span></div><div class="resin-track" aria-hidden="true"><span id="resin-progress"></span></div><div class="resin-deadlines"><div><span>Reminder threshold</span><strong id="resin-threshold-time">Not set</strong></div><div><span>Full resin</span><strong id="resin-full-time">Not set</strong></div></div></article>
+        <form id="resin-form" class="feature-panel resin-form"><div class="inventory-grid"><label class="feature-field"><span id="resin-current-label">Resin shown in game now</span><input id="resin-current" type="number" min="0" max="200" step="1" inputmode="numeric" value="0"></label><label class="feature-field"><span>Remind me at</span><input id="resin-threshold" type="number" min="1" max="200" step="1" inputmode="numeric" value="180"></label></div><label class="check-line"><input id="resin-enabled" type="checkbox"><span>Notify me when resin reaches this amount</span></label><button id="resin-save" class="button primary wide" type="submit">Save current resin</button><p id="resin-source-note" class="feature-note">One resin regenerates every 8 minutes, up to 200. Update this reading after spending resin or refilling it. This estimate is not read from the game.</p></form>
+        <div class="section-heading"><h2>Material farming days</h2><label class="switch"><input id="farming-enabled" type="checkbox" role="switch" aria-label="Enable farming day notifications"><span class="switch-track"></span></label></div>
+        <p class="feature-note farming-note">Get a reminder at server reset when your selected domain materials are available, including Sunday. Android may deliver notifications later.</p>
+        <form id="farming-add-form" class="feature-panel"><label class="feature-field"><span>Find a domain material</span><input id="farm-search" type="search" placeholder="Search talent books or weapon materials" autocomplete="off"></label><label class="feature-field farm-select-field"><span>Material</span><select id="farm-material" aria-label="Domain material"></select></label><p id="farm-selected-days" class="field-hint"></p><button id="farm-add" type="submit" class="button secondary wide"><svg class="icon"><use href="#i-bell"/></svg>Add farming reminder</button></form>
+        <div id="farming-materials" class="farming-materials"></div>
+        <p class="feature-note reminder-footer">Reminders use Android’s approximate scheduling. Battery restrictions and force-stopping the app can delay or stop them. Open Wishkeep again after a force-stop.</p>
+      </section>
+
+      <section id="page-sync" class="page" aria-labelledby="sync-heading" hidden>
+        <div class="page-intro"><p class="eyebrow">CONNECTED TO YOUR JOURNEY</p><h1 id="sync-heading">Your connections<span>.</span></h1><p class="page-subtitle">Account updates and a lasting wish archive.</p></div>
+        <div id="sync-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>You're exploring sample data. Exit demo to connect your own wish history.</p></div>
+
+        <section id="account-sync-mount"></section>
+        <div class="connection-card">
+          <div class="connection-top"><div class="connection-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="connection-title">Connect your game</h2><p id="connection-account">No history link connected</p></div><span id="connection-dot" class="connection-dot"></span></div>
+          <p id="connection-message" class="connection-message">Add your Genshin wish-history link to import your wishes directly from the game's history service.</p>
+          <div class="last-sync-row"><span>Last refreshed</span><strong id="last-sync">Not yet</strong></div>
+          <button id="sync-now" class="button secondary wide"><svg class="icon"><use href="#i-sync"/></svg>Refresh now</button>
+        </div>
+        <div class="section-heading"><h2 id="link-heading">Your history link</h2><button id="get-link-help" class="text-button">How to get it <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <form id="connect-form" class="link-form">
+          <label for="history-url" class="field-label">Genshin wish-history URL</label>
+          <textarea id="history-url" rows="3" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://…hoyoverse.com/…?authkey=…" aria-describedby="link-hint"></textarea>
+          <p id="link-hint" class="field-hint"><svg class="icon"><use href="#i-shield"/></svg>Stored encrypted on this device. No password needed.</p>
+          <button id="connect-submit" type="submit" class="button primary wide"><svg class="icon"><use href="#i-link"/></svg><span>Connect & import wishes</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="auto-card"><div class="auto-row"><div><h3>Automatic refresh</h3><p>About once an hour, when Android allows</p></div><label class="switch"><input id="auto-sync-toggle" type="checkbox" role="switch" aria-label="Automatic hourly refresh"><span class="switch-track"></span></label></div><p class="auto-explanation">Works while your history link is valid. When it expires, add a fresh link to reconnect. New wishes can take time to appear in the game’s history.</p></div>
+        <div class="section-heading"><h2>Your archive</h2><span class="quiet-label">UIGF JSON</span></div>
+        <div class="action-list"><button id="import-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-upload"/></svg></span><span><strong>Import a backup</strong><small>Bring history from another tracker</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button><button id="export-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-download"/></svg></span><span><strong>Export your wishes</strong><small>A portable copy of your saved history</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button></div>
+        <button id="open-diagnostics" class="action-row diagnostics-entry"><span class="action-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><strong>Test this phone</strong><small>Run app checks and create a shareable report</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
+        <button id="privacy-note" class="privacy-card"><svg class="icon"><use href="#i-shield"/></svg><span><strong>Made for keeping, not spending.</strong><small>No ads. No wish purchases. No account password.</small></span></button>
+        <div class="danger-actions"><button id="disconnect" class="text-button">Disconnect history link</button><button id="clear-data" class="text-button danger">Erase wish history</button></div>
+        <p class="app-version">WISHKEEP 1.2.0 <span>·</span> An independent Genshin wish journal.<br>Not affiliated with HoYoverse.</p>
+      </section>
+
+      <section id="page-diagnostics" class="page feature-page" aria-labelledby="diagnostics-heading" hidden>
+        <button id="diagnostics-back" class="text-button diagnostics-back"><svg class="icon"><use href="#i-arrow"/></svg>Back to Sync</button>
+        <div class="page-intro feature-intro"><p class="eyebrow">CHECK THIS INSTALLED COPY</p><h1 id="diagnostics-heading">Test this phone<span>.</span></h1><p class="page-subtitle">Run the checks here, then share the report.</p></div>
+        <div id="diagnostics-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Exit demo to test the installed app on your phone.</p></div>
+        <div id="diagnostics-unavailable" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>Install Wishkeep 1.2.0 or later on Android to use phone diagnostics.</p></div>
+        <section class="diagnostics-card diagnostics-start" aria-labelledby="diagnostics-run-heading"><div class="diagnostics-step"><span>1</span><h2 id="diagnostics-run-heading">Run phone checks</h2></div><p class="feature-note">Checks the installed app’s calculators, screen, native bridge, and Android integration using built-in samples. Nothing runs until you press the button.</p><button id="diagnostics-run" class="button primary wide"><svg class="icon"><use href="#i-shield"/></svg><span>Run phone checks</span></button><p class="diagnostics-private"><svg class="icon"><use href="#i-check"/></svg>No account data or network requests</p></section>
+        <p id="diagnostics-error" class="feature-error" role="alert" hidden></p>
+        <section class="diagnostics-results" aria-labelledby="diagnostics-results-heading"><div class="section-heading"><h2 id="diagnostics-results-heading">Check results</h2><span id="diagnostics-summary" class="diagnostics-badge not_tested">Not run</span></div><p id="diagnostics-run-time" class="field-hint">No phone test has been run yet.</p><div id="diagnostics-empty" class="diagnostics-empty"><svg class="icon"><use href="#i-shield"/></svg><p>Tap <strong>Run phone checks</strong> to test this installed copy.</p></div><div id="diagnostics-checks" class="diagnostics-checks" role="list" aria-live="polite"></div></section>
+        <section class="diagnostics-card" aria-labelledby="diagnostics-notification-heading"><div class="diagnostics-step"><span>2</span><h2 id="diagnostics-notification-heading">Try a notification</h2></div><p class="feature-note">Send a test, then open your phone’s notification shade. Confirm only when you see it. This checks an immediate notification; it does not verify background reminder timing.</p><div class="diagnostics-notification-state"><span id="diagnostics-notification-badge" class="diagnostics-badge not_tested">Not tested</span><p id="diagnostics-notification-detail">Run the phone checks before sending a test notification.</p></div><button id="diagnostics-send-notification" class="button secondary wide"><svg class="icon"><use href="#i-bell"/></svg>Send test notification</button><button id="diagnostics-confirm-notification" class="button secondary wide"><svg class="icon"><use href="#i-check"/></svg>I saw the notification</button><button id="diagnostics-permission" class="text-button diagnostics-permission">Notification permission <svg class="icon"><use href="#i-arrow"/></svg></button></section>
+        <section class="diagnostics-card" aria-labelledby="diagnostics-report-heading"><div class="diagnostics-step"><span>3</span><h2 id="diagnostics-report-heading">Share the result</h2></div><p class="feature-note">The report includes your phone model, Android and WebView versions, and check results. It excludes your UID, wishes, history link, inventory, tokens, and AI conversations.</p><div class="diagnostics-report-actions"><button id="diagnostics-copy" class="button secondary">Copy report</button><button id="diagnostics-export" class="button secondary"><svg class="icon"><use href="#i-download"/></svg>Save report</button></div><p class="field-hint">Paste the copied report into this chat, or attach the saved file.</p><dl id="diagnostics-device" class="diagnostics-device" hidden></dl></section>
+        <p class="feature-note diagnostics-limit">Local checks do not test live game sync, account access, AI provider replies, or notification delivery while the app is stopped. Those results stay clearly marked as untested.</p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-page="overview" aria-current="page"><svg class="icon"><use href="#i-home"/></svg><span>Today</span><i></i></button>
+      <button class="nav-item" data-page="history"><svg class="icon"><use href="#i-history"/></svg><span>Wishes</span><i></i></button>
+      <button class="nav-item" data-page="planner"><svg class="icon"><use href="#i-calc"/></svg><span>Enhance</span><i></i></button>
+      <button class="nav-item" data-page="assistant"><svg class="icon"><use href="#i-chat"/></svg><span>Ask AI</span><i></i></button>
+      <button class="nav-item" data-page="sync"><svg class="icon"><use href="#i-sync"/></svg><span>Sync</span><i></i><span id="nav-attention" class="nav-attention" hidden></span></button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="dialog-backdrop" class="dialog-backdrop" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-message"><div class="dialog-symbol"><svg class="icon"><use href="#i-info"/></svg></div><h2 id="dialog-title"></h2><p id="dialog-message"></p><div class="dialog-actions"><button id="dialog-cancel" class="button secondary">Cancel</button><button id="dialog-confirm" class="button primary">Continue</button></div></section></div>
+  <script src="art-data.js"></script>
+  <script src="art-ui.js"></script>
+  <script src="app.js"></script>
+  <script src="journal.js"></script>
+  <script src="planner-data.js"></script>
+  <script src="planner.js"></script>
+  <script src="features.js"></script>
+  <script src="journey.js"></script>
+  <script src="account.js"></script>
+  <script src="diagnostics.js"></script>
+</body>
+</html>

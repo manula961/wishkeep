@@ -1,0 +1,19 @@
+.gradle/
+**/build/
+local.properties
+*.keystore
+*.jks
+.idea/
+*.iml
+node_modules/
+.env
+server/.env
+__pycache__/
+
+# Local secrets and generated distribution files
+.env.*
+!.env.example
+*.apk
+*.aab
+*.idsig
+*.log

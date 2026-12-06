@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Demo isolated and labeled",
+    "Banner counter switching",
+    "Rarity and search filters",
+    "Empty native state",
+    "Native connect invoked",
+    "Missing-history uncertainty",
+    "No HTML injection from wish names",
+    "Erase confirmation and disconnect cancellation",
+    "Busy controls locked",
+    "Shared-link handling",
+    "Back navigation",
+    "Responsive viewport checks"
+  ],
+  "overflow": [],
+  "errors": [],
+  "release": "1.2.0",
+  "scope": "Actual bundled UI and local catalog in desktop Chrome headless shell; synthetic native callbacks and account fixtures. Not live HoYoLAB, physical Android, or model-service verification.",
+  "screenshots_in_archive": false
+}

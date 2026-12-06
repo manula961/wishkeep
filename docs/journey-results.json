@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Wallet conversion, separate Fate pools, gaps, input bounds, manual resin, account recovery phase, overcap, cached source, clock skew, and Sunday reset",
+    "Initial native readings and manual wallet save only after explicit submit",
+    "Pool separation, invalid input feedback, reminder events, and safe text rendering",
+    "Native errors, five responsive widths, and demo isolation without persistence",
+    "Browser preview supports arithmetic while native saving stays disabled"
+  ],
+  "errors": [],
+  "release": "1.2.0",
+  "scope": "Actual bundled UI and local catalog in desktop Chrome headless shell; synthetic native callbacks and account fixtures. Not live HoYoLAB, physical Android, or model-service verification.",
+  "screenshots_in_archive": false
+}
