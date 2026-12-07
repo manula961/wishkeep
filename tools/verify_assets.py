@@ -5,9 +5,13 @@ from collections import Counter
 import hashlib
 import html
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import zipfile
+from release_version import release_version
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/src/main/assets"
@@ -19,6 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apk", type=Path)
     args = parser.parse_args()
+    version_name, version_code = release_version(ROOT)
     manifest = json.loads((ROOT / "third-party/art-sources.json").read_text())
     assert manifest["sourceCommit"] == ART_COMMIT, "Update the verified artwork revision explicitly"
     counts, image_bytes = {}, 0
@@ -53,8 +58,16 @@ def main():
         if name.endswith("LICENSE.txt"):
             assert html.escape(source.decode()) in page, f"Readable notice missing: {name}"
     files = [file for file in ASSETS.rglob("*") if file.is_file()]
-    result = {"result": "PASS", "images": counts, "imageBytes": image_bytes, "offlineNotices": len(notices), "sourceAssets": len(files), "apkVerified": False}
+    result = {"result": "PASS", "appVersion": version_name, "versionCode": version_code, "releaseMetadataVerified": True, "images": counts, "imageBytes": image_bytes, "offlineNotices": len(notices), "sourceAssets": len(files), "apkVerified": False}
     if args.apk:
+        sdk = Path(os.environ.get("ANDROID_SDK_ROOT", os.environ.get("ANDROID_HOME", "")))
+        aapt = shutil.which("aapt2") or str(sdk / "build-tools/35.0.0/aapt2")
+        if not Path(aapt).is_file():
+            raise SystemExit("Set ANDROID_SDK_ROOT to an SDK with build-tools 35.0.0, or put aapt2 on PATH, to verify the APK release metadata.")
+        badging = subprocess.check_output([aapt, "dump", "badging", str(args.apk)], text=True)
+        package = re.search(r"^package: name='([^']+)' versionCode='([0-9]+)' versionName='([^']+)'", badging, re.MULTILINE)
+        assert package and package.groups() == ("com.wishkeep.app", str(version_code), version_name), "APK manifest release differs from the bundled interface/build version"
+        result["apkManifestVerified"] = True
         with zipfile.ZipFile(args.apk) as archive:
             duplicates = [name for name, count in Counter(archive.namelist()).items() if count > 1]
             assert not duplicates, f"Duplicate APK paths: {duplicates}"

@@ -143,7 +143,7 @@ public final class UigfCodec {
         JSONObject root = new JSONObject();
         JSONObject info = new JSONObject();
         info.put("export_timestamp", timestampSeconds); info.put("export_app", "Wishkeep");
-        info.put("export_app_version", "1.2.1"); info.put("version", "v4.2");
+        info.put("export_app_version", BuildConfig.VERSION_NAME); info.put("version", "v4.2");
         root.put("info", info);
         JSONObject account = new JSONObject();
         account.put("uid", uid); account.put("timezone", timezone);

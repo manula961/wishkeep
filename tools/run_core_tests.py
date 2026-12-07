@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import tempfile
 import urllib.request
+from release_version import release_version, write_build_config
 
 PROJECT = Path(__file__).resolve().parents[1]
 JSON_URL = "https://repo.maven.apache.org/maven2/org/json/json/20250107/json-20250107.jar"
@@ -46,10 +47,11 @@ def main():
         classes = temp / "classes"
         classes.mkdir()
         source = PROJECT / "app" / "src" / "main" / "java" / "com" / "wishkeep" / "app"
+        build_config = write_build_config(temp / "generated", *release_version(PROJECT))
         compiler = [shutil.which("javac")] if shutil.which("javac") else [java, "-m", "jdk.compiler/com.sun.tools.javac.Main"]
         subprocess.run(compiler + ["-source", "17", "-target", "17", "-cp", os.pathsep.join([str(android), str(jar)]),
                        "-d", str(classes)] + [str(source / (name + ".java")) for name in NAMES]
-                       + [str(PROJECT / "tools" / "tests" / "CoreTests.java")], check=True)
+                       + [str(build_config), str(PROJECT / "tools" / "tests" / "CoreTests.java")], check=True)
         command = [java, "-cp", os.pathsep.join([str(classes), str(jar)]), "com.wishkeep.app.CoreTests"]
         if args.export_fixture:
             args.export_fixture.parent.mkdir(parents=True, exist_ok=True)

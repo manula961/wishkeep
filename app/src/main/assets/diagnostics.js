@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  var UI_VERSION = '1.2.1';
   var $ = function (id) { return document.getElementById(id); };
   var ui = window.WishkeepUI;
   var bridge = window.WishKeep;
@@ -22,6 +21,11 @@
   function demo() { return !bridge || Boolean(ui && ui.isDemo()); }
   function available(method) { return bridge && typeof bridge[method] === 'function'; }
   function supported() { return bridgeMethods.every(available); }
+  function bundledVersion() {
+    var metadata = document.querySelectorAll('meta[name="wishkeep-version"]');
+    var version = metadata.length === 1 ? metadata[0].getAttribute('content') : '';
+    return /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(version || '') ? version : '';
+  }
   function badge(id, status, label) { $(id).className = 'diagnostics-badge ' + status; text(id, label); }
   function timeLabel(value) { var date = new Date(Number(value)); return Number(value) > 0 && Number.isFinite(date.getTime()) ? date.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; }
   function safeState(value) {
@@ -108,7 +112,7 @@
     var width = Number(window.innerWidth), height = Number(window.innerHeight);
     var overflow = document.documentElement.scrollWidth > width + 1;
     check('frontend.viewport', width > 0 && height > 0, function () { return !overflow && $('page-diagnostics').hidden === false; });
-    check('frontend.bridge_roundtrip', available('getDiagnosticsState'), function () { var value = JSON.parse(bridge.getDiagnosticsState()); return value && value.schemaVersion === 1 && value.appVersion === UI_VERSION && supported(); });
+    check('frontend.bridge_roundtrip', available('getDiagnosticsState'), function () { var version = bundledVersion(); var value = JSON.parse(bridge.getDiagnosticsState()); return Boolean(version) && value && value.schemaVersion === 1 && value.appVersion === version && supported(); });
     var imageChecks = await Promise.all([probeImage('frontend.character_image', 'characters', 'Venti'), probeImage('frontend.weapon_image', 'weapons', 'Aquila Favonia')]);
     return { schemaVersion: 1, checks: checks.concat(imageChecks), viewport: { width: Math.min(10000, Math.max(1, Math.round(width) || 1)), height: Math.min(10000, Math.max(1, Math.round(height) || 1)), overflow: overflow } };
   }

@@ -1,4 +1,4 @@
-# Running the Wishkeep 1.3.1 checks
+# Running the Wishkeep 1.3.2 checks
 
 These instructions cover host regressions, eight browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local results and their limits are in [VERIFICATION.md](VERIFICATION.md).
 
@@ -12,7 +12,7 @@ python3 tools/run_core_tests.py --sdk /path/to/android-sdk
 
 The runner downloads a checksum-pinned desktop `org.json` JAR into a temporary directory. This is a test-only dependency; Android supplies JSON support and the JAR is not bundled in the APK. Use `--json-jar /path/to/json-20250107.jar` to supply the same verified dependency. Fixtures use synthetic account IDs and fake credentials. No player login is required.
 
-The core runner has **77 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
+The core runner has **78 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
 
 ## Calculator, companion, reminders, and the eleven protocol suites
 
@@ -24,7 +24,7 @@ python3 tools/run_protocol_tests.py --sdk /path/to/android-sdk
 
 Calculator/wallet logic uses Node.js without Android runtime dependencies. Reminder tests use fixed clocks for server calendars, 04:00 resets, Sunday availability, resin intervals, clock changes, delayed alarms, replacement readings, and duplicate suppression.
 
-The protocol runner compiles eleven suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.1 assertion inventory is:
+The protocol runner compiles eleven suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.2 assertion inventory is:
 
 | Suite | Assertions | Scope |
 | --- | ---: | --- |
@@ -41,7 +41,7 @@ The protocol runner compiles eleven suites against the same checksum-pinned desk
 | Automatic wish policy | 49 | Independent eligibility, saved-credential reuse, conditional renewal, pause/manual semantics, request cooldowns, rejection, clock changes, metadata errors and public-state privacy |
 | **Total** | **610** | Pure protocol and deterministic fixture assertions |
 
-The combined counted inventory is **930 assertions**: core 77, planner 67, reminders 88, protocol 610 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
+The combined counted inventory is **931 assertions**: core 78, planner 67, reminders 88, protocol 610 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 These suites do not execute an official sign-in, real network account request, Android CookieManager, SQLite archive transaction, SharedPreferences persistence, hardware Keystore, AlarmManager, or JobScheduler. Pure UID rules do not replace a real test of account binding during cold start or concurrent operations. The installed phone diagnostics exercise separate temporary Android resources; they do not inspect the player’s credentials.
 
@@ -63,6 +63,8 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run test:ui
 ```
 
+Release metadata is checked independently against `app/build.gradle`, the HTML metadata/footer, and package manifests. The APK verifier also reads the actual compiled Android manifest using SDK `aapt2`. The preview builder and desktop Java runner generate release constants from that same verified Android configuration.
+
 The lockfile pins Playwright Core 1.57.0. `test:ui` runs all eight suites:
 
 | Suite | Runner | Checks |
@@ -70,12 +72,12 @@ The lockfile pins Playwright Core 1.57.0. `test:ui` runs all eight suites:
 | Core interface | `tools/test_ui.cjs` | 12 |
 | Features/planner/reminders/AI | `tools/test_features.cjs` | 20 |
 | Journal goals and wallet | `tools/test_journey_ui.cjs` | 5 |
-| Phone diagnostics interface | `tools/test_diagnostics.cjs` | 9 |
+| Phone diagnostics interface | `tools/test_diagnostics.cjs` | 10 |
 | Account interface | `tools/test_account_ui.cjs` | 17 |
 | Privacy, clock and accessibility regressions | `tools/test_privacy_timing.cjs` | 5 |
 | Companion toolbox | `tools/test_companion_ui.cjs` | 10 |
 | Automatic wish import | `tools/test_auto_wish_ui.cjs` | 7 |
-| **Total** | **Eight suites** | **85** |
+| **Total** | **Eight suites** | **86** |
 
 Run only account or diagnostic UI checks when resolving a specific regression:
 
@@ -87,6 +89,8 @@ npm run test:companion
 ```
 
 Set `WISHKEEP_BROWSER` to the absolute path of an existing compatible Chromium/Chrome headless-shell executable when needed. Runners serve the packaged assets locally, use mobile viewports and a **mock native bridge**, and save screenshots plus JSON reports to `app/build/ui-tests` by default. Set `WISHKEEP_TEST_OUTPUT` to change that destination.
+
+The diagnostic suite compares native release metadata with the bundled HTML, rejects mismatched/missing/malformed versions, and confirms correct metadata restores the normal local probes.
 
 The account suite covers disconnected and connected states, source availability, native connection/refresh actions, owned-character/weapon matching, current levels, named invested-talent selection, selected-plan shortages, unavailable wallet data, error/retry states, and demo isolation. The privacy/timing suite checks private AI state during demo, both real request cooldowns after a clock rollback, readable offline notices, and tab keyboard behavior. The other suites cover wish, planner, reminder, AI-consent, saved-goal and diagnostic behavior. Synthetic account fixtures do not establish what HoYoLAB returns for a real session.
 
@@ -104,10 +108,10 @@ The [Android workflow](../.github/workflows/android.yml) installs the pinned bro
 
 ```sh
 ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/build_preview.py
-python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.1-preview.apk
+ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.2-preview.apk
 ```
 
-That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.1 has **versionCode 7**; the preview filename is **`Wishkeep-v1.3.1-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
+That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.2 has **versionCode 8**; the preview filename is **`Wishkeep-v1.3.2-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
 
 ## Accessibility review
 

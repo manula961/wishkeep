@@ -14,6 +14,7 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
+from release_version import release_version, write_build_config
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SDK = pathlib.Path(os.environ.get("ANDROID_SDK_ROOT", os.environ.get("ANDROID_HOME", ""))).expanduser()
@@ -25,6 +26,7 @@ def run(args):
     subprocess.run([str(a) for a in args], check=True, cwd=ROOT)
 
 def main():
+    version_name, version_code = release_version(ROOT)
     if not PLATFORM.is_file() or not (TOOLS / "aapt2").is_file():
         sys.exit('Install SDK packages "platforms;android-35" and "build-tools;35.0.0", then set ANDROID_SDK_ROOT.')
     if OUT.exists():
@@ -40,7 +42,8 @@ def main():
     manifest.write(OUT / "AndroidManifest.xml", encoding="utf-8", xml_declaration=True)
     run([TOOLS / "aapt2", "link", "-o", OUT / "resources.apk", "--manifest", OUT / "AndroidManifest.xml",
          "-I", PLATFORM, "--java", OUT / "generated", "--min-sdk-version", "26", "--target-sdk-version", "35",
-         "--version-code", "7", "--version-name", "1.3.1", "-A", source / "assets", OUT / "resources.zip"])
+         "--version-code", version_code, "--version-name", version_name, "-A", source / "assets", OUT / "resources.zip"])
+    write_build_config(OUT / "generated", version_name, version_code)
     files = sorted((source / "java").rglob("*.java")) + sorted((OUT / "generated").rglob("*.java"))
     compiler = ["javac"] if shutil.which("javac") else ["java", "-m", "jdk.compiler/com.sun.tools.javac.Main"]
     run(compiler + ["-encoding", "UTF-8", "-source", "8", "-target", "8", "-Xlint:-options", "-bootclasspath",
@@ -61,7 +64,7 @@ def main():
              "-alias", "wishkeep-preview", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
              "-dname", "CN=Wishkeep Preview, O=Personal Project, C=LK"])
         keystore.chmod(0o600)
-    output = OUT / "Wishkeep-v1.3.1-preview.apk"
+    output = OUT / f"Wishkeep-v{version_name}-preview.apk"
     run([TOOLS / "apksigner", "sign", "--ks", keystore, "--ks-key-alias", "wishkeep-preview", "--ks-pass", "pass:android",
          "--key-pass", "pass:android", "--out", output, OUT / "aligned.apk"])
     run([TOOLS / "apksigner", "verify", "--verbose", "--print-certs", output])

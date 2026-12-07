@@ -142,7 +142,7 @@ public final class AiController {
             connection.setRequestProperty("Content-Type","application/json; charset=utf-8");
             connection.setRequestProperty("Accept","application/json");
             connection.setRequestProperty("Authorization","Bearer "+access);
-            connection.setRequestProperty("User-Agent","Wishkeep/1.2.1 Android");
+            connection.setRequestProperty("User-Agent","Wishkeep/"+BuildConfig.VERSION_NAME+" Android");
             byte[] request=payload.getBytes(StandardCharsets.UTF_8);
             if(request.length>65536)throw new IllegalArgumentException("This conversation is too long. Clear the chat and ask again.");
             connection.setFixedLengthStreamingMode(request.length);

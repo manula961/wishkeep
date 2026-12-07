@@ -1,4 +1,4 @@
-# Test Wishkeep 1.3.1 on your Android phone
+# Test Wishkeep 1.3.2 on your Android phone
 
 ## Companion checks added in 1.3
 
@@ -17,7 +17,7 @@ The phone must run the installed app for a real device result. **Giving permissi
 
 ## Install and run the local checks
 
-1. Download and open **`Wishkeep-v1.3.1-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
+1. Download and open **`Wishkeep-v1.3.2-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
 2. Open Wishkeep, exit Demo, and choose **Sync → Test this phone**.
 3. Tap **Run phone checks** and keep the app open until the operation finishes.
 4. Review every result. **Information**, **Not tested**, and errors are not passes.

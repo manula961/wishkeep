@@ -99,6 +99,7 @@ public final class CoreTests {
         String exported = UigfCodec.encode("800000001",8,"en",records,1234567890);
         JSONObject exportedRoot = new JSONObject(exported);
         check(exportedRoot.getJSONObject("info").getString("version").equals("v4.2"), "correct UIGF4 version key");
+        check(exportedRoot.getJSONObject("info").getString("export_app_version").equals(BuildConfig.VERSION_NAME), "export identifies the installed app release");
         check(!exportedRoot.getJSONObject("info").has("uigf_version"), "legacy key not exported");
         JSONObject account = exportedRoot.getJSONArray("hk4e").getJSONObject(0);
         check(account.getString("lang").equals("en-us"), "standard language code");

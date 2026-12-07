@@ -151,7 +151,7 @@ final class AccountClient {
             connection.setConnectTimeout(15000); connection.setReadTimeout(20000); connection.setUseCaches(false);
             connection.setRequestProperty("Accept", "application/json");
             connection.setRequestProperty("Accept-Language", "en-US,en;q=0.9");
-            connection.setRequestProperty("User-Agent", "Wishkeep/1.2 Android Account Companion");
+            connection.setRequestProperty("User-Agent", "Wishkeep/" + BuildConfig.VERSION_NAME + " Android Account Companion");
             connection.setRequestProperty("Referer", address.startsWith(WEB_EVENTS) ? "https://www.hoyolab.com/" : "https://act.hoyolab.com/");
             if (authenticated) connection.setRequestProperty("Cookie", wishOnly ? AccountProtocol.wishCookies(cookies) : cookies);
             if (address.startsWith(CHECK_IN_INFO) || address.startsWith(CHECK_IN_HOME)) connection.setRequestProperty("x-rpc-signgame", "hk4e");
