@@ -2,6 +2,7 @@
 
 **Date:** 7 December 2026, Asia/Colombo.
 **Baseline:** `35e9665a138f48962d54c2bb3df8be6bd333a07d` (1.3.2).
+**Audited application/test/workflow commit:** [0d7d955ec785d7fba085bd3859c2b46a21753052](https://github.com/manula961/wishkeep/commit/0d7d955ec785d7fba085bd3859c2b46a21753052). A documentation-only follow-up records its completed CI.
 **Findings:** [Full audit](AUDIT-2026-12-07.md). Previous release evidence is preserved in [VERIFICATION-v1.3.2.md](VERIFICATION-v1.3.2.md).
 
 ## Release artifact
@@ -50,7 +51,19 @@ Design color-pair spot checks returned minimum ratios of 5.07:1 for primary-butt
 
 ## GitHub verification
 
-The release's matching GitHub Actions run is being recorded after the source push. The workflow includes all host/relay/browser gates, the new reminder storage-failure runner, Gradle debug assembly, Android lint, and compiled-manifest/packaged-asset validation. No prior release's CI result or lint warning count is treated as evidence for this revision.
+The matching [GitHub Actions run](https://github.com/manula961/wishkeep/actions/runs/47837500708) completed with **success** for commit `0d7d955ec785d7fba085bd3859c2b46a21753052`. All host/relay/browser gates passed, followed by Gradle debug assembly, Android lint and compiled-manifest/asset validation. The downloaded test-report ZIP was verified against GitHub's SHA-256 digest before inspecting the lint XML and all eight UI result files. CI independently reports 90 functional browser groups with empty failure/error arrays.
+
+**Lint: 0 errors, 19 warnings.** The warnings remain visible and were reviewed rather than suppressed:
+
+| Warning | Count | Review and remaining scope |
+| --- | ---: | --- |
+| `ApplySharedPref` | 1 | The compensating preference write deliberately waits for completion. The original failed write still reports failure; this is not a durability guarantee under permanent storage failure. |
+| `OldTargetApi` | 1 | Target SDK remains 35. Testing and a target-SDK review are still required before a production/store release. |
+| `SetJavaScriptEnabled` | 2 | JavaScript is required by the bundled offline UI and official sign-in. The main WebView is network-blocked with a local asset allowlist/CSP; the official login WebView has no native bridge. |
+| `StaticFieldLeak` | 4 | Reviewed controller singleton entry points receive application context, not Activity context. Actual long-running memory/lifecycle profiling remains untested. |
+| `SetTextI18n` | 11 | Native sign-in text remains hardcoded English or concatenated. Localization work remains. |
+
+Portable evidence: [CI result](audit-2026-12-07/ci-result.json) and [lint warning review](audit-2026-12-07/lint-warning-review.json). The report artifact digest is `d78ae794bfe089c647b544c0cef57a0ea3dd06df370dc92b6547660ea88e38ec`. No earlier release's run or warning count was substituted for this result.
 
 ## Evidence and limits
 

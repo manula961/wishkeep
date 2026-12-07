@@ -1,0 +1,160 @@
+{
+  "sourceCommit": "0d7d955ec785d7fba085bd3859c2b46a21753052",
+  "runUrl": "https://github.com/manula961/wishkeep/actions/runs/47837500708",
+  "errors": 0,
+  "warnings": 19,
+  "issues": [
+    {
+      "id": "ApplySharedPref",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/PreferenceWrites.java",
+      "line": 43,
+      "message": "Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background",
+      "review": "Synchronous compensating write is intentional. A failed original operation still reports failure; no cross-store or crash durability claim."
+    },
+    {
+      "id": "OldTargetApi",
+      "severity": "Warning",
+      "file": "app/build.gradle",
+      "line": 10,
+      "message": "Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.",
+      "review": "Target SDK35 retained for this tested preview. Target-SDK testing/review remains before a production release."
+    },
+    {
+      "id": "SetJavaScriptEnabled",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 69,
+      "message": "Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully",
+      "review": "Reviewed local-only main WebView and separate official login WebView without native bridge. Device/WebView execution remains unverified."
+    },
+    {
+      "id": "SetJavaScriptEnabled",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/MainActivity.java",
+      "line": 107,
+      "message": "Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully",
+      "review": "Reviewed local-only main WebView and separate official login WebView without native bridge. Device/WebView execution remains unverified."
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountController.java",
+      "line": 24,
+      "message": "Do not place Android context classes in static fields (static reference to `AccountController` which has field `context` pointing to `Context`); this is a memory leak",
+      "review": "Reviewed singleton entry points pass application context. No device memory/lifecycle profiling performed."
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/DiagnosticsController.java",
+      "line": 58,
+      "message": "Do not place Android context classes in static fields (static reference to `DiagnosticsController` which has field `context` pointing to `Context`); this is a memory leak",
+      "review": "Reviewed singleton entry points pass application context. No device memory/lifecycle profiling performed."
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/ReminderController.java",
+      "line": 26,
+      "message": "Do not place Android context classes in static fields (static reference to `ReminderController` which has field `context` pointing to `Context`); this is a memory leak",
+      "review": "Reviewed singleton entry points pass application context. No device memory/lifecycle profiling performed."
+    },
+    {
+      "id": "StaticFieldLeak",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/SyncCoordinator.java",
+      "line": 32,
+      "message": "Do not place Android context classes in static fields (static reference to `SyncCoordinator` which has field `context` pointing to `Context`); this is a memory leak",
+      "review": "Reviewed singleton entry points pass application context. No device memory/lifecycle profiling performed."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 90,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 104,
+      "message": "Do not concatenate text displayed with `setText`. Use resource string with placeholders.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 104,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 105,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 109,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 112,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 124,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 132,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 163,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 169,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    },
+    {
+      "id": "SetTextI18n",
+      "severity": "Warning",
+      "file": "app/src/main/java/com/wishkeep/app/AccountLoginActivity.java",
+      "line": 178,
+      "message": "String literal in `setText` can not be translated. Use Android resources instead.",
+      "review": "Native sign-in UI uses hardcoded English or concatenated display text. Localization remains open."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "release": "1.3.3",
+  "versionCode": 9,
+  "sourceCommit": "0d7d955ec785d7fba085bd3859c2b46a21753052",
+  "runId": 47837500708,
+  "jobId": 146692180609,
+  "runUrl": "https://github.com/manula961/wishkeep/actions/runs/47837500708",
+  "status": "completed",
+  "conclusion": "success",
+  "verifiedAgainstExactSourceCommit": true,
+  "hostCountedAssertions": 1041,
+  "relayMockGroups": 20,
+  "browserFunctionalGroups": 90,
+  "gradleAssembleDebug": "PASS",
+  "gradleLintDebug": "PASS",
+  "packagedAssetAndManifestGate": "PASS",
+  "lint": {
+    "severityCounts": {
+      "Warning": 19
+    },
+    "issueCounts": {
+      "ApplySharedPref": 1,
+      "OldTargetApi": 1,
+      "SetJavaScriptEnabled": 2,
+      "StaticFieldLeak": 4,
+      "SetTextI18n": 11
+    },
+    "errors": 0,
+    "warnings": 19
+  },
+  "testReportArtifact": {
+    "id": 16068991138,
+    "bytes": 4595229,
+    "sha256": "d78ae794bfe089c647b544c0cef57a0ea3dd06df370dc92b6547660ea88e38ec",
+    "downloadDigestVerified": true
+  },
+  "deviceTested": false,
+  "liveAccountTested": false,
+  "liveModelTested": false,
+  "browserReportsVerifiedFromArtifact": {
+    "account-ui-results.json": 17,
+    "auto-wish-ui-results.json": 7,
+    "diagnostics-ui-results.json": 10,
+    "feature-results.json": 21,
+    "companion-ui-results.json": 10,
+    "journey-results.json": 5,
+    "ui-results.json": 12,
+    "privacy-timing-results.json": 8
+  }
+}

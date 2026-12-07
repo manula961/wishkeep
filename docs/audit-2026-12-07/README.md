@@ -2,6 +2,7 @@
 
 This directory contains portable results for the 7 December 2026 audit of baseline `35e9665a138f48962d54c2bb3df8be6bd333a07d` and its 1.3.3 fixes.
 
+- `ci-result.json` and `lint-warning-review.json`: successful exact-commit workflow, digest-verified artifact, all eight CI UI reports and the 19 retained warnings.
 - `automated-checks.json`: counted host inventory, device-access limits and scoped credential-pattern review.
 - `build-verification.json`: compiled-manifest release, pinned artwork/notices, exact APK/source asset equality and preview APK SHA-256.
 - `ui-audit-summary.json`: final UI file hashes, eight-suite group inventory, verification sequence, fixes and scan qualifications.
