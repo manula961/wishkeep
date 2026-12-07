@@ -206,21 +206,27 @@
         <div class="page-intro"><p class="eyebrow">CONNECTED TO YOUR JOURNEY</p><h1 id="sync-heading">Your connections<span>.</span></h1><p class="page-subtitle">Account updates and a lasting wish archive.</p></div>
         <div id="sync-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>You're exploring sample data. Exit demo to connect your own wish history.</p></div>
 
-        <section id="account-sync-mount"></section>
-        <div class="connection-card">
-          <div class="connection-top"><div class="connection-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="connection-title">Connect your game</h2><p id="connection-account">No history link connected</p></div><span id="connection-dot" class="connection-dot"></span></div>
-          <p id="connection-message" class="connection-message">Add your Genshin wish-history link to import your wishes directly from the game's history service.</p>
-          <div class="last-sync-row"><span>Last refreshed</span><strong id="last-sync">Not yet</strong></div>
-          <button id="sync-now" class="button secondary wide"><svg class="icon"><use href="#i-sync"/></svg>Refresh now</button>
+        <div id="automatic-wish-card" class="connection-card" aria-labelledby="connection-title">
+          <span class="account-kicker">AUTOMATIC WISH HISTORY</span>
+          <div class="connection-top"><div class="connection-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="connection-title">Connect once. Keep your wishes.</h2><p id="connection-account">Set up account access</p></div><span id="connection-dot" class="connection-dot"></span></div>
+          <p id="connection-message" class="connection-message" aria-live="polite">Authorize wish-history access on the official sign-in page. Wishkeep imports available records and checks for new wishes automatically.</p>
+          <p id="auto-wish-source" class="account-note small" hidden></p>
+          <div class="last-sync-row"><span>Last successful import</span><strong id="last-sync">Not yet</strong></div>
+          <p id="auto-wish-next" class="account-note small" hidden></p>
+          <div class="account-actions"><button id="auto-wish-authorize" class="button primary" type="button">Connect account for automatic import</button><button id="sync-now" class="button secondary" type="button"><svg class="icon"><use href="#i-sync"/></svg>Check for new wishes</button><button id="auto-wish-enable" class="button primary" type="button" hidden>Resume automatic import</button></div>
+          <p id="auto-wish-boundary" class="account-note small">A valid wish-access session is required. Verification or a later sign-in may still be needed. New wishes appear after the game publishes them.</p>
         </div>
-        <div class="section-heading"><h2 id="link-heading">Your history link</h2><button id="get-link-help" class="text-button">How to get it <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div class="auto-card"><div class="auto-row"><div><h3>Automatic wish import</h3><p>Starts after authorization; checks periodically</p></div><label class="switch"><input id="auto-sync-toggle" type="checkbox" role="switch" aria-label="Automatic wish import"><span class="switch-track"></span></label></div><p id="auto-wish-explanation" class="auto-explanation">Your saved session can renew temporary wish access when supported. Android controls background timing; this is not a live game connection.</p></div>
+        <section id="account-sync-mount"></section>
+        <details id="history-link-fallback" class="account-details history-link-fallback"><summary>Use a history link instead</summary><p class="account-note">Optional fallback when account sign-in cannot provide wish access. Connect a valid game-generated link once; automatic import can keep using it until it expires.</p>
+        <div class="section-heading"><h2 id="link-heading">History-link fallback</h2><button id="get-link-help" class="text-button">Link help <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <form id="connect-form" class="link-form">
           <label for="history-url" class="field-label">Genshin wish-history URL</label>
           <textarea id="history-url" rows="3" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://…hoyoverse.com/…?authkey=…" aria-describedby="link-hint"></textarea>
           <p id="link-hint" class="field-hint"><svg class="icon"><use href="#i-shield"/></svg>Stored encrypted on this device. No password needed.</p>
           <button id="connect-submit" type="submit" class="button primary wide"><svg class="icon"><use href="#i-link"/></svg><span>Connect & import wishes</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button>
         </form>
-        <div class="auto-card"><div class="auto-row"><div><h3>Automatic refresh</h3><p>About once an hour, when Android allows</p></div><label class="switch"><input id="auto-sync-toggle" type="checkbox" role="switch" aria-label="Automatic hourly refresh"><span class="switch-track"></span></label></div><p class="auto-explanation">Works while your history link is valid. When it expires, add a fresh link to reconnect. New wishes can take time to appear in the game’s history.</p></div>
+        </details>
         <div class="section-heading"><h2>Your archive</h2><span class="quiet-label">UIGF JSON</span></div>
         <div class="action-list"><button id="import-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-upload"/></svg></span><span><strong>Import a backup</strong><small>Bring history from another tracker</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button><button id="export-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-download"/></svg></span><span><strong>Export your wishes</strong><small>A portable copy of your saved history</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button></div>
         <button id="open-diagnostics" class="action-row diagnostics-entry"><span class="action-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><strong>Test this phone</strong><small>Run app checks and create a shareable report</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
@@ -273,7 +279,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
         </details>
-        <p class="app-version">WISHKEEP 1.3.0 <span>·</span> An independent Genshin companion.<br>Not affiliated with HoYoverse.</p>
+        <p class="app-version">WISHKEEP 1.3.1 <span>·</span> An independent Genshin companion.<br>Not affiliated with HoYoverse.</p>
       </section>
 
       <section id="page-toolbox" class="page feature-page" aria-labelledby="toolbox-heading" hidden>

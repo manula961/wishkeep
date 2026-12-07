@@ -35,7 +35,8 @@ def main():
               ("CompanionProtocol", PROJECT / "tools/tests/CompanionProtocolTests.java", "CompanionProtocolTests"),
               ("AccountResinRules", PROJECT / "tools/tests/AccountResinRulesTests.java", "AccountResinRulesTests"),
               ("LoginPolicy", PROJECT / "tools/tests/LoginPolicyTests.java", "LoginPolicyTests"),
-              ("WishIdentity", PROJECT / "tools/tests/WishIdentityTests.java", "WishIdentityTests")]
+              ("WishIdentity", PROJECT / "tools/tests/WishIdentityTests.java", "WishIdentityTests"),
+              ("WishAutoImportPolicy", PROJECT / "tools/tests/WishAutoImportPolicyTests.java", "WishAutoImportPolicyTests")]
     with tempfile.TemporaryDirectory(prefix="wishkeep-protocol-tests-") as temporary:
         temp = Path(temporary)
         jar = args.json_jar or temp / "json.jar"

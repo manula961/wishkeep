@@ -1,4 +1,4 @@
-# Test Wishkeep 1.3.0 on your Android phone
+# Test Wishkeep 1.3.1 on your Android phone
 
 ## Companion checks added in 1.3
 
@@ -17,7 +17,7 @@ The phone must run the installed app for a real device result. **Giving permissi
 
 ## Install and run the local checks
 
-1. Download and open **`Wishkeep-v1.3.0-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
+1. Download and open **`Wishkeep-v1.3.1-preview.apk`** on Android 8.0 or newer. Allow the chosen browser/file manager to install that APK if Android asks. Update over an older preview only when its package and signing certificate are compatible; export wish history before replacing an installation.
 2. Open Wishkeep, exit Demo, and choose **Sync → Test this phone**.
 3. Tap **Run phone checks** and keep the app open until the operation finishes.
 4. Review every result. **Information**, **Not tested**, and errors are not passes.
@@ -59,15 +59,30 @@ The native operation has a 40-second deadline; image probes have shorter local t
 
 ## Separately test the real account connection
 
-1. Open **Sync → Connect HoYoLAB**. Sign in on the official HTTPS page and complete any verification there. Do not put a login code or password into chat.
+1. Open **Sync → Connect account for automatic import**. Check that the visible official Genshin page starts at `https://genshin.hoyoverse.com/en/gift`, sign in and complete any verification there. No code redemption is needed or performed by Wishkeep. Do not put a login code or password into chat.
 2. Tap **Connect signed-in account**. Wait for native verification and choose a returned Global role if prompted. The page closing alone is not a successful-login result.
 3. Review **What is available from the account**. Compare the displayed UID/server privately with the intended game account. Inspect each notes, characters, calculator, and wishes result and its timestamp.
 4. Compare a resin reading, a character level, and an equipped weapon with the game or official tools. HoYoLAB readings can lag. Unknown fields must stay unavailable rather than looking like synced zeroes.
 5. In Enhance, select an owned character or equipped weapon and a higher supported target. For Talent, select a named returned invested talent and count 1. Check that current levels fill and material requirements/shortages have a source timestamp. The service must confirm account material access; otherwise the result stays unavailable. **Enough** means the service credits enough for that plan, potentially including craftable items, without reporting an exact bag stack.
-6. Check wishes separately. If the official session supplies the additional valid wish cookies, the app may request authorization and import. If it does not, verify the unavailable status and use the [history-link fallback](CONNECTING.md#history-link-fallback). Do not assume notes access grants wish access.
+6. Check wishes separately using the automatic-import acceptance steps below. If the official session supplies supported wish access and automatic import is enabled, the first import should start without pressing a refresh button. If it does not supply that access, verify the authorization-required state and use the [history-link fallback](CONNECTING.md#history-link-fallback). Do not assume Notes access grants wish access.
 7. After a successful import, compare records with the game’s published history and export a backup. Missing newly made pulls can reflect publication delay; missing old records cannot be reconstructed without an older backup.
 
 A session that expires, requires verification, or lacks notes/calculator permissions should show a clear source result and retain the previous successful timestamp. Reconnect or use official tool settings when instructed. No successful live sign-in or import has been established by this development session; this procedure is how to obtain that evidence on the phone.
+
+## Verify automatic wish imports on the phone
+
+These steps require a real supported account session or the player's valid fallback history link. They are **acceptance steps to perform**, not completed test results. Use existing published history; making or buying new wishes is not required.
+
+1. Before connecting, leave **Automatic wish import** on. Complete the visible official sign-in and account verification. For an adequately authorized session, observe the initial importing state and then the actual last successful import without pressing **Check for new wishes**. Missing authorization must remain visible and must not become a fabricated successful timestamp.
+2. Check the source label. Account-generated authorization should identify the linked-account source; an independently pasted link should identify the saved-history-link source. Compare records privately with the selected account's game-published history.
+3. Leave the app, then reopen it after the displayed eligibility time. Check that an enabled, authorized, due import can run without a manual command. Opening it before eligibility should not trigger repeated imports. A last-success update can represent a valid check with no new records.
+4. Turn **Auto-refresh HoYoLAB readings** off while leaving **Automatic wish import** on. After wish eligibility, reopen the app and check wish behavior independently. If Notes permission is unavailable for this account, record that condition and verify it does not prevent authorized wish requests. Do not treat a Notes failure as proof that wish access failed.
+5. Observe a later background opportunity with the app off screen under the phone's ordinary battery/network settings. Requested periodic eligibility is **15 minutes**, but Android may execute later. Record the observed import time and conditions; a delay at exactly fifteen minutes is not by itself a failure.
+6. While an automatic import is running, turn its switch off. The app should request cancellation and keep the preference paused. Check that reopening, account-reading refresh, reconnecting, and later background opportunities do not resume it. Turning it back on is blocked while cancellation is pending. Once idle, **Check for new wishes** can request one check without re-enabling the preference; **Resume automatic import** deliberately restores automatic checks.
+7. If an existing temporary key expires during normal use, verify recovery with the supported account session. If that session cannot renew access, the app should ask for official sign-in or a new fallback link and retain the previous successful timestamp. Do not edit, log or include real credentials in a test report to force this condition; mark renewal untested if it was not observed.
+8. Enter Demo and confirm that private wish status, source errors and authorization controls are hidden or disabled. Exit Demo and confirm the latest actual state returns. Previously enabled native background work is independent of Demo's display mode.
+
+The safe phone diagnostic does not perform or certify these live-account/background checks. Record actual observations separately without UID, account cookies or history URLs. A successful desktop mock or APK build cannot establish that the official page supplied the required session on this phone.
 
 ## Check account switching and refresh controls
 
@@ -81,8 +96,10 @@ Use a controlled test installation or export the real archive before any erase/s
 | Erase wish history while account A stays linked | Archive/credential removed and wish auto-refresh paused; account A still binds history imports |
 | Restart after clearing history | The native app restores the linked-account binding before allowing history mutations; another UID remains rejected |
 | Disconnect history | Remove its credential and pause automatic wish refresh; retain the HoYoLAB account, its binding, and saved records |
-| Manually refresh the linked account afterward | Supported wishes may be retrieved again by this explicit action |
-| Turn off account readings | Stop that scheduled route; the separate history switch controls wish background work |
+| Refresh account readings, reconnect or reopen after pausing wishes | Keep automatic wishes paused; account work must not silently restore the wish preference |
+| Choose Check for new wishes while paused and idle | Request one explicit wish check when access is available, without enabling automatic imports |
+| Choose Resume automatic import | Deliberately enable initial/due/background wish checks |
+| Turn off account readings | Stop that scheduled route; authorized wishes continue under their separate enabled preference |
 | Disconnect account | Remove its session/snapshot and resin reading, cancel owned account work, and remove a matching generated wish credential; saved history remains |
 | Deliberately switch accounts | Export, Disconnect account, erase the old archive if needed, then connect the other account |
 

@@ -10,7 +10,7 @@ import java.util.Map;
 /** Pure boundaries for the visible, first-party login page. No password or token logging. */
 public final class LoginPolicy {
     private static final List<String> HOSTS = Arrays.asList("www.hoyolab.com", "hoyolab.com", "account.hoyolab.com",
-            "account.hoyoverse.com", "act.hoyolab.com", "sdk.hoyoverse.com");
+            "account.hoyoverse.com", "act.hoyolab.com", "sdk.hoyoverse.com", "genshin.hoyoverse.com");
     private static final List<String> KEYS = Arrays.asList("ltuid", "ltoken", "ltuid_v2", "ltoken_v2", "ltmid_v2",
             "account_id", "cookie_token", "account_id_v2", "account_mid_v2", "cookie_token_v2");
     private LoginPolicy() { }
@@ -75,6 +75,41 @@ public final class LoginPolicy {
         }
         if (header.length() > 32768) throw new IllegalArgumentException("The sign-in session is too large. Sign in again.");
         return header.toString();
+    }
+
+    /** Three visible official origins may contribute only a coherent, same-account session. */
+    public static String mergeCookies(String hoyolabHeader, String accountHeader, String genshinHeader) {
+        String merged = mergeCookies(hoyolabHeader, accountHeader);
+        Map<String, String> existing = read(merged), genshin = read(genshinHeader);
+        if (existing.isEmpty()) return mergeCookies(genshinHeader, null);
+        if (hasBasic(existing) || hasTrio(existing)) {
+            String first = identity(existing), second = identity(genshin);
+            if (second != null && first != null && !first.equals(second))
+                throw new IllegalArgumentException("The official pages are signed in to different accounts. Sign in to the same account before connecting wishes.");
+            String firstMid = existing.containsKey("ltmid_v2") ? existing.get("ltmid_v2") : existing.get("account_mid_v2");
+            String secondMid = genshin.containsKey("account_mid_v2") ? genshin.get("account_mid_v2") : genshin.get("ltmid_v2");
+            if (firstMid != null && secondMid != null && !firstMid.equals(secondMid))
+                throw new IllegalArgumentException("The official sign-in sessions do not match. Close this page and sign in to the same account again.");
+        }
+        // Retain a valid basic session while preferring the newest matching Genshin wish credential.
+        if (hasTrio(genshin) && identity(genshin).equals(identity(existing))) {
+            for (String key : Arrays.asList("account_id_v2", "account_mid_v2", "cookie_token_v2")) existing.put(key, genshin.get(key));
+            StringBuilder result = new StringBuilder();
+            for (String key : KEYS) if (existing.containsKey(key)) { if (result.length() > 0) result.append("; "); result.append(key).append('=').append(existing.get(key)); }
+            return mergeCookies(result.toString(), null);
+        }
+        return mergeCookies(merged, genshinHeader);
+    }
+
+    private static String identity(Map<String, String> cookies) {
+        String identity = null;
+        for (String key : Arrays.asList("ltuid", "ltuid_v2", "account_id", "account_id_v2")) if (cookies.containsKey(key)) {
+            String value = cookies.get(key);
+            if (!value.matches("[0-9]{1,20}") || identity != null && !identity.equals(value))
+                throw new IllegalArgumentException("The official pages contain conflicting account identities. Sign in again.");
+            identity = value;
+        }
+        return identity;
     }
 
     private static boolean hasBasic(Map<String, String> cookies) {

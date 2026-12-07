@@ -74,6 +74,55 @@ public final class WishRepository {
         settings.edit().putBoolean("auto_sync", enabled).apply();
     }
 
+    /** Worker-only metadata: does not read/archive every wish or expose the saved credential. */
+    public JSONObject historyConnectionState() {
+        synchronized (MUTATION_LOCK) {
+            JSONObject result = new JSONObject();
+            try {
+                result.put("hasConnection", hasToken()).put("autoSync", autoSyncEnabled());
+                result.put("uid", store.meta("uid", ""));
+                result.put("lastSync", Long.parseLong(store.meta("last_sync", "0")));
+                result.put("lastAttempt", Math.max(0, settings.getLong("last_attempt", 0)));
+                result.put("connectionStatus", connectionStatus()).put("connectionSource", connectionSourceLocked());
+                result.put("statusMessage", settings.getString("message", "Sign in to enable automatic wish importing."));
+            } catch (Exception unavailable) {
+                try { result.put("metadataError", true).put("connectionStatus", "error").put("statusMessage", "Saved history settings could not be read. Restart Wishkeep before changing accounts."); }
+                catch (JSONException impossible) { throw new AssertionError(impossible); }
+            }
+            return result;
+        }
+    }
+
+    private static String fingerprint(String value) throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));
+        StringBuilder result = new StringBuilder();
+        for (byte next : digest) result.append(String.format(java.util.Locale.ROOT, "%02x", next & 255));
+        return result.toString();
+    }
+
+    private String connectionSourceLocked() {
+        if (!hasToken()) return "none";
+        try {
+            String secret = vault.read();
+            String expected = settings.getString("credential_fingerprint", "");
+            if (secret != null && expected.matches("[a-f0-9]{64}") && expected.equals(fingerprint(secret))
+                    && "account".equals(settings.getString("credential_source", ""))) return "account";
+        } catch (Exception unavailable) { /* A generic saved connection never claims account renewal access. */ }
+        return "history_link";
+    }
+
+    /** Migrate an earlier generated connection only when its native account-vault hash still matches. */
+    public void markAccountCredentialSource(String expectedSha256) {
+        if (expectedSha256 == null || !expectedSha256.matches("[a-f0-9]{64}")) return;
+        synchronized (MUTATION_LOCK) {
+            try {
+                String secret = vault.read();
+                if (secret != null && expectedSha256.equals(fingerprint(secret)))
+                    settings.edit().putString("credential_source", "account").putString("credential_fingerprint", expectedSha256).apply();
+            } catch (Exception unavailable) { /* Source metadata cannot authorize or replace a connection. */ }
+        }
+    }
+
     public JSONObject snapshot() {
         synchronized (MUTATION_LOCK) {
             try {
@@ -91,7 +140,9 @@ public final class WishRepository {
                 result.put("lastSync", lastSync);
                 result.put("hasConnection", hasToken()); result.put("autoSync", autoSyncEnabled());
                 result.put("connectionStatus", connectionStatus());
-                result.put("statusMessage", settings.getString("message", "Connect a wish-history link to start importing."));
+                result.put("connectionSource", connectionSourceLocked());
+                result.put("lastAttempt", Math.max(0, settings.getLong("last_attempt", 0)));
+                result.put("statusMessage", settings.getString("message", "Sign in to enable automatic wish importing."));
                 result.put("historyMayHaveGaps", PityCalculator.historyMayHaveGaps(records.size(),
                         lastSync, "true".equals(store.meta("source_gap", "false"))));
                 result.put("historyTruncated", records.size() > DISPLAY_LIMIT);
@@ -124,6 +175,8 @@ public final class WishRepository {
                     error.put("fourStars", 0); error.put("lastSync", 0);
                     error.put("hasConnection", hasToken()); error.put("autoSync", autoSyncEnabled());
                     error.put("connectionStatus", "error");
+                    error.put("metadataError", true);
+                    error.put("connectionSource", "none");
                     error.put("statusMessage", "Saved history could not be read. Restart the app before making changes.");
                     error.put("banners", new JSONArray()); error.put("wishes", new JSONArray());
                     error.put("historyTruncated", false);
@@ -158,6 +211,7 @@ public final class WishRepository {
                     throw new WishClient.SafeException("Connect a wish-history link before refreshing.", false);
                 if (!replacement && "expired".equals(connectionStatus()))
                     throw new WishClient.SafeException("Connect a fresh wish-history link to resume automatic refresh. Your saved wishes are safe.", true);
+                settings.edit().putLong("last_attempt", System.currentTimeMillis()).apply();
                 HistoryLink link = HistoryLink.parse(secret);
                 String savedUid = store.meta("uid", "");
                 boolean unverifiedLegacyImport = PityCalculator.historyMayHaveGaps(store.hasRecords() ? 1 : 0,
@@ -181,6 +235,8 @@ public final class WishRepository {
                 if (replacement) vault.save(link.canonicalSecret());
                 store.merge(batch.records, batch.uid, batch.timezone, link.lang,
                         batch.checkpoints, System.currentTimeMillis(), batch.sourceGap || unverifiedLegacyImport);
+                if (replacement) settings.edit().putString("credential_source", expectedUid == null ? "history_link" : "account")
+                        .putString("credential_fingerprint", fingerprint(link.canonicalSecret())).apply();
                 String message = batch.sourceGap
                         ? "Refresh complete. Some older game records are no longer available; import an older backup to fill any gaps."
                         : "History is up to date with the records currently available from the game.";
@@ -238,6 +294,7 @@ public final class WishRepository {
     public void disconnect() {
         synchronized (MUTATION_LOCK) {
             vault.clear();
+            settings.edit().remove("credential_source").remove("credential_fingerprint").remove("last_attempt").apply();
             status("disconnected", "Connection removed. Your saved wish history is still on this device.");
         }
     }
@@ -255,6 +312,7 @@ public final class WishRepository {
                 if (!MessageDigest.isEqual(actual.toString().getBytes(StandardCharsets.US_ASCII),
                         expectedSha256.getBytes(StandardCharsets.US_ASCII))) return false;
                 vault.clear();
+                settings.edit().remove("credential_source").remove("credential_fingerprint").remove("last_attempt").apply();
                 status("disconnected", "Account connection removed. Your saved wishes are still on this device.");
                 return true;
             } catch (Exception unavailable) {

@@ -1,14 +1,16 @@
 # Wishkeep privacy notes
 
-Version 1.3.0 · 6 December 2026
+Version 1.3.1 · 7 December 2026
 
 Wishkeep keeps its wish archive and planning data on the Android device. It has no Wishkeep service account, advertising, analytics backend, or automatic cloud archive backup. Optional HoYoLAB linking reads the owner’s supported account data directly from the service. Optional Ask AI sends a request to a separately configured private HTTPS relay only when the player sends a question.
 
 ## Official sign-in and the account session
 
-**Sync → Connect HoYoLAB** opens HoYoLAB’s own HTTPS page in a dedicated WebView. The player enters account information and completes verification on that official page. Wishkeep has no custom game-password form, does not read password fields, and exposes **no native JavaScript bridge to the remote sign-in pages**. This is first-party web sign-in followed by native session use; it is not OAuth or an official third-party authorization grant.
+**Sync → Connect account for automatic import** opens the official Genshin HTTPS page at `https://genshin.hoyoverse.com/en/gift` in a dedicated WebView. **Connect HoYoLAB** remains available for account readings. The player enters account information and completes verification on the visible official page. No redemption code is needed or submitted by Wishkeep. Wishkeep has no custom game-password form, does not read password fields, and exposes **no native JavaScript bridge to the remote sign-in pages**. This is first-party web sign-in followed by native session use; it is not OAuth or an official third-party authorization grant.
 
-After the player taps **Connect signed-in account**, native code reads only the allowlisted session cookies from this app’s WebView cookie jar. It checks identity consistency and verifies the game roles returned by the session before replacing the linked account. It does not inspect another app’s private directory or the system browser’s cookies. The optional HoYoverse account page must use the same account. Full wish access requires additional cookies; a basic account session does not guarantee it. [Connection scope](docs/ACCOUNT_SYNC.md)
+After the player taps **Connect signed-in account**, native code reads only the allowlisted session cookies from this app’s WebView cookie jar. It checks identity consistency and verifies the game roles returned by the session before replacing the linked account. It does not inspect another app’s private directory or the system browser’s cookies. The Genshin, HoYoLAB and optional HoYoverse account routes must use the same account. Account-generated wish authorization requires valid `cookie_token_v2`, `account_id_v2`, and `account_mid_v2` cookies; a basic account session or visit to one of these pages does not guarantee them. [Connection scope](docs/ACCOUNT_SYNC.md)
+
+With **Automatic wish import** enabled, supported authorization can start the first import and later due foreground/background checks. Wishkeep reuses a valid saved history credential and may request a replacement when it expires and the linked session supports renewal. Requests go directly to the listed official service endpoints; there is no Wishkeep cloud importer. Wish work has its own requested 15-minute periodic eligibility and does not require successful Notes access. Android controls execution. A paused preference remains paused across account refresh, reconnecting, app reopening and background opportunities; sign-in and later verification are never performed unattended by Wishkeep.
 
 The verified session and the main normalized account snapshot are stored together with **AES-256-GCM encryption using an Android Keystore key**. The encrypted record includes the selected role, returned roles, cached notes, owned characters, calculator roster, timestamps, source statuses, and hashes used to identify account-owned wish connections. Credentials must be available in native app memory during authenticated requests. Hardware-backed key protection depends on the phone. [Android Keystore](https://developer.android.com/privacy-and-security/keystore)
 
@@ -46,7 +48,7 @@ Native account and wish requests use fixed HTTPS endpoints, bounded responses, a
 
 HoYoLAB/HoYoverse receive the credentials relevant to those requests, selected game-role parameters, and ordinary network information such as the IP address. A calculator request also contains the owned character or equipped weapon/talent being planned and the selected target. It calculates costs; it does not perform the upgrade.
 
-The visible sign-in pages start at `https://www.hoyolab.com/home` or the optional `https://account.hoyoverse.com/` and load their official authentication, CDN, and verification resources. Wishkeep does not add an analytics service to the bundled application interface, but does not control the official websites’ own data practices.
+The visible sign-in pages start at `https://genshin.hoyoverse.com/en/gift`, `https://www.hoyolab.com/home`, or the optional `https://account.hoyoverse.com/` and load their official authentication, CDN, and verification resources. The Genshin page is used for visible sign-in; Wishkeep does not call a redemption operation. Wishkeep does not add an analytics service to the bundled application interface, but does not control the official websites’ own data practices.
 
 The journal interface, character pictures, weapon pictures, and recipe catalog are bundled locally. Opening an external guide, official tool, or AI citation uses that destination’s own policies. Paimon.moe, Ascent, and other linked projects are independently operated. [Sources and artwork attribution](docs/SOURCES.md)
 
@@ -80,11 +82,12 @@ Internet access supports official sign-in, account/history reads, and explicit A
 
 | Control | Effect |
 | --- | --- |
-| Auto-refresh HoYoLAB readings | Toggles scheduled account readings. The history refresh setting below is separate. |
-| History automatic refresh | Controls scheduled saved-history checks; manual refresh remains available. |
+| Auto-refresh HoYoLAB readings | Toggles scheduled account readings. It does not control authorized wish imports or override their paused preference. |
+| Automatic wish import | Controls automatic initial, due foreground and background wish checks for supported account sessions and saved history links. Turning it off can cancel ongoing automatic work; turning it on deliberately resumes eligible checks. |
+| Check for new wishes | Requests one explicit wish-only refresh when authorized, subject to a short cooldown. It does not enable a paused automatic preference. |
 | Disconnect account | Removes the native account record and cached snapshot, cancels account work, clears its resin reading, and removes a matching account-owned wish credential. Saved wishes remain. |
-| Disconnect history | Removes that history credential, pauses automatic wish refresh, and retains the archive and linked-account identity. An explicit manual account refresh can generate usable authorization again. |
-| Erase wish history | Removes the archive and history credential after confirmation and pauses automatic wish refresh. The linked HoYoLAB identity remains; explicit manual account refresh can import available wishes again. Other feature settings remain. |
+| Disconnect history | Removes that history credential, pauses automatic wish import, and retains the archive and linked-account identity. A deliberately requested wish check can generate usable authorization when supported; reconnecting alone does not resume a paused preference. |
+| Erase wish history | Removes the archive and history credential after confirmation and pauses automatic wish import. The linked HoYoLAB identity remains; only a deliberately requested import/check or resuming the preference can retrieve available wishes again when authorized. Other feature settings remain. |
 | AI: Clear chat / Disconnect | Clears conversation or removes relay credentials respectively; neither erases wishes or account data. |
 | Reminders / Saved plans / Wallet | Disable alerts, remove material selections, replace/delete plans, or change explicit manual balances. |
 

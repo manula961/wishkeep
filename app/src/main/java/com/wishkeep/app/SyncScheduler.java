@@ -21,15 +21,18 @@ public final class SyncScheduler {
         JobScheduler scheduler = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (scheduler == null) return;
         try {
-            if (!repository.autoSyncEnabled() || !repository.hasToken() || "expired".equals(repository.connectionStatus())) {
+            boolean reusable = repository.hasToken() && !"expired".equals(repository.connectionStatus());
+            boolean renewable = AccountController.get(context).canRenewWishHistory();
+            if (!repository.autoSyncEnabled() || !(reusable || renewable)) {
                 scheduler.cancel(JOB_ID);
                 return;
             }
             // Do not reschedule an unchanged job: doing so moves its next run repeatedly.
-            if (scheduler.getPendingJob(JOB_ID) != null) return;
+            JobInfo existing = scheduler.getPendingJob(JOB_ID);
+            if (existing != null && existing.getIntervalMillis() == 15 * 60_000L && existing.getFlexMillis() == 5 * 60_000L) return;
             JobInfo job = new JobInfo.Builder(JOB_ID, new ComponentName(context, SyncJobService.class))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPeriodic(60 * 60_000L, 15 * 60_000L)
+                .setPeriodic(15 * 60_000L, 5 * 60_000L)
                 .setPersisted(true)
                 .setBackoffCriteria(60_000L, JobInfo.BACKOFF_POLICY_EXPONENTIAL)
                 .build();
@@ -47,7 +50,7 @@ public final class SyncScheduler {
         Notification notice = new Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle("Reconnect your wish history")
-            .setContentText("Your history link expired. Your saved wishes are still here.")
+            .setContentText("Open Wishkeep to renew wish access. Your saved wishes are still here.")
             .setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true).build();
         notifications.notify(JOB_ID, notice);
     }

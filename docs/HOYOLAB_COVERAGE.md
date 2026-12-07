@@ -1,12 +1,12 @@
-# HoYoLAB coverage in Wishkeep 1.3.0
+# HoYoLAB coverage in Wishkeep 1.3.1
 
 Reviewed **6 December 2026** against the official [HoYoLAB tool overview](https://www.hoyolab.com/article/1680746), [Genshin toolbox](https://www.hoyolab.com/home/genshi), [calendar widget description](https://www.hoyolab.com/article/30023599), and [publisher's Android listing](https://play.google.com/store/apps/details?id=com.mihoyo.hoyolab).
 
-Wishkeep 1.3.0 expands the Genshin companion rather than claiming to recreate HoYoLAB's entire service. The distinction below is part of the shipped product: **native** means implemented inside Wishkeep; **official access** means a labeled button opens HoYoverse's service; **not implemented** means the capability is absent. Opening a page does not establish that an account is signed in or that a reward was claimed.
+Wishkeep 1.3.1 includes the Genshin companion and independent automatic wish imports. The distinction below is part of the shipped product: **native** means implemented inside Wishkeep; **official access** means a labeled button opens HoYoverse's service; **not implemented** means the capability is absent. Opening a page does not establish that an account is signed in or that a reward was claimed.
 
 ## Capability matrix
 
-| HoYoLAB capability or related workflow | Wishkeep 1.3.0 | Exact boundary |
+| HoYoLAB capability or related workflow | Wishkeep 1.3.1 | Exact boundary |
 | --- | --- | --- |
 | Official account sign-in and Global game-role selection | Native connection flow using visible first-party pages | Not OAuth or official third-party approval; live sign-in remains to be tested on a phone |
 | Original Resin and recovery time | Native account reading, estimate, threshold notifications and widget | Spending/refills become visible after a successful reading; background delivery is controlled by Android |
@@ -45,7 +45,7 @@ Wishkeep 1.3.0 expands the Genshin companion rather than claiming to recreate Ho
 | Campaigns, creator programs, frames and platform rewards | Official events/community access | HoYoverse operates eligibility, participation, balances and reward distribution |
 | Honkai: Star Rail, Zenless Zone Zero and other HoYoLAB games | Not implemented natively | This release targets Genshin Impact Global |
 | Exact current Primogems/Fates, every bag stack, all quests | Not available through this implementation | Manual wallet and limited returned notes remain explicitly labeled |
-| Wish archive and pity journal | Native archive, imports, exports and conditional automatic account authorization | Session capability, published-history limits and incomplete archives remain visible |
+| Wish archive and pity journal | Native automatic initial/due imports, independent background scheduling, supported temporary-key renewal, archive, pity and exports | Visible official sign-in must provide supported wish access; no guarantee of unattended login, exact background timing or complete old history; saved-link fallback remains available |
 | Optional mini AI assistant | Existing private relay, explicit context controls; new team-question preparation | Requires configured relay/model; can be wrong; preparing a question does not send it |
 
 ## Improvements implemented for the Wishkeep workflow
@@ -59,12 +59,15 @@ The intended benefit is a connected personal workflow, not an unsupported claim 
 5. Keep teams, route/guide notes, tasks and dates offline in a separate encrypted workspace. Export/import that workspace through Android's document picker.
 6. Add a status widget and hand selected dates to an installed calendar app to choose its reminder behavior.
 7. Prepare a team question for review in Ask AI. Nothing is sent automatically, and notes, UID, credentials and account records are not silently attached.
+8. Connect wish access from the first card in Sync. With automatic import enabled and a supported session, available wishes import without repeated URL copying. Review the source, last successful import and earliest next eligibility; pause ongoing or future automatic imports with its own switch.
 
 No usability study, performance benchmark against HoYoLAB, or successful live-account/device test has been performed for this release. See [verification](VERIFICATION.md) for the actual checks.
 
 ## Data and refresh contract
 
-`AccountController` adds 11 named sources: `overview`, `abyss`, `abyssPrevious`, `theater`, `onslaught`, `tcg`, `diary`, `calendar`, `news`, `webEvents`, and `checkIn`. Each has a status, busy flag, last successful timestamp, safe message and normalized data. The automatic scheduler checks each source's own hourly refresh eligibility; the selected source can also be refreshed explicitly with a cooldown. Existing notes/history schedules remain separate.
+`AccountController` adds 11 named sources: `overview`, `abyss`, `abyssPrevious`, `theater`, `onslaught`, `tcg`, `diary`, `calendar`, `news`, `webEvents`, and `checkIn`. Each has a status, busy flag, last successful timestamp, safe message and normalized data. The automatic scheduler checks each source's own hourly refresh eligibility; the selected source can also be refreshed explicitly with a cooldown.
+
+Wish import is independent of Notes and the companion sources. Its first supported authorization, due foreground checks and separate requested **15-minute** background opportunities all honor **Automatic wish import**. Disabling account-reading refresh or lacking Notes permission does not block valid wish access. A check reuses an existing valid history credential and can replace an expired key through a supported linked session. The wish card distinguishes missing authorization, pause, wait, import, success and failure. Its next time is earliest eligibility, subject to Android battery/network scheduling. Reconnecting, account refresh and app opening do not silently resume a paused wish preference. [Wish state contract](ACCOUNT_SYNC.md#wish-state-and-bridge-contract)
 
 The request destinations are fixed in native code. JavaScript can choose a source and a diary month but cannot supply a UID, arbitrary endpoint, cookie header or account mutation. Diary responses must match the selected UID, server and requested month. Role change and disconnect clear all Chronicle sources. An expired or unavailable source preserves its previous data with the original timestamp and a visible error/status.
 
@@ -83,3 +86,5 @@ Demo has its own temporary workspace. Personal saved data, errors, selected acco
 ## Official destinations included
 
 The app includes verified HTTPS destinations for [check-in](https://act.hoyolab.com/ys/event/signin-sea-v3/index.html?act_id=e202102251931481&lang=en-us), [redemption](https://genshin.hoyoverse.com/en/gift), [Teyvat map](https://act.hoyolab.com/ys/app/interactive-map/index.html?lang=en-us), [HoYoWiki](https://wiki.hoyolab.com/pc/genshin/home), [Battle Chronicle](https://act.hoyolab.com/app/community-game-records-sea/index.html), [calculator](https://act.hoyolab.com/ys/event/calculator-sea/index.html), [lineups](https://act.hoyolab.com/ys/event/bbs-lineup-ys-sea/index.html), [Card Plaza](https://act.hoyolab.com/ys/event/bbs-lineup-qskp/index.html), [HoYoSketch](https://act.hoyolab.com/ys/event/hoyosketch/), [official news](https://genshin.hoyoverse.com/en/news), [events](https://www.hoyolab.com/home/events-on), and [community](https://www.hoyolab.com/home/genshi). Separate sign-in may be required in the system browser. No guessed standalone Diary URL is included.
+
+The dedicated wish connection also opens the visible official `https://genshin.hoyoverse.com/en/gift` page in the sign-in screen. This route is used to request the account's supported session; no code redemption is required or performed by Wishkeep. It does not guarantee that every account or sign-in method supplies the additional wish cookies. The player completes login and verification on the official page. [Connection guide](CONNECTING.md)

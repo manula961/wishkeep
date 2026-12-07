@@ -169,7 +169,7 @@ final class AccountClient {
                 try (OutputStream output = connection.getOutputStream()) { output.write(encoded); }
             }
             check(); int code = connection.getResponseCode();
-            if (code == 401 || code == 403) throw new AccountProtocol.Problem("blocked", "HoYoLAB rejected this request. Reopen the official page to check your sign-in and verification requirements.");
+            if (code == 401 || code == 403) throw new AccountProtocol.Problem(wishOnly && code == 401 ? "expired" : "blocked", "HoYoLAB rejected this request. Reopen the official page to check your sign-in and verification requirements.");
             if (code == 429) throw new AccountProtocol.Problem("blocked", "HoYoLAB is limiting requests. Wait before refreshing again.");
             if (code >= 300 && code < 400) throw new AccountProtocol.Problem("error", "HoYoLAB redirected this request. Update Wishkeep before reconnecting.");
             if (code != 200) throw new AccountProtocol.Problem("error", "HoYoLAB is unavailable. Try refreshing later.");
@@ -183,7 +183,15 @@ final class AccountClient {
                 }
             }
             check();
-            try { return AccountProtocol.response(new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8))); }
+            try {
+                JSONObject envelope = new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8));
+                if (wishOnly) {
+                    long responseCode = AccountProtocol.number(envelope.get("retcode"), -1000000, 1000000);
+                    if (responseCode == 10035 || responseCode == 5003 || responseCode == 10041 || responseCode == 1034)
+                        throw new AccountProtocol.Problem("expired", "HoYoverse requires verification before wish access can be renewed. Finish the official sign-in to continue.");
+                }
+                return AccountProtocol.response(envelope);
+            }
             catch (AccountProtocol.Problem problem) {
                 if (!authenticated && "expired".equals(problem.status))
                     throw new AccountProtocol.Problem("unavailable", "This public feed requires additional access. Open its official page to continue.");

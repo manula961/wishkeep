@@ -1,4 +1,4 @@
-# Automatic account data in Wishkeep 1.3.0
+# Automatic account data in Wishkeep 1.3.1
 
 Wishkeep’s account connection reads the owner’s **Genshin Impact Global** data through the same service families used by HoYoLAB’s tools. After a successful connection, supported readings and current levels update without repeated manual entry. The app also calculates shortages for the upgrade the player selects.
 
@@ -6,12 +6,14 @@ Wishkeep’s account connection reads the owner’s **Genshin Impact Global** da
 
 ## Connect through the official page
 
-1. In **Sync**, tap **Connect HoYoLAB**.
-2. Sign in at the visible `https://www.hoyolab.com/home` page. Complete any password, verification, or CAPTCHA step directly on that first-party page.
+1. In **Sync**, tap **Connect account for automatic import** in the Automatic Wish History card.
+2. Sign in on the visible official Genshin page at `https://genshin.hoyoverse.com/en/gift`. Complete any password, verification, or CAPTCHA step directly on that first-party page. No code redemption is needed or performed by Wishkeep. The screen also provides **HoYoLAB** and **HoYoverse account** routes for the same account.
 3. Tap **Connect signed-in account**. Native code reads only allowlisted session fields from this app’s WebView, checks identity consistency, and requests the session’s linked game roles.
 4. Select the Global role if several are available. A saved wish UID must match. Ownership is rechecked when a pending role is selected.
-5. Inspect the separate notes, character, calculator, and wish results. An account may have only some capabilities.
-6. If wish authorization is missing, the optional **HoYoverse account** button opens `https://account.hoyoverse.com/`. Sign in with the same account, then connect again. This may provide the stronger session but cannot be promised. Use the [history-link fallback](CONNECTING.md#history-link-fallback) if needed.
+5. With **Automatic wish import** enabled, supported authorization starts the first import without a separate import command. A previously paused preference remains paused; choose **Resume automatic import** when ready. Inspect the wish card and the separate Notes, character, and calculator results. An account may have only some capabilities.
+6. If wish authorization is missing, use **Authorize wish access** and the **Genshin sign-in for automatic wishes** or **HoYoverse account** route with the same account, then connect again. Neither route is guaranteed to supply the stronger session for every account. Use the [history-link fallback](CONNECTING.md#history-link-fallback) if needed.
+
+**Connect HoYoLAB** remains available in the game-account section for account readings and starts at `https://www.hoyolab.com/home`. Successful Notes access is not a prerequisite for wish import, and successful Notes access does not itself establish wish access.
 
 This is an **on-device first-party web sign-in**, not OAuth, a published third-party consent grant, or access granted by this chat. The official page has no Wishkeep JavaScript bridge. No custom password form, external-browser cookie reader, game-private-directory access, TLS interception, root, or CAPTCHA bypass is implemented. Cookie cleanup and its process-kill limitation are described in [Privacy](../PRIVACY.md).
 
@@ -34,7 +36,7 @@ HoYoLAB settings may need to permit the relevant owner-data access. Wishkeep sho
 | Equipped artifacts | Retains returned artifact identifiers, names, rarity, raw 0–20 level, slot, and set summary | No account artifact-shortage planner, full stat optimizer, or inventory of unequipped artifacts; main/substat detail is not imported into this app’s normalized view |
 | Ordinary invested talent levels | On selecting a character in Talent planning, requests calculator detail and uses returned group IDs and base levels | Only named, identifiable, upgradeable max-level-10 groups appear; one talent per account check; no guessed names or universal constellation subtraction |
 | Upgrade material shortages | Requests the selected supported character/weapon/talent plan and shows required and still-needed quantities only when account material data is confirmed | Results are per plan, not every bag stack; missing capability or quantities fail visibly rather than becoming zero |
-| Wishes and derived pity | Generates temporary wish authorization when the stronger cookie session is valid, then imports game-published records | Basic notes access alone is insufficient; history URLs remain a fallback; retained-history gaps/publication delays still apply |
+| Wishes and derived pity | Imports automatically after supported authorization when enabled; reuses valid saved access and renews an expired key through an adequate linked session; checks independently of Notes | Basic Notes access alone is insufficient; a history URL is the secondary fallback; retained-history gaps, publication delays, and Android scheduling still apply |
 | Farming dates and server reset | Uses the verified account server with the bundled material calendar | Weekday rules come from the catalog; the player still chooses goals/materials to be reminded about |
 | Current Primogems and Fates | Unavailable | Explicit manual wallet only; monthly earnings or wish records are not treated as a spendable balance |
 | Complete exact inventory or all unequipped gear | Unavailable | No claim of a complete bag export, universal material counter, or equipment scan |
@@ -59,7 +61,9 @@ Diary requests validate the response UID, region and month. The calendar endpoin
 
 The maintained client documents requesting a wish authkey from valid **`cookie_token_v2`, `account_id_v2`, and `account_mid_v2`** cookies. Wishkeep implements that fixed request for the verified role. Basic `ltoken`/`ltoken_v2` access may provide notes or roster data without the stronger trio. [Authentication documentation](https://seria.is-a.dev/genshin.py/authentication/) · [Wish client reference](https://seria.is-a.dev/genshin.py/reference/clients/gacha/)
 
-The app cannot guarantee that a given official sign-in flow issues all those cookies, that the service accepts them indefinitely, or that the account requires no later verification. It can request fresh wish authorization while an adequate session remains valid. It cannot authenticate from UID alone or reconstruct old records no longer returned by the service.
+The app cannot guarantee that the Genshin gift page, HoYoverse account page, or another supported official sign-in flow issues all those cookies, that the service accepts them indefinitely, or that the account requires no later verification. The gift-page route is used for visible sign-in; Wishkeep does not submit a redemption code. An adequate session can request fresh wish authorization while it remains valid. A UID alone cannot authenticate an account, and old records no longer returned by the service cannot be reconstructed.
+
+The first authorized import is automatic when its preference is enabled. Subsequent checks reuse the saved history credential before requesting another one. An expired history key is regenerated only when the linked session supports that request; otherwise the card asks for official sign-in or a replacement fallback link. A basic or unavailable Notes session does not block a valid saved history credential. There is no unattended password entry, CAPTCHA bypass, or guaranteed permanent session.
 
 The generated authorization stays native and is saved in the encrypted history vault. Before records change the archive, the authenticated role, stored UID, and returned record UID are checked. A generated history request explicitly authorized for the verified game role can bind an empty archive without inventing records. A manually pasted history link must prove its own returned UID; when it returns no UID, it cannot borrow the HoYoLAB identity to verify an existing or linked account. Disconnecting the linked account removes a matching account-owned history credential while retaining saved wishes.
 
@@ -83,11 +87,29 @@ Character/equipped-weapon account checks support ordinary levels through 90. Nam
 
 Each source has a status, last successful timestamp, and fixed user-facing message. Failed refreshes retain previous data with its original successful timestamp. A top-level recent check does not make an older character/notes source fresh. A cached snapshot can be read offline, but cannot reveal changes after its reading.
 
-The account job requests a roughly **15-minute** opportunity and normally refreshes deep roster/wish data about hourly. Opening the app can request a due reading. Explicit refresh is throttled to avoid rapid repeat requests. Character detail and selected-plan requests occur when the user selects the relevant upgrade, rather than fetching every detail continuously.
+Account readings request a roughly **15-minute** opportunity and normally refresh deep roster data about hourly. Wish imports have an independent lifecycle: supported connection can start the first import, app opening requests a due wish check, and a separate job requests **15-minute** periodic opportunities. The same wish preference controls account-generated and saved-link imports. A denied, disabled, or failed Notes source does not prevent authorized wish work. Character detail and selected-plan requests occur when the user selects the relevant upgrade.
 
-Version 1.3.0 treats saved cooldown/cache timestamps that lie in the future after a device-clock correction as expired, allowing a fresh check. Existing data timestamps remain visible; a clock correction does not make an old reading current.
+Saved cooldown/cache timestamps that lie in the future after a device-clock correction are treated as expired, allowing a fresh check. Existing data timestamps remain visible; a clock correction does not make an old reading current.
 
-The separate saved-history scheduler has its own hourly schedule and switch. Turning account auto-refresh off stops its scheduled reads, not an independently enabled history schedule. Turning history auto-refresh off prevents scheduled wish work, including account-driven background wish retrieval; explicit refresh remains available. **Disconnect history** and **Erase wish history** also pause that automatic wish switch without disconnecting HoYoLAB or clearing its UID binding. An explicit manual account refresh can still retrieve supported wishes. Disconnect both routes if no further authenticated requests are wanted.
+**Automatic wish import** controls initial, foreground-due, and background automatic wish work. Turning **Auto-refresh HoYoLAB readings** off stops scheduled account readings while an enabled wish schedule continues. **Disconnect history** and **Erase wish history** also pause automatic wish import without disconnecting HoYoLAB or clearing its UID binding. Account refresh, reconnecting, app reopening, and background jobs do not override an explicit pause. **Resume automatic import** enables it deliberately. **Check for new wishes** performs an explicit wish-only refresh when authorized, subject to a short cooldown, and does not turn automatic import back on. Disable both switches to stop both scheduled routes.
+
+The Automatic Wish History card distinguishes **waiting**, **importing**, **ready**, **paused**, **authorization required**, and **error**. Its last successful import is retained when a later check fails. An eligibility timestamp means a check can be attempted from that time; it is not an Android appointment or a promise that new wishes will be available.
+
+### Wish state and bridge contract
+
+`AccountController` publishes `wishImport` separately from Notes status. The interface consumes only safe metadata:
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `paused`, `waiting`, `importing`, `ready`, `sign_in_required`, or `error` |
+| `message` | Native progress or recovery guidance, rendered as text |
+| `source` | Verified credential provenance: `account`, `history_link`, or `none` |
+| `automatic` | The existing history automatic-import preference |
+| `canRenew` / `needsSignIn` | Whether the linked session can request wish authorization / whether player sign-in is required |
+| `lastSync` / `nextCheckAt` | Last successful import / earliest next eligibility, in epoch milliseconds; zero when unavailable |
+| `busy` | A wish import is running; other import controls are locked while an enabled automatic preference can still be switched off to cancel; no invented percentages |
+
+`connectWishAccount()` opens the official wish-access sign-in route. `refreshWishHistory()` and the compatible `sync()` entry point request an explicit wish-only refresh. `setAutoSync(boolean)` remains the single automatic-wish preference. Native scheduling starts eligible work; rendering state in JavaScript does not trigger network work or expose cookies/history credentials. [Native eligibility policy](../app/src/main/java/com/wishkeep/app/WishAutoImportPolicy.java) · [Account controller](../app/src/main/java/com/wishkeep/app/AccountController.java) · [Android bridge](../app/src/main/java/com/wishkeep/app/MainActivity.java)
 
 Android controls actual job timing. Offline periods, Doze/manufacturer restrictions, force-stop, app termination, service rate limits, permission errors, and session expiry affect delivery. HoYoLAB may itself return delayed readings. No fixed polling interval is a guarantee of exact freshness or an instant notification. [Android JobInfo](https://developer.android.com/reference/android/app/job/JobInfo.Builder) · [Android alarm behavior](https://developer.android.com/develop/background-work/services/alarms)
 

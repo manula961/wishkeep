@@ -38,7 +38,6 @@ public final class SyncCoordinator {
     private volatile String state = "{}";
     private volatile String progress = "";
     private volatile Task active;
-    private volatile long lastAttempt;
     private AccountController.Observer awaitingAccount;
 
     public static synchronized SyncCoordinator get(Context context) {
@@ -53,6 +52,7 @@ public final class SyncCoordinator {
     public String state() {
         try {
             JSONObject result = new JSONObject(state);
+            result.put("autoSync", repository.autoSyncEnabled());
             result.put("busy", active != null);
             result.put("progress", progress);
             return result.toString();
@@ -110,13 +110,7 @@ public final class SyncCoordinator {
                     if (active == task) { active = null; progress = ""; }
                 }
                 SyncScheduler.update(context, repository);
-                try {
-                    JSONObject snapshot = new JSONObject(state);
-                    if ("expired".equals(snapshot.optString("connectionStatus"))) {
-                        SyncScheduler.notifyExpired(context);
-                        if (background) retry = false;
-                    }
-                } catch (Exception ignored) { }
+                // The wish controller decides whether an expired link can be renewed before notifying.
                 publish();
                 final boolean shouldRetry = retry;
                 if (completion != null) main.post(() -> completion.done(shouldRetry));
@@ -125,8 +119,8 @@ public final class SyncCoordinator {
         return task;
     }
     public Task sync(String replacementUrl, boolean background, Completion completion) {
-        lastAttempt = System.currentTimeMillis();
         return run("Connecting to wish history…", background, repo -> {
+            if (background && !repo.autoSyncEnabled()) return;
             repo.sync(replacementUrl, message -> {
                 progress = message;
                 publish();
@@ -134,7 +128,6 @@ public final class SyncCoordinator {
         }, completion);
     }
     public Task syncForAccount(String replacementUrl, String expectedUid, boolean background, Completion completion) {
-        lastAttempt = System.currentTimeMillis();
         return run("Refreshing account wish history…", background, repo -> {
             if (background && !repo.autoSyncEnabled()) return;
             repo.syncForAccount(replacementUrl, expectedUid, message -> {
@@ -145,16 +138,11 @@ public final class SyncCoordinator {
     }
     public void foregroundRefresh() {
         if (!AccountController.get(context).isReadyForHistory()) { awaitAccountForRefresh(); return; }
-        long now = System.currentTimeMillis();
-        if (active != null || !AccountProtocol.intervalElapsed(now, lastAttempt, 15 * 60_000L)) return;
-        try {
-            JSONObject data = new JSONObject(state);
-            if (data.optBoolean("autoSync", true) && data.optBoolean("hasConnection")
-                && !"expired".equals(data.optString("connectionStatus"))
-                && AccountProtocol.intervalElapsed(now, data.optLong("lastSync"), 15 * 60_000L)) {
-                sync(null, true, null);
-            }
-        } catch (Exception ignored) { }
+        AccountController.get(context).refreshWishHistory(false, false, null);
+    }
+    /** Reflect a pause immediately, even while the worker is waiting for a network request to cancel. */
+    public void refreshPreferences() {
+        publish();
     }
     private synchronized void awaitAccountForRefresh() {
         if (awaitingAccount != null) return;

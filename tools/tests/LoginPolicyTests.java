@@ -34,6 +34,19 @@ public final class LoginPolicyTests {
         reject("ltuid_v2=not-a-number; ltoken_v2=TEST_SECRET", null);
         reject("ltuid_v2=111; ltoken_v2=TEST SECRET", null);
         reject("ltuid_v2=111; ltoken_v2=\"TEST_SECRET\"", null);
+        check(LoginPolicy.allowedMainFrame("https://genshin.hoyoverse.com/en/gift"), "Exact official Genshin sign-in origin allowed");
+        check(!LoginPolicy.allowedMainFrame("https://genshin.hoyoverse.com.evil.example/en/gift"), "Lookalike Genshin origin rejected");
+        check(!LoginPolicy.allowedMainFrame("https://user@genshin.hoyoverse.com/en/gift"), "Genshin user-info origin rejected");
+        check(LoginPolicy.mergeCookies(null, null, trio).contains("cookie_token_v2=TEST_COOKIE"), "Genshin-only coherent wish session retained");
+        check(LoginPolicy.mergeCookies(null, null, basic + "; " + trio).contains("ltoken_v2=TEST_SECRET"), "Genshin-only session retains its basic companion access alongside wish access");
+        check(LoginPolicy.mergeCookies(basic, null, trio).contains("ltoken_v2=TEST_SECRET"), "Adding Genshin wish access keeps basic same-account access");
+        check(LoginPolicy.mergeCookies(basic, null, trio).contains("cookie_token_v2=TEST_COOKIE"), "Genshin same-account wish access is collected without a history URL");
+        check(LoginPolicy.mergeCookies(basic, trio, trio.replace("TEST_COOKIE", "NEW_TEST_COOKIE")).contains("cookie_token_v2=NEW_TEST_COOKIE"), "Latest matching visible Genshin credential replaces older same-account wish token");
+        check(LoginPolicy.mergeCookies(null, null, "_ga=tracking; login_ticket=IGNORE").isEmpty(), "Third-origin unrelated cookies are not stored");
+        for (String bad : new String[]{trio.replace("=111", "=222"), trio.replace("=mid", "=OTHER"), trio + "; ltuid_v2=222", trio + "; cookie_token_v2=OTHER_SECRET"}) {
+            try { LoginPolicy.mergeCookies(basic, null, bad); throw new AssertionError("Mixed third-origin session accepted"); }
+            catch (IllegalArgumentException expected) { check(!expected.getMessage().contains("TEST_COOKIE") && !expected.getMessage().contains("TEST_SECRET"), "Third-origin conflict uses safe error"); }
+        }
         System.out.println("PASS: " + passed + " login policy assertions. Synthetic origins and session values only.");
     }
 }

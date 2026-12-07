@@ -1,6 +1,6 @@
-# Running the Wishkeep 1.3.0 checks
+# Running the Wishkeep 1.3.1 checks
 
-These instructions cover host regressions, seven browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local results and their limits are in [VERIFICATION.md](VERIFICATION.md).
+These instructions cover host regressions, eight browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local results and their limits are in [VERIFICATION.md](VERIFICATION.md).
 
 ## History/backend regressions
 
@@ -14,7 +14,7 @@ The runner downloads a checksum-pinned desktop `org.json` JAR into a temporary d
 
 The core runner has **77 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
 
-## Calculator, companion, reminders, and the ten protocol suites
+## Calculator, companion, reminders, and the eleven protocol suites
 
 ```sh
 npm run test:logic
@@ -24,7 +24,7 @@ python3 tools/run_protocol_tests.py --sdk /path/to/android-sdk
 
 Calculator/wallet logic uses Node.js without Android runtime dependencies. Reminder tests use fixed clocks for server calendars, 04:00 resets, Sunday availability, resin intervals, clock changes, delayed alarms, replacement readings, and duplicate suppression.
 
-The protocol runner compiles ten suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.0 assertion inventory is:
+The protocol runner compiles eleven suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.1 assertion inventory is:
 
 | Suite | Assertions | Scope |
 | --- | ---: | --- |
@@ -36,11 +36,12 @@ The protocol runner compiles ten suites against the same checksum-pinned desktop
 | Chronicle sources | 107 | Exploration/endgame/diary/calendar/news/check-in shapes, unknown values, identity/month validation, retained failures, bounded UTF-8 and optional-source status isolation |
 | Companion workspace and widget | 111 | Schema/size/nesting/Unicode validation, safe URLs, revision conflicts, backup round trips, calendar bounds, resin provenance and widget privacy |
 | Account resin | 60 | Partial eight-minute intervals, cap and over-cap counts, rollback, invalid/missing recovery data, overflow boundaries, and alert acknowledgment across refreshed readings |
-| Login policy | 38 | Exact HTTPS main-frame boundaries and coherent allowlisted cookie selection, including alternate valid identity fields and invalid/mixed sessions |
+| Login policy | 51 | Exact HTTPS main-frame boundaries and coherent allowlisted cookie selection, including alternate valid identity fields and invalid/mixed sessions |
 | Wish identity | 28 | Authenticated/stored/returned UID agreement; generated role-authorized empty history; pasted links must prove their own returned UID |
-| **Total** | **548** | Pure protocol and deterministic fixture assertions |
+| Automatic wish policy | 49 | Independent eligibility, saved-credential reuse, conditional renewal, pause/manual semantics, request cooldowns, rejection, clock changes, metadata errors and public-state privacy |
+| **Total** | **610** | Pure protocol and deterministic fixture assertions |
 
-The combined counted inventory is **868 assertions**: core 77, planner 67, reminders 88, protocol 548 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
+The combined counted inventory is **930 assertions**: core 77, planner 67, reminders 88, protocol 610 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 These suites do not execute an official sign-in, real network account request, Android CookieManager, SQLite archive transaction, SharedPreferences persistence, hardware Keystore, AlarmManager, or JobScheduler. Pure UID rules do not replace a real test of account binding during cold start or concurrent operations. The installed phone diagnostics exercise separate temporary Android resources; they do not inspect the player’s credentials.
 
@@ -52,7 +53,7 @@ npm run test:relay
 
 The **15** dependency-free mock-provider groups cover app authorization, model/tool flow, opt-in context, source links, quotas and daily reset, concurrency, malformed responses, bounded source normalization, cancellation, and timeouts. They make no live model call and need no provider key. A deployed relay and configured model require separate end-to-end verification.
 
-## All seven browser suites
+## All eight browser suites
 
 With Node.js installed:
 
@@ -62,7 +63,7 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run test:ui
 ```
 
-The lockfile pins Playwright Core 1.57.0. `test:ui` runs all seven suites:
+The lockfile pins Playwright Core 1.57.0. `test:ui` runs all eight suites:
 
 | Suite | Runner | Checks |
 | --- | --- | ---: |
@@ -73,7 +74,8 @@ The lockfile pins Playwright Core 1.57.0. `test:ui` runs all seven suites:
 | Account interface | `tools/test_account_ui.cjs` | 17 |
 | Privacy, clock and accessibility regressions | `tools/test_privacy_timing.cjs` | 5 |
 | Companion toolbox | `tools/test_companion_ui.cjs` | 10 |
-| **Total** | **Seven suites** | **78** |
+| Automatic wish import | `tools/test_auto_wish_ui.cjs` | 7 |
+| **Total** | **Eight suites** | **85** |
 
 Run only account or diagnostic UI checks when resolving a specific regression:
 
@@ -88,6 +90,8 @@ Set `WISHKEEP_BROWSER` to the absolute path of an existing compatible Chromium/C
 
 The account suite covers disconnected and connected states, source availability, native connection/refresh actions, owned-character/weapon matching, current levels, named invested-talent selection, selected-plan shortages, unavailable wallet data, error/retry states, and demo isolation. The privacy/timing suite checks private AI state during demo, both real request cooldowns after a clock rollback, readable offline notices, and tab keyboard behavior. The other suites cover wish, planner, reminder, AI-consent, saved-goal and diagnostic behavior. Synthetic account fixtures do not establish what HoYoLAB returns for a real session.
 
+The automatic-wish suite covers account-first setup, importing/ready/paused/error states, native bridge routing, legacy-link fallback, earliest eligibility labels, responsive layouts and Demo privacy. No callback or UI rendering itself starts an automatic import.
+
 Browser checks cannot execute the real Android JavaScript bridge, official login WebView, vaults, background jobs, or alarms. Mock answers are not evidence of a deployed AI service. The artwork probes decode real bundled pictures; `python3 tools/fetch_art.py` validates cached files or retrieves pinned bytes against `third-party/art-sources.json`. Some upstream PNG filenames contained WebP bytes; the local extension matches the encoding.
 
 ## Android build and packaging
@@ -96,14 +100,14 @@ Browser checks cannot execute the real Android JavaScript bridge, official login
 ./gradlew :app:assembleDebug :app:lintDebug
 ```
 
-The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, companion, relay and all seven browser suites, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
+The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, companion, relay and all eight browser suites, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
 
 ```sh
 ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/build_preview.py
-python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.0-preview.apk
+python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.1-preview.apk
 ```
 
-That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.0 has **versionCode 6**; the preview filename is **`Wishkeep-v1.3.0-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
+That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.1 has **versionCode 7**; the preview filename is **`Wishkeep-v1.3.1-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
 
 ## Accessibility review
 
@@ -123,11 +127,11 @@ Perform identity/destructive scenarios on a controlled test installation or afte
 | Cleared archive binding | Clear the wish archive on the controlled installation. UID A remains the linked account identity; importing UID B is still rejected until **Disconnect account**. Clearing history is not account switching. |
 | Cold start | Restart the app with a linked account and an empty/cleared archive. Verify account identity is restored before imports or history mutations can accept another UID. This is a native initialization check, not just a pure identity assertion. |
 | Disconnect history / erase history | The saved credential is removed and wish auto-refresh is paused. The HoYoLAB connection and UID binding remain. Account readings can continue independently. |
-| Explicit refresh after pause | An explicit manual account refresh may retrieve supported wishes again. Automatic account readings and automatic history refresh retain separate switches. |
+| Explicit refresh after pause | Only the dedicated **Check for new wishes** action may request one import while automatic wishes are paused, subject to a short cooldown. Refresh account and automatic Notes readings must retain the pause. |
 | Disconnect account | Account session/snapshot and account-derived resin are removed; owned work is canceled. A matching account-generated history credential is removed, saved wishes remain, and an independent manual connection is not blindly deleted. |
 | Expiry, challenge, or permission failure | With an actually expired/rejected session or controlled failure case, show a safe per-source result and sign-in/official-permission instructions; retain the previous successful timestamp and archive. No CAPTCHA bypass or fabricated successful zero data. |
 | Interruption and restart | Interrupt a refresh or lose connectivity; check safe errors, cancellation, restart recovery, backup export/reimport, and absence of mixed UID data. |
 | Resin and notifications | Compare returned resin/recovery with the game; check partial intervals, an over-cap reading when available, refreshed readings above/below the threshold, denial/blocked channels, and separately observed delivery. |
-| Background execution | Check screen-off operation and reboot restoration under the phone’s battery policy. A requested 15-minute/hourly opportunity is not an exact delivery guarantee. |
+| Background execution | Check screen-off operation and reboot restoration under the phone’s battery policy. A requested 15-minute opportunity is not an exact delivery guarantee. Notes and wishes have independent switches and job lifetimes. |
 
 Also save/reopen a plan after process restart, inspect manual wallet labeling, check artwork and reduced motion, and verify a separately deployed AI relay before treating it as activated. [PHONE_TEST.md](PHONE_TEST.md) gives the user-facing procedure; [ACCOUNT_SYNC.md](ACCOUNT_SYNC.md) defines the supported account scope.

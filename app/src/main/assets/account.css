@@ -3,6 +3,14 @@
 .account-section { margin:20px 0 26px; padding:20px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
 .account-section h2 { margin:0; font-size:24px; }
 .account-section h3 { margin:0; font-family:var(--serif); font-size:19px; }
+#automatic-wish-card .connection-top>div { min-width:0; }
+#automatic-wish-card .connection-top h2 { overflow-wrap:anywhere; }
+#automatic-wish-card .account-actions .button { flex:1 1 145px; }
+#automatic-wish-card .last-sync-row { gap:12px; align-items:flex-start; }
+#automatic-wish-card .last-sync-row strong { text-align:right; overflow-wrap:anywhere; }
+#auto-wish-next { margin-top:12px; }
+.history-link-fallback { margin-bottom:24px; }
+.history-link-fallback>summary { min-height:44px; display:list-item; padding-top:8px; }
 .account-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
 .account-heading>div { min-width:0; }
 .account-heading h2 { min-width:0; overflow-wrap:anywhere; }

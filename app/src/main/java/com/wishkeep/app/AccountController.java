@@ -27,16 +27,32 @@ public final class AccountController {
     private final Object lock = new Object();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
+    private final ExecutorService wishWorker = Executors.newSingleThreadExecutor();
     private final ScheduledExecutorService timer = Executors.newSingleThreadScheduledExecutor();
     private final Set<Observer> observers = new CopyOnWriteArraySet<>();
     private String cookies = "", pendingCookies = "", error = "", status = "disconnected", ownedWishHash = "", pendingWishHash = "";
     private JSONObject role, notes, accountPlan, characterDetail, sections, chronicle = ChronicleProtocol.empty();
     private JSONArray roles = new JSONArray(), offeredRoles = new JSONArray(), characters = new JSONArray(), calculator = new JSONArray();
     private boolean loaded, busy, refreshOnLoad, autoSync = true;
-    private long generation, wishGeneration, wishStartedByGeneration, lastAttempt, lastSync, lastDeep, lastPlanAttempt, lastDetailAttempt, lastChronicleAttempt;
+    private long generation, wishGeneration, lastAttempt, lastSync, lastDeep, lastPlanAttempt, lastDetailAttempt, lastChronicleAttempt, wishAttemptAt, wishFailureAt, wishManualCooldownUntil;
+    private boolean wishAuthRejected;
+    private String wishFailureMessage = "";
+    private JSONObject wishHistory = new JSONObject();
     private AccountClient activeClient;
     private Future<?> activeFuture;
-    private SyncCoordinator.Task wishTask;
+    private WishRun wishRun;
+    private static final class WishRun {
+        final long token; final boolean force, background; final Completion completion;
+        final String session; final JSONObject selected;
+        final AtomicBoolean completed = new AtomicBoolean();
+        volatile AccountClient client; volatile Future<?> future; volatile SyncCoordinator.Task task;
+        volatile ScheduledFuture<?> deadline; volatile String phase = "waiting";
+        boolean renewed;
+        WishRun(long token, boolean force, boolean background, Completion completion, String session, JSONObject selected) {
+            this.token = token; this.force = force; this.background = background; this.completion = completion;
+            this.session = session; this.selected = selected;
+        }
+    }
 
     public static synchronized AccountController get(Context context) {
         if (instance == null) instance = new AccountController(context.getApplicationContext());
@@ -77,6 +93,8 @@ public final class AccountController {
                         lastSync = Math.max(0, data.optLong("lastSync")); lastDeep = Math.max(0, data.optLong("lastDeep"));
                         lastAttempt = Math.max(0, data.optLong("lastAttempt")); autoSync = data.optBoolean("autoSync", true);
                         ownedWishHash = hashOrEmpty(data.optString("ownedWishHash")); pendingWishHash = hashOrEmpty(data.optString("pendingWishHash"));
+                        wishAttemptAt = WishAutoImportPolicy.time(data, "wishAttemptAt");
+                        wishAuthRejected = Boolean.TRUE.equals(data.opt("wishAuthRejected"));
                         status = "ready";
                         if (data.has("status") && "expired".equals(data.getString("status"))) status = "expired";
                     }
@@ -92,6 +110,8 @@ public final class AccountController {
                 synchronized (lock) { if (loadGeneration == generation) loaded = true; }
             }
             publish(); effects(); updateSchedule();
+            main.post(this::observeWishHistory);
+            updateWishSchedule();
             boolean requested; synchronized (lock) { requested = refreshOnLoad; refreshOnLoad = false; }
             if (requested) refreshIfDue();
         });
@@ -112,7 +132,7 @@ public final class AccountController {
                     .put("busy", busy || !loaded).put("status", status).put("error", error).put("autoSync", autoSync)
                     .put("roles", pendingCookies.isEmpty() ? roles : offeredRoles).put("role", role == null ? JSONObject.NULL : role)
                     .put("lastAttempt", lastAttempt).put("lastSync", lastSync).put("hasWishAccess", AccountProtocol.hasWishAccess(cookies))
-                    .put("wishBusy", wishTask != null).put("sections", sections).put("notes", notes == null ? JSONObject.NULL : notes)
+                    .put("wishBusy", wishRun != null).put("wishImport", wishImportStateLocked()).put("sections", sections).put("notes", notes == null ? JSONObject.NULL : notes)
                     .put("characters", characters).put("chronicle", chronicle).put("inventory", JSONObject.NULL)
                     .put("accountPlan", accountPlan == null ? JSONObject.NULL : accountPlan)
                     .put("characterDetail", characterDetail == null ? JSONObject.NULL : characterDetail).toString();
@@ -210,6 +230,7 @@ public final class AccountController {
     public void acceptCookies(String raw) {
         final String candidate;
         try { candidate = AccountProtocol.cookies(raw); } catch (Exception failure) { fail(failure, "Sign in again to connect this account."); return; }
+        cancelWishRefresh(0);
         launch(candidate, (token, client) -> {
             JSONArray found = client.roles(); current(token);
             if (found.length() == 0) throw new AccountProtocol.Problem("unavailable", "This signed-in account has no supported Genshin Global game role.");
@@ -251,25 +272,32 @@ public final class AccountController {
         catch (IllegalArgumentException mismatch) {
             throw new AccountProtocol.Problem("blocked", "Disconnect the current HoYoLAB account before changing game accounts, and keep the wish archive UID consistent.");
         }
-        boolean bindingCommitted = false;
+        boolean bindingCommitted = false; WishRun supersededWish = null;
         try {
             synchronized (lock) {
                 if (token != generation) throw new InterruptedException();
                 boolean same = role != null && role.optString("uid").equals(chosen.getString("uid")) && role.optString("region").equals(chosen.getString("region"));
                 JSONObject record = storedLocked();
-                record.put("cookies", candidate).put("role", chosen).put("roles", found).put("status", "ready");
+                record.put("cookies", candidate).put("role", chosen).put("roles", found).put("status", "ready")
+                    .put("wishAuthRejected", false).put("wishAttemptAt", 0);
                 if (!same) record.put("notes", JSONObject.NULL).put("characters", new JSONArray()).put("calculator", new JSONArray())
                     .put("sections", emptySections()).put("chronicle", ChronicleProtocol.empty()).put("lastSync", 0).put("lastDeep", 0).put("ownedWishHash", "").put("pendingWishHash", "");
                 vault.write(record.toString());
+                // A resume/job may have started history with the old session while login was verifying.
+                // Detach that operation atomically with replacing its account identity.
+                supersededWish = wishRun; wishRun = null; wishGeneration++;
                 if (!same) { notes = null; characters = new JSONArray(); calculator = new JSONArray(); sections = emptySections(); chronicle = ChronicleProtocol.empty(); lastSync = 0; lastDeep = 0; lastChronicleAttempt = 0; ownedWishHash = ""; pendingWishHash = ""; }
                 cookies = candidate; role = new JSONObject(chosen.toString()); roles = new JSONArray(found.toString());
+                wishAuthRejected = false; wishAttemptAt = 0; wishFailureMessage = ""; wishFailureAt = 0;
                 pendingCookies = ""; offeredRoles = new JSONArray(); status = "ready"; error = ""; accountPlan = null; characterDetail = null;
                 bindingCommitted = true;
             }
         } finally {
             if (!bindingCommitted) repository.restoreLinkedAccount(binding);
+            if (supersededWish != null) { releaseWish(supersededWish, true); completeWishRun(supersededWish, false); }
         }
         publish(); effects(); updateSchedule();
+        refreshWishHistory(false, false, null);
     }
     public void refresh() { refreshInternal(true, false, null); }
     public void refreshIfDue() {
@@ -321,8 +349,6 @@ public final class AccountController {
             } catch (InterruptedException interrupted) { throw interrupted; }
             catch (Exception failure) { failed = true; expired |= stageFailure(token, "calculator", failure); }
         }
-        // Existing wish access gets an opportunity before optional companion sources consume the bounded request budget.
-        if (!expired) refreshWishes(token, client, selected, background);
         // Each companion source has its own hourly clock: a roster refresh must not postpone a later source
         // just because its last attempt happened a few seconds after the previous roster refresh.
         if (!expired) {
@@ -440,63 +466,252 @@ public final class AccountController {
         publish(); return "expired".equals(code);
     }
     private void sectionLocked(String name, String state, long at, String message) throws Exception { sections.put(name, AccountProtocol.section(state, at, message)); }
-    private void refreshWishes(long token, AccountClient client, JSONObject selected, boolean background) throws Exception {
-        synchronized (lock) {
-            if (token != generation || wishTask != null) return;
-            JSONObject previous = sections.optJSONObject("wishes");
-            if (background && !new WishRepository(context).autoSyncEnabled()) {
-                sectionLocked("wishes", "not_synced", previous == null ? 0 : previous.optLong("updatedAt"),
-                    "Automatic wish refresh is paused in Sync. HoYoLAB readings can still update.");
-                persistLocked(); return;
-            }
-            if (background && previous != null && !AccountProtocol.intervalElapsed(System.currentTimeMillis(), previous.optLong("updatedAt"), DEEP_INTERVAL)) return;
-            if (!AccountProtocol.hasWishAccess(cookies)) {
-                sectionLocked("wishes", "unavailable", 0, "This session has no wish-history credential. Complete the additional official sign-in or connect a game history link."); persistLocked(); return;
-            }
-        }
-        final String url, hash; final long wishToken;
-        try { url = client.wishUrl(selected); hash = AccountProtocol.fingerprint(HistoryLink.parse(url).canonicalSecret()); }
-        catch (Exception failure) { if (failure instanceof InterruptedException) throw failure; stageFailure(token, "wishes", failure); return; }
-        current(token);
-        synchronized (lock) {
-            if (token != generation) return;
-            if (background && !new WishRepository(context).autoSyncEnabled()) {
-                sectionLocked("wishes", "not_synced", sections.optJSONObject("wishes").optLong("updatedAt"),
-                    "Automatic wish refresh is paused in Sync. HoYoLAB readings can still update.");
-                persistLocked(); return;
-            }
-            pendingWishHash = hash; wishToken = ++wishGeneration; wishStartedByGeneration = token;
-            sectionLocked("wishes", "not_synced", sections.optJSONObject("wishes").optLong("updatedAt"), "Refreshing the game-published wish archive…"); persistLocked();
-        }
-        final String selectedUid = selected.getString("uid");
-        SyncCoordinator.Task task = SyncCoordinator.get(context).syncForAccount(url, selectedUid, background, retry -> {
-            worker.execute(() -> {
+    /** This capability is independent of Daily Notes preferences and their session status. */
+    public boolean canRenewWishHistory() {
+        synchronized (lock) { return loaded && configuredLocked() && AccountProtocol.hasWishAccess(cookies) && !wishAuthRejected; }
+    }
+    private void updateWishSchedule() { SyncScheduler.update(context, new WishRepository(context)); }
+    private static JSONObject wishMetadata(JSONObject input) throws Exception {
+        JSONObject result = new JSONObject();
+        for (String key : new String[]{"hasConnection", "autoSync", "connectionStatus", "connectionSource", "lastSync", "lastAttempt", "uid", "metadataError"})
+            if (input.has(key)) result.put(key, input.get(key));
+        return result;
+    }
+    /** Observers only receive the coordinator's cached snapshot; never acquire the archive lock here. */
+    private void observeWishHistory() {
+        SyncCoordinator.get(context).observe(new SyncCoordinator.Observer() {
+            public void onState(String json) {
                 try {
-                    String stored = new TokenVault(context).read(); String actualHash = stored == null ? "" : AccountProtocol.fingerprint(stored);
-                    JSONObject snapshot = new WishRepository(context).snapshot();
+                    JSONObject metadata = wishMetadata(new JSONObject(json));
                     synchronized (lock) {
-                        if (wishToken != wishGeneration) return;
-                        wishTask = null;
-                        if (!configuredLocked() || !selectedUid.equals(role.optString("uid"))) return;
-                        if (hash.equals(actualHash)) ownedWishHash = hash; pendingWishHash = "";
-                        if (background && !snapshot.optBoolean("autoSync", true))
-                            sectionLocked("wishes", "not_synced", sections.optJSONObject("wishes").optLong("updatedAt"),
-                                "Automatic wish refresh is paused in Sync. HoYoLAB readings can still update.");
-                        else if (!retry && hash.equals(actualHash) && "ready".equals(snapshot.optString("connectionStatus")) && (snapshot.optString("uid").isEmpty() || selectedUid.equals(snapshot.optString("uid")))) {
-                            sectionLocked("wishes", "available", snapshot.optLong("lastSync"), "Wish archive refreshed using this account's temporary game authorization."); SyncScheduler.clearNotice(context);
-                        } else sectionLocked("wishes", "error", sections.optJSONObject("wishes").optLong("updatedAt"), "The wish import did not finish. Check Sync for details; saved records remain intact.");
-                        persistLocked();
+                        wishHistory = metadata;
+                        if (WishAutoImportPolicy.time(metadata, "lastSync") > wishFailureAt) { wishFailureMessage = ""; wishFailureAt = 0; }
                     }
+                    publish();
                 } catch (Exception ignored) { }
-                publish(); updateSchedule();
-            });
+            }
+            public void onError(String message) { /* Terminal lifecycle results own the account status. */ }
         });
+    }
+    private JSONObject wishImportStateLocked() throws Exception {
+        WishAutoImportPolicy.Decision decision = WishAutoImportPolicy.decide(wishHistory, configuredLocked(),
+            AccountProtocol.hasWishAccess(cookies), wishAuthRejected, wishAttemptAt, System.currentTimeMillis(), false, wishRun != null);
+        JSONObject result = decision.json();
+        if (wishRun != null && "authorizing".equals(wishRun.phase))
+            result.put("source", "account").put("message", "Renewing temporary wish authorization from your verified game account…");
+        else if (wishRun != null && "waiting".equals(wishRun.phase))
+            result.put("message", "Checking the saved wish connection…");
+        else if (wishRun == null && !"paused".equals(decision.status) && !wishFailureMessage.isEmpty()
+                && WishAutoImportPolicy.time(wishHistory, "lastSync") <= wishFailureAt)
+            result.put("status", decision.needsSignIn ? "sign_in_required" : "error").put("message", wishFailureMessage);
+        else if (wishRun == null && !decision.needsSignIn && wishManualCooldownUntil > System.currentTimeMillis())
+            result.put("message", "Wait a few seconds before requesting wish history again.");
+        return result;
+    }
+    private boolean ownsWishLocked(WishRun run) { return wishRun == run && run.token == wishGeneration; }
+    private boolean currentWishLocked(WishRun run) {
+        if (!ownsWishLocked(run) || !loaded) return false;
+        return run.selected == null ? !configuredLocked() : configuredLocked()
+            && run.selected.optString("uid").equals(role.optString("uid"))
+            && run.selected.optString("region").equals(role.optString("region")) && run.session.equals(cookies);
+    }
+    private void currentWish(WishRun run) throws InterruptedException {
+        synchronized (lock) { if (!currentWishLocked(run) || Thread.currentThread().isInterrupted()) throw new InterruptedException(); }
+    }
+    /** Owns authorization plus all history pages, so Android keeps the job alive until final completion. */
+    public long refreshWishHistory(boolean force, boolean background, Completion completion) {
+        final WishRun run;
         synchronized (lock) {
-            if (token != generation) { if (task != null) task.cancel(); return; }
-            wishTask = task;
-            if (task == null) { pendingWishHash = ""; sectionLocked("wishes", "not_synced", sections.optJSONObject("wishes").optLong("updatedAt"), "Another wish or file operation is running. Account wish refresh will retry later."); persistLocked(); }
+            if (!loaded || wishRun != null) {
+                if (completion != null) main.post(() -> completion.done(false));
+                return 0;
+            }
+            JSONObject selected = null;
+            try { if (configuredLocked()) selected = new JSONObject(role.toString()); }
+            catch (Exception invalid) { if (completion != null) main.post(() -> completion.done(false)); return 0; }
+            run = new WishRun(++wishGeneration, force, background, completion, cookies, selected);
+            wishRun = run;
+        }
+        run.deadline = timer.schedule(() -> timeoutWish(run), 10, TimeUnit.MINUTES);
+        Future<?> future = wishWorker.submit(() -> {
+            try {
+                currentWish(run);
+                WishRepository repository = new WishRepository(context);
+                String previousHash;
+                synchronized (lock) { previousHash = ownedWishHash; }
+                // A legacy generated connection is relabeled only after an exact private credential match.
+                if (!previousHash.isEmpty()) repository.markAccountCredentialSource(previousHash);
+                JSONObject metadata = repository.historyConnectionState(); currentWish(run);
+                final WishAutoImportPolicy.Decision decision;
+                synchronized (lock) {
+                    if (!currentWishLocked(run)) return;
+                    wishHistory = wishMetadata(metadata);
+                    decision = WishAutoImportPolicy.decide(metadata, run.selected != null,
+                        AccountProtocol.hasWishAccess(run.session), wishAuthRejected, wishAttemptAt,
+                        System.currentTimeMillis(), run.force, false);
+                    wishManualCooldownUntil = run.force && WishAutoImportPolicy.WAIT.equals(decision.action) ? decision.nextCheckAt : 0;
+                }
+                if (WishAutoImportPolicy.REUSE.equals(decision.action)) importWishes(run, null, null);
+                else if (WishAutoImportPolicy.AUTHORIZE.equals(decision.action)) authorizeWishes(run);
+                else finishWish(run, "error".equals(decision.status), "error".equals(decision.status) ? decision.message : "");
+            } catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); finishWish(run, false, ""); }
+            catch (Exception failure) { failWish(run, failure); }
+        });
+        synchronized (lock) { if (currentWishLocked(run)) run.future = future; else future.cancel(true); }
+        publish(); return run.token;
+    }
+    private void authorizeWishes(WishRun run) throws Exception {
+        currentWish(run);
+        if (run.selected == null || !AccountProtocol.hasWishAccess(run.session)) {
+            finishWish(run, false, "Finish the additional official HoYoverse sign-in to enable automatic wish importing."); return;
+        }
+        if (!run.force && !new WishRepository(context).autoSyncEnabled()) { finishWish(run, false, ""); return; }
+        AccountClient client = new AccountClient(run.session);
+        synchronized (lock) {
+            if (!currentWishLocked(run)) { client.cancel(); return; }
+            run.client = client; run.renewed = true; run.phase = "authorizing";
+            wishAttemptAt = System.currentTimeMillis(); wishFailureMessage = ""; wishFailureAt = 0; persistLocked();
         }
         publish();
+        final String url, hash;
+        try { url = client.wishUrl(run.selected); hash = AccountProtocol.fingerprint(HistoryLink.parse(url).canonicalSecret()); }
+        finally { client.cancel(); run.client = null; }
+        currentWish(run);
+        synchronized (lock) {
+            if (!currentWishLocked(run)) return;
+            // Persist before queueing so disconnect can remove a committed credential even across a process stop.
+            pendingWishHash = hash; wishAuthRejected = false; persistLocked();
+        }
+        importWishes(run, url, hash);
+    }
+    private void importWishes(WishRun run, String replacement, String hash) throws Exception {
+        currentWish(run);
+        if (!run.force && !new WishRepository(context).autoSyncEnabled()) { finishWish(run, false, ""); return; }
+        synchronized (lock) {
+            if (!currentWishLocked(run)) return;
+            run.phase = "importing"; wishFailureMessage = ""; wishFailureAt = 0;
+        }
+        publish();
+        SyncCoordinator.Completion completed = retry -> wishWorker.execute(() -> completeWishImport(run, hash, retry));
+        // The coordinator acquires the account readiness lock: never call it while holding our lock.
+        SyncCoordinator coordinator = SyncCoordinator.get(context);
+        SyncCoordinator.Task task = replacement == null ? coordinator.sync(null, run.background, completed)
+            : coordinator.syncForAccount(replacement, run.selected.getString("uid"), run.background, completed);
+        boolean current;
+        synchronized (lock) { current = currentWishLocked(run); if (current) run.task = task; }
+        if (!current) { if (task != null) task.cancel(); return; }
+        if (task == null) finishWish(run, true, "Another history or file operation is running. Automatic wish importing will retry later.");
+    }
+    private void completeWishImport(WishRun run, String generatedHash, boolean retry) {
+        try {
+            currentWish(run);
+            JSONObject metadata = new WishRepository(context).historyConnectionState();
+            String stored = generatedHash == null ? null : new TokenVault(context).read();
+            String actualHash = stored == null ? "" : AccountProtocol.fingerprint(stored);
+            currentWish(run);
+            boolean renew, paused;
+            synchronized (lock) {
+                if (!currentWishLocked(run)) return;
+                wishHistory = wishMetadata(metadata); run.task = null;
+                paused = !run.force && !metadata.optBoolean("autoSync", true);
+                renew = !paused && generatedHash == null && !run.renewed && "expired".equals(metadata.optString("connectionStatus"))
+                    && run.selected != null && AccountProtocol.hasWishAccess(run.session) && (!wishAuthRejected || run.force);
+                if (generatedHash != null && generatedHash.equals(actualHash)) {
+                    ownedWishHash = generatedHash;
+                    if (generatedHash.equals(pendingWishHash)) pendingWishHash = "";
+                    persistLocked();
+                }
+            }
+            if (paused) { finishWish(run, false, ""); return; }
+            if (renew) { authorizeWishes(run); return; }
+            boolean matchingUid = run.selected == null || metadata.optString("uid").isEmpty()
+                || run.selected.optString("uid").equals(metadata.optString("uid"));
+            boolean success = !retry && !metadata.optBoolean("metadataError") && "ready".equals(metadata.optString("connectionStatus"))
+                && matchingUid && (generatedHash == null || generatedHash.equals(actualHash));
+            if (success) {
+                synchronized (lock) { if (!currentWishLocked(run)) return; wishFailureMessage = ""; wishFailureAt = 0; }
+                SyncScheduler.clearNotice(context); finishWish(run, false, "");
+            } else {
+                boolean needsSignIn;
+                synchronized (lock) {
+                    needsSignIn = WishAutoImportPolicy.decide(wishHistory, configuredLocked(), AccountProtocol.hasWishAccess(cookies),
+                        wishAuthRejected, wishAttemptAt, System.currentTimeMillis(), false, false).needsSignIn;
+                }
+                finishWish(run, !needsSignIn, needsSignIn
+                    ? "Wish access needs a new official sign-in or a renewed game history link. Your saved wishes are retained."
+                    : "The wish import did not finish. Automatic importing will retry when eligible; saved wishes are retained.");
+            }
+        } catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); finishWish(run, false, ""); }
+        catch (Exception failure) { failWish(run, failure); }
+    }
+    private void failWish(WishRun run, Exception failure) {
+        boolean rejected = failure instanceof AccountProtocol.Problem && "expired".equals(((AccountProtocol.Problem)failure).status);
+        boolean current;
+        synchronized (lock) {
+            current = currentWishLocked(run);
+            if (current && rejected) { wishAuthRejected = true; try { persistLocked(); } catch (Exception ignored) { } }
+        }
+        if (!current) { finishWish(run, false, ""); return; }
+        finishWish(run, !rejected, rejected
+            ? "HoYoverse requires a new sign-in or verification before wish access can be renewed. Finish the official sign-in; your saved wishes are retained."
+            : safe(failure, "Wish history could not be refreshed. Check your connection; automatic importing will retry when eligible."));
+    }
+    private void finishWish(WishRun run, boolean retry, String message) {
+        boolean notify;
+        synchronized (lock) {
+            if (!ownsWishLocked(run)) return;
+            wishRun = null;
+            if (!message.isEmpty()) { wishFailureMessage = message; wishFailureAt = System.currentTimeMillis(); }
+            try {
+                JSONObject result = wishImportStateLocked();
+                String code = result.getString("status");
+                sectionLocked("wishes", "ready".equals(code) ? "available" : "sign_in_required".equals(code) ? "unavailable"
+                    : "error".equals(code) ? "error" : "not_synced", result.getLong("lastSync"), result.getString("message"));
+                persistLocked();
+            } catch (Exception ignored) { }
+            WishAutoImportPolicy.Decision finalState = WishAutoImportPolicy.decide(wishHistory, configuredLocked(),
+                AccountProtocol.hasWishAccess(cookies), wishAuthRejected, wishAttemptAt, System.currentTimeMillis(), false, false);
+            notify = run.background && finalState.automatic && finalState.needsSignIn &&
+                (wishAuthRejected || "expired".equals(wishHistory.optString("connectionStatus")));
+        }
+        releaseWish(run, false);
+        if (notify) SyncScheduler.notifyExpired(context);
+        publish(); updateWishSchedule(); completeWishRun(run, retry);
+    }
+    private void timeoutWish(WishRun run) {
+        synchronized (lock) {
+            if (!ownsWishLocked(run)) return;
+            wishGeneration++; wishRun = null; wishFailureAt = System.currentTimeMillis();
+            wishFailureMessage = "The wish import took too long. Saved wishes are retained; automatic importing will retry when eligible.";
+        }
+        releaseWish(run, true); publish(); updateWishSchedule(); completeWishRun(run, true);
+    }
+    private void releaseWish(WishRun run, boolean cancel) {
+        if (run.deadline != null) run.deadline.cancel(false);
+        if (run.client != null) run.client.cancel();
+        if (cancel) { if (run.future != null) run.future.cancel(true); if (run.task != null) run.task.cancel(); }
+    }
+    private void completeWishRun(WishRun run, boolean retry) {
+        if (run.completed.compareAndSet(false, true) && run.completion != null) main.post(() -> run.completion.done(retry));
+    }
+    public void cancelWishRefresh(long token) {
+        final WishRun run;
+        synchronized (lock) {
+            run = wishRun; if (run == null || (token > 0 && token != run.token)) return;
+            wishGeneration++; wishRun = null;
+        }
+        releaseWish(run, true); completeWishRun(run, false); publish(); updateWishSchedule();
+    }
+    /** Called after the history preference, link, disconnect, or erase changes. */
+    public void onWishPreferencesChanged() {
+        boolean enabled = new WishRepository(context).autoSyncEnabled();
+        if (!enabled) cancelWishRefresh(0);
+        synchronized (lock) {
+            try { wishHistory.put("autoSync", enabled); } catch (Exception ignored) { }
+            wishFailureMessage = ""; wishFailureAt = 0;
+        }
+        publish(); updateWishSchedule();
+        if (enabled) refreshWishHistory(false, false, null);
     }
     public void calculatePlan(String raw) {
         final JSONObject input; final String session; final JSONObject selected;
@@ -584,45 +799,39 @@ public final class AccountController {
     public void cancel() { cancelInternal(0, false); }
     public void cancelBackground(long token) {
         if (token <= 0) return;
-        SyncCoordinator.Task own = null; boolean current;
-        synchronized (lock) {
-            current = token == generation;
-            if (!current && wishStartedByGeneration == token) { own = wishTask; wishTask = null; wishGeneration++; }
-        }
-        if (current) cancelInternal(token, true);
-        else if (own != null) { own.cancel(); publish(); }
+        cancelInternal(token, true);
     }
     private void cancelInternal(long expected, boolean background) {
-        AccountClient client; Future<?> future; SyncCoordinator.Task own;
+        AccountClient client; Future<?> future;
         synchronized (lock) {
             if (!loaded) return;
             if (expected > 0 && expected != generation) return;
             generation++; busy = false; client = activeClient; activeClient = null; future = activeFuture; activeFuture = null;
-            own = expected == 0 || wishStartedByGeneration == expected ? wishTask : null;
-            if (own != null || expected == 0) { wishTask = null; wishGeneration++; }
             pendingCookies = ""; offeredRoles = new JSONArray(); status = configuredLocked() ? "ready" : "disconnected";
             error = background ? "" : "Account operation canceled. Completed snapshots remain saved.";
             clearChronicleBusyLocked();
             if (accountPlan != null && accountPlan.optBoolean("busy")) try { accountPlan.put("busy", false).put("status", "not_synced").put("error", "Account material check canceled."); } catch (Exception ignored) { }
             if (characterDetail != null && characterDetail.optBoolean("busy")) try { characterDetail.put("busy", false).put("status", "not_synced").put("error", "Account detail check canceled."); } catch (Exception ignored) { }
         }
-        if (client != null) client.cancel(); if (future != null) future.cancel(true); if (own != null) own.cancel(); publish();
+        if (client != null) client.cancel(); if (future != null) future.cancel(true); publish();
     }
     public void disconnect() {
         final String previousHash, candidateHash, linkedUid; final long disconnectGeneration;
-        AccountClient client; Future<?> future; SyncCoordinator.Task own;
+        AccountClient client; Future<?> future; WishRun own;
         try {
             synchronized (lock) {
                 vault.clear(); previousHash = ownedWishHash; candidateHash = pendingWishHash;
                 linkedUid = role == null ? "" : role.optString("uid"); disconnectGeneration = ++generation;
-                client = activeClient; activeClient = null; future = activeFuture; activeFuture = null; own = wishTask; wishTask = null; wishGeneration++;
+                client = activeClient; activeClient = null; future = activeFuture; activeFuture = null; own = wishRun; wishRun = null; wishGeneration++;
                 cookies = ""; pendingCookies = ""; role = null; roles = new JSONArray(); offeredRoles = new JSONArray(); notes = null;
                 characters = new JSONArray(); calculator = new JSONArray(); accountPlan = null; characterDetail = null; sections = emptySections(); chronicle = ChronicleProtocol.empty();
                 ownedWishHash = ""; pendingWishHash = ""; lastAttempt = 0; lastSync = 0; lastDeep = 0; lastChronicleAttempt = 0; error = ""; status = "disconnected"; busy = false;
+                wishAttemptAt = 0; wishAuthRejected = false; wishFailureMessage = ""; wishFailureAt = 0;
                 // Gate manual history actions until the linked-identity lock has been released.
                 loaded = false;
             }
-            if (client != null) client.cancel(); if (future != null) future.cancel(true); if (own != null) own.cancel();
+            if (client != null) client.cancel(); if (future != null) future.cancel(true);
+            if (own != null) { releaseWish(own, true); completeWishRun(own, false); }
             publish(); effects(); updateSchedule();
             worker.execute(() -> {
                 try {
@@ -634,7 +843,7 @@ public final class AccountController {
                 } catch (Exception ignored) { synchronized (lock) { if (!configuredLocked()) error = "Account disconnected, but its saved wish connection could not be removed. Restart Wishkeep and check Sync before changing accounts."; } }
                 finally {
                     synchronized (lock) { if (disconnectGeneration == generation) loaded = true; }
-                    publish(); updateSchedule();
+                    publish(); updateSchedule(); updateWishSchedule();
                 }
             });
         } catch (Exception failure) { fail(failure, "Android could not remove the linked account. Restart Wishkeep and try again."); }
@@ -643,7 +852,8 @@ public final class AccountController {
         return new JSONObject().put("version", 1).put("cookies", cookies).put("role", role == null ? JSONObject.NULL : role).put("roles", roles)
             .put("notes", notes == null ? JSONObject.NULL : notes).put("characters", characters).put("calculator", calculator).put("sections", sections).put("chronicle", chronicle)
             .put("lastSync", lastSync).put("lastDeep", lastDeep).put("lastAttempt", lastAttempt).put("autoSync", autoSync).put("status", status)
-            .put("ownedWishHash", ownedWishHash).put("pendingWishHash", pendingWishHash);
+            .put("ownedWishHash", ownedWishHash).put("pendingWishHash", pendingWishHash)
+            .put("wishAttemptAt", wishAttemptAt).put("wishAuthRejected", wishAuthRejected);
     }
     private void persistLocked() throws Exception { if (configuredLocked()) vault.write(storedLocked().toString()); }
 }

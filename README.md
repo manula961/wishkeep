@@ -1,8 +1,10 @@
 # Wishkeep for Android
 
-**Version 1.3.0 · versionCode 6 · Android 8.0 or newer · Genshin Impact Global servers**
+**Version 1.3.1 · versionCode 7 · Android 8.0 or newer · Genshin Impact Global servers**
 
 Wishkeep brings wish tracking, enhancement planning, account readings, farming reminders, and optional AI help into **Traveler’s Journal**, the selected B interface: warm paper colors, green accents, character and weapon artwork, and restrained motion. Today’s account readings and farming tasks sit beside the player’s saved upgrade goals.
+
+**New in 1.3.1:** account-first automatic wish import. Complete the visible official sign-in once; when the verified session supports wish access and **Automatic wish import** is enabled, Wishkeep imports available records, reuses valid saved authorization, and renews an expired key when the supported account session permits it. Wish checks have their own foreground and background lifecycle, independent of Notes access. A paused preference stays paused. The Sync card shows authorization needs, progress, last successful import, and earliest next eligibility; Android controls actual background timing.
 
 **New in 1.3:** a seven-tab companion toolbox with exploration and endgame records, Traveler's Diary, TCG summary, account calendar, announcements, check-in status, saved teams, catalog search, server-reset checklists, personal dates, guide/route notes, workspace backups and a real Android status widget. Official map, wiki, check-in claims, redemption, shared decks and community services have labeled access points. See the [complete HoYoLAB coverage matrix](docs/HOYOLAB_COVERAGE.md), which separates native features, official-service access and remaining gaps.
 
@@ -14,14 +16,14 @@ The account flow is implemented and covered by source review and synthetic check
 
 ## What is included
 
-| Area | Version 1.3.0 behavior |
+| Area | Version 1.3.1 behavior |
 | --- | --- |
 | Traveler’s Journal | Redesigned Today, Wishes, Enhance, Ask AI, Sync, and reminder screens; saved-goal artwork; responsive layouts and reduced-motion support |
 | Account connection | Visible first-party sign-in, verified Global game roles, encrypted native session storage, and separate source statuses and timestamps |
 | Daily readings | Resin and recovery time, commissions, expeditions, realm currency, and other supported notes when returned by HoYoLAB |
 | Owned characters | Account roster and equipped items; supported current levels fill the planner, with missing fields kept unavailable |
 | Account enhancement checks | Material shortages for a selected supported character, equipped weapon, or named verified ordinary talent upgrade |
-| Wish tracking | Local archive, banner pity, duplicate protection, conditional account-generated authorization, and history-link import |
+| Wish tracking | Automatic initial and due imports after supported authorization, independent scheduling, temporary-key renewal, local archive, banner pity, duplicate protection, and a secondary history-link fallback |
 | Reminders | Server-aware domain farming dates; resin estimates from the latest account reading or a manual fallback; native notifications |
 | Offline planning | Named recipes, character/weapon/artifact/talent calculations, up to 20 saved goals, and combined requirements |
 | Artwork | 128 character portraits and 243 weapon icons bundled for offline use, with attribution and icon fallbacks |
@@ -38,12 +40,12 @@ The core archive, local calculations, and reminders need no Wishkeep service acc
 
 ## Install and connect
 
-1. Open **`Wishkeep-v1.3.0-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
-2. Open **Sync → Connect HoYoLAB**. Sign in on the visible official page and complete any verification there.
+1. Open **`Wishkeep-v1.3.1-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
+2. Open **Sync → Connect account for automatic import**. The visible official Genshin sign-in starts at `https://genshin.hoyoverse.com/en/gift`. Sign in and complete any verification there. No redemption code is needed, and Wishkeep does not redeem one.
 3. Tap **Connect signed-in account**. Wishkeep checks the Global game roles owned by that session. Select a server if prompted; an existing archive must match the selected UID.
-4. Inspect **What is available from the account**. Notes, characters, calculator data, and wishes have separate results. Signing in alone does not establish that every source is available.
-5. If wish access is missing, reopen the connection screen and use its optional **HoYoverse account** page with the same account, then connect again. This may supply the additional credential but is not guaranteed. The [history-link fallback](docs/CONNECTING.md#history-link-fallback) remains available.
-6. Leave account refresh enabled. Choose farming materials and a resin threshold in Reminders, and allow Android notifications.
+4. Leave **Automatic wish import** enabled. The first import starts after supported authorization; if you previously paused it, choose **Resume automatic import**. Inspect the wish card's actual status and last successful import, plus the separate Notes, character, and calculator results under **What is available from the account**.
+5. If the wish card asks for authorization, use **Authorize wish access** and the available **Genshin sign-in for automatic wishes** or **HoYoverse account** page with the same account. These routes cannot guarantee the required session on every account. **Use a history link instead** opens the [secondary fallback](docs/CONNECTING.md#history-link-fallback).
+6. Enable **Auto-refresh HoYoLAB readings** for resin and other account readings if wanted; this is separate from wish import. Choose farming materials and a resin threshold in Reminders, and allow Android notifications. Missing Notes access does not block authorized wishes.
 7. Open **Today → More of your adventure** for the new toolbox. Export UIGF JSON for wish history and the separate companion backup for saved teams/tasks/dates/bookmarks.
 
 This is an embedded first-party web sign-in, **not OAuth or an official third-party authorization grant**. Wishkeep has no custom game-password form and does not read password fields. Do not send passwords, login codes, cookies, or history URLs in chat or reports. [Account guide](docs/ACCOUNT_SYNC.md) · [Privacy](PRIVACY.md)
@@ -60,10 +62,10 @@ Supported facts are filled from the service after authentication. Goals, target 
 | Resin | Returned count, capacity, and recovery time replace the account reading; the value between polls is an estimate |
 | Characters and equipped gear | Battle Chronicle and calculator data; absent ascension, equipment, or invested talent fields remain unknown |
 | Selected-plan materials | Required and still-needed quantities only when the service confirms account material data; credited resources may include craftable items, and “Enough” does not reveal a full inventory stack |
-| Wishes | A valid `cookie_token_v2` / `account_id_v2` / `account_mid_v2` session can request temporary game-history authorization; otherwise use a complete history URL |
+| Wishes | With automatic import enabled, a valid `cookie_token_v2` / `account_id_v2` / `account_mid_v2` session can request temporary game-history authorization and start importing. Later checks reuse valid saved access and can renew an expired key through that session. A complete history URL is the fallback. |
 | Current Primogems/Fates and full inventory | **Unavailable through this integration.** Optional manual wallet and local inventory fields are separate from synced readings |
 
-Account background opportunities are requested about every **15 minutes**. Roster and account-driven wish checks are normally less frequent, about hourly; explicit refresh can request a deeper check. The separate saved-history-link scheduler requests hourly checks and throttled refresh on opening. Android controls execution, and connectivity, battery restrictions, force-stop, rate limits, and session expiry can delay or stop it. Fresh wishes must first be published by the game. [Android scheduling](https://developer.android.com/reference/android/app/job/JobInfo.Builder)
+Wish import checks when authorization becomes available, when the app opens and a check is due, and through its own requested **15-minute** background schedule. Fifteen minutes is the earliest periodic eligibility, not a guaranteed delivery time. Wish requests do not wait for a successful Notes refresh, and disabling account-reading refresh does not disable wish import. Notes have their own schedule; roster and companion sources are normally checked about hourly. Android controls execution, and connectivity, battery restrictions, force-stop, rate limits, and session expiry can delay or stop checks. Fresh wishes must first be published by the game. [Android scheduling](https://developer.android.com/reference/android/app/job/JobInfo.Builder)
 
 A basic HoYoLAB session can provide account readings without wish access. When the additional valid cookies are available, Wishkeep can request fresh wish authorization; this is not a permanent-login promise. Expired or challenged sessions require official sign-in again. A UID alone cannot authenticate an account, and no connection reconstructs records the game no longer returns. [Pinned implementation evidence](docs/SOURCES.md#account-integration-in-120)
 
@@ -79,7 +81,7 @@ The screen displays the latest **1,000** accepted wishes; exports retain the ful
 
 One linked game UID and one matching wish archive are supported per installation. The linked HoYoLAB UID binds history operations even when the wish archive is empty or has been cleared; cold start restores that binding before history mutations. Imports from another UID require **Disconnect account** first, as well as clearing an incompatible retained archive. To switch deliberately, export the archive, disconnect the linked account, erase existing wish history, then connect the other account. Disconnecting alone retains the archive and its UID. **Disconnect account** removes the account session and cached snapshot, cancels account work, clears its resin reading, and removes a history credential owned by that linker. An independently supplied history credential is preserved when it does not match the account-owned one.
 
-Account readings and wish refresh have separate controls. **Disconnect history** and **Erase wish history** pause automatic wish refresh while leaving the HoYoLAB connection and its UID binding intact. Account readings can continue. An explicit manual account refresh may retrieve supported wishes again; automatic wish work requires its switch to be enabled. Disable both refresh switches to stop both scheduled routes.
+Account readings and wish import have separate controls. **Disconnect history** and **Erase wish history** pause automatic wish import while leaving the HoYoLAB connection and its UID binding intact. Account readings, reconnecting, app reopening, and background jobs do not override that pause. Use **Resume automatic import** to restore automatic work, or deliberately request **Check for new wishes** for one check; a manual check does not enable the automatic preference. Disable both refresh switches to stop both scheduled routes.
 
 **Uninstalling or clearing Android app storage deletes local state.** Android app backup is disabled. A UIGF export contains UID, wishes, and timestamps; it excludes session cookies, history credentials, AI chat, reminder settings, plans, and wallet readings. Keep exports outside the app.
 

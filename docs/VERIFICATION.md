@@ -1,68 +1,67 @@
-# Wishkeep 1.3.0 — Verification
+# Wishkeep 1.3.1 — Automatic wish import verification
 
-Date: **6 December 2026**. Scope: the companion expansion described in [HOYOLAB_COVERAGE.md](HOYOLAB_COVERAGE.md), including the existing 1.2.1 audit fixes. Historical evidence remains in [VERIFICATION-v1.2.1.md](VERIFICATION-v1.2.1.md), [VERIFICATION-v1.2.0.md](VERIFICATION-v1.2.0.md), and [AUDIT-2026-12-06.md](AUDIT-2026-12-06.md).
+Date: **7 December 2026**. Scope: account-first automatic wish importing, independent scheduling, session renewal, cancellation and the related interface. The companion expansion and its prior evidence are preserved in [VERIFICATION-v1.3.0.md](VERIFICATION-v1.3.0.md); earlier audits remain linked there.
 
-**No physical Android phone, emulator, live HoYoLAB account or live model provider was used in this release's checks.** Compilation, fixtures and desktop browser tests establish the narrower results below; they do not establish successful device login, launcher operation or background notification delivery.
+**No physical Android phone, emulator, live HoYoLAB account or live model provider was used for these checks.** The results below cover source review, deterministic fixtures, the bundled interface in desktop Chromium, and Android package compilation. They do not establish successful official login, live wish authorization or background execution on a particular phone.
 
 ## Verified preview package
 
 | Item | Observed value |
 | --- | --- |
-| APK | `Wishkeep-v1.3.0-preview.apk` |
+| APK | `Wishkeep-v1.3.1-preview.apk` |
 | Package | `com.wishkeep.app` |
-| Version | 1.3.0, version code 6 |
+| Version | 1.3.1, version code 7 |
 | Minimum Android | Android 8.0 / API 26 |
 | Target / compile SDK | 35 |
-| Size | 9,802,405 bytes |
-| APK SHA-256 | `e2385a46d77ce6b3fe544a865ce005cfc89d68fbcb5737623c3c5e3cc6661b3e` |
+| Size | 9,810,597 bytes |
+| APK SHA-256 | `ac597bc2bcfc35b1e65d168fb52f19d795ce7b7fd673db3cdc95e78ca4645fae` |
 | Signing certificate SHA-256 | `d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565` |
 | Signature verification | APK v2 and v3 passed |
 | ZIP alignment | Passed |
-| Asset identity | All 395 packaged assets exactly match source; 128 character pictures, 243 weapon pictures and 3 offline notice files verified |
+| Asset identity | All 395 packaged assets match source; 128 character images, 243 weapon images and three offline notices verified |
 
-The SDK path compiled **41 application Java files plus generated `R.java`**, linked all Android resources, ran D8, aligned and signed the preview. The APK manifest identifies the expected widget component and adds no calendar, storage, contacts, microphone, location or accessibility permission. It uses the existing preview certificate; the GitHub debug artifact has its own debug signing identity.
+The direct SDK build compiled **42 application Java files plus generated `R.java`**, linked resources, ran D8, aligned and signed the APK. It retains the existing preview signing certificate. The GitHub debug artifact uses its own debug signing identity; it is not interchangeable as an update to this preview without Android accepting that identity.
 
-## Automated checks
+## Automated results
 
 | Check | Result | Scope |
 | --- | --- | --- |
-| History/import/pity | 77 assertions passed | Synthetic UID, history, pagination, import and uncertainty boundaries |
-| Reminder rules | 88 assertions passed | Fixed clocks, daily reset, domain dates, resin and notification bookkeeping |
-| Planner logic | 67 assertions plus all 371 recipes passed | Offline character, weapon, artifact and talent calculations |
-| Ten native protocol suites | 548 assertions passed | Existing AI/plan/wallet/diagnostics/account/resin/login/identity boundaries plus Chronicle and companion |
-| Companion JavaScript logic | 88 assertions passed | Server recurrence, dates, safe URLs, catalog selection, materials and teams |
-| Journal arithmetic | Passed | Wallet separation, unknown balances, account/manual resin and clock rules |
-| Seven browser suites | 78 scenario groups passed | Existing UI/account/privacy regressions plus 10 companion scenarios |
-| Mock-provider AI relay | 15 groups passed | No live model calls; authentication, quotas, tool context, cancellation and source boundaries |
-| Targeted accessibility review | 14 scans passed with no confirmed violations | Seven companion tabs at 393px and 320px; axe-core 4.14.1, keyboard checks and screenshot review |
-| Asset/license verifier | Passed | Pinned image hashes, readable license notices and APK/source byte equality |
-| Whitespace checks | Passed | `git diff --check` |
+| History/import/pity | 77 assertions passed | UID binding, history pagination/import/export, deduplication and incomplete-history rules |
+| Reminder rules | 88 assertions passed | Fixed clocks, game resets, resin and notification bookkeeping |
+| Planner logic | 67 assertions and all 371 recipes passed | Character, weapon, artifact and talent calculations |
+| Eleven native protocol suites | 610 assertions passed | Includes 51 login-policy and 49 new automatic-wish policy assertions |
+| Companion JavaScript logic | 88 assertions passed | Server recurrence, dates, safe URLs, materials and teams |
+| Journal arithmetic | Passed | Manual wallet separation, account resin, unknown values and clock rules |
+| Eight browser suites | 85 scenario groups passed | Existing 78 groups plus seven automatic-wish scenarios |
+| Mock-provider AI relay | 15 groups passed | Request boundaries, quotas, tool context, cancellation and provider failures |
+| Asset/license verifier | Passed | Image hashes, readable offline notices and APK/source byte equality |
+| Source whitespace | Passed | `git diff --check` |
 
-The explicitly counted arithmetic/protocol assertions total **868**, excluding unnumbered journal/recipe checks, browser scenarios and relay groups. Counts represent individual test assertions, not independent real-world account or phone sessions.
+The counted arithmetic/protocol inventory is **930 assertions**. Browser groups, relay groups, unnumbered journal checks and recipe traversal are separate; none represents a real account or phone session. The [test guide](TESTING.md) gives the commands and suite inventory.
 
-The new companion scenarios cover all seven secondary tabs, missing versus zero readings, hostile text and links, team editing/duplicate prevention, catalog filters, Monday 04:00 resets, invalid/missing server behavior, personal-calendar handoff, bookmark persistence, replacement confirmation, and Demo isolation for saved data and unsaved drafts. They also check team/catalog-to-planner confirmation, farming-reminder payloads, and names-only AI question preparation without sending.
+The new policy tests exercise first authorization, existing-link fallback, key reuse, renewal eligibility, rejected authorization, pause and explicit one-time refresh, short manual cooldowns, persisted automatic eligibility, clock rollback, invalid timestamps, unreadable metadata and the nine-field public state. These are pure policy checks; they do not execute Android JobScheduler, SQLite, CookieManager or Keystore.
 
-The accessibility review caught and fixed a skipped heading level and invisible checklist checkboxes caused by the global input reset. Native appearance and keyboard state have regression assertions. Automated incomplete checks and screenshot review do not establish Android TalkBack, large-font or launcher accessibility certification.
+The new interface checks cover account-first setup, native bridge routing, source/last-success/earliest-eligibility labels, importing/paused/waiting/error states, a pause during active importing, blocking re-enable until cancellation finishes, explicit fallback-link handling and Demo isolation. Setup layouts fit 320, 360, 393 and 430 px; the authorization control remains a usable touch target. The core 12-group interface suite was rerun after the active-pause correction. Portable results are in [auto-wish-ui.json](automatic-wishes-v1.3.1/auto-wish-ui.json) and [assets.json](automatic-wishes-v1.3.1/assets.json).
 
-## Reliability and privacy corrections made during this expansion
+## Reliability changes reviewed
 
-- Optional-source authentication rejection remains scoped to that source and an overall partial state; valid core Notes/roster readings continue. Public-feed success cannot clear core expiry.
-- Each source has its own hourly eligibility, bounded UTF-8 payload and last-success timestamp. Account snapshot persistence succeeds before a fresh source replaces the in-memory reading.
-- Diary UID/server/month must match the request. Income is never treated as wallet balance. Check-in and daily-income labels explicitly describe the cached reading.
-- Exploration percentages above 100 remain visible if returned; only the visual bar is clamped.
-- Workspace imports enforce a 1 MiB file limit, 32-level JSON preflight, complete Unicode, atomic schema validation and an opening-revision check. Invalid or stale replacements retain saved data.
-- External source links and bookmarks reject common credential/account parameters, including repeated encoding. Account response HTML and remote images are not injected into the local interface.
-- Demo uses separate temporary companion state, hides private entries and unfinished drafts, restores personal drafts, and blocks native/external actions.
-- Recurring checkboxes remain disabled without a valid game server; one-time tasks remain available.
+- Wish work owns its own client, worker, generation, deadline and completion, separate from Notes and optional account sources. A scheduled wish job remains active through authorization and the complete import.
+- Automatic entry points preserve the player's pause. The dedicated explicit wish check permits one import without enabling future automatic checks. Cancelling a Notes check does not cancel wish work.
+- Existing credentials are reused first. Expiry can trigger one authorization renewal in that run; a sign-in notification is issued only after renewal is unavailable or rejected.
+- HTTP 403 remains retryable. HTTP 401 and the verified authentication/verification responses can require a new official sign-in. A rejected renewal credential does not disable a working saved history link.
+- Account/source classification is bound to the actual encrypted credential fingerprint. It does not grant access by itself. Metadata sent to the interface excludes session cookies, history URLs and credential hashes.
+- UI state reads use cached archive metadata. Archive/network locks are not acquired while holding the account state lock; immediate preference updates do not overwrite a newly completed archive snapshot.
+- A verified reconnect atomically detaches an old-session wish operation. Its cancellation and completion run outside the account lock, preventing an operation from remaining permanently busy after its session changes.
+- The additional visible Genshin sign-in origin uses the same exact-host/TLS rules. Same-account basic credentials survive a wish-first login, and mismatched third-origin sessions are rejected.
+
+An independent final source review found no remaining release-blocking issue in those corrections. This review is not a substitute for runtime concurrency testing on Android.
 
 ## GitHub build gate
 
-[GitHub run 47683371759](https://github.com/manula961/wishkeep/actions/runs/47683371759) passed for source commit `126ed533f45add3a7e216f02f523f5898128bfaf`: all seven UI suites, core/reminder/protocol/logic/relay checks, Gradle debug assembly, Android lint and packaged-asset verification. The downloaded report artifact was verified against GitHub's SHA-256 digest. Its [initial lint report](companion-v1.3.0/android-lint-initial.json) has 0 errors and 23 warnings. Three small-text widget warnings and one redundant SDK check were subsequently corrected; the follow-up source runs through the same gate. The remaining warnings include intentional synchronous commit acknowledgment, existing login-screen localization, WebView setup, application-context singletons, target-API age and the existing boot receiver review.
+The [Android workflow](../.github/workflows/android.yml) runs the same core, reminder, protocol, logic, relay and eight browser suites, followed by Gradle assembly, Android lint and packaged-asset verification. Inspect the [Actions run for the exact commit](https://github.com/manula961/wishkeep/actions) before treating CI as passed. This report records the local results available when the release source was prepared; an earlier release's CI or lint result is not evidence for this revision.
 
-Portable evidence: [companion scenarios](companion-v1.3.0/companion-ui.json), [14 accessibility scans](companion-v1.3.0/companion-accessibility.json), and [APK assets](companion-v1.3.0/assets.json).
+## Device acceptance still required
 
-## Still requires device and account acceptance
+The [phone guide](PHONE_TEST.md) includes first sign-in, supported wish-cookie acquisition, game-role validation, initial import, repeat import/deduplication, automatic expiry renewal, sign-in-required fallback, Notes independence, pause persistence, cancellation and screen-off/reboot scheduling. These checks were not performed on a real device here.
 
-Official sign-in and verification challenges, the availability of all 11 new account sources, fresh wish authorization, manufacturer-specific scheduling, widget launcher layout/refresh, Android Keystore persistence, document-provider import/export and installed-calendar handoff need testing on a device. The new APIs are community-documented read integrations; service access and behavior can change.
-
-The app's **Sync → Test this phone** diagnostics remain available. They test isolated local Android resources and explicit test notifications; they do not automatically prove game-account access. [Phone acceptance guide](PHONE_TEST.md) and [running the checks](TESTING.md) provide the exact next steps.
+Automatic import is conditional on valid authorized access. A UID or basic HoYoLAB session alone may be insufficient, official verification may need the player's input, and Android controls background execution. New wishes must be published by the service before any tracker can import them. The protocol and platform evidence is recorded in [SOURCES.md](SOURCES.md).

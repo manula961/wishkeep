@@ -1,4 +1,4 @@
-# Using Wishkeep 1.3.0
+# Using Wishkeep 1.3.1
 
 **Traveler’s Journal** is the B redesign: a light paper surface, green controls, clear source labels, character/weapon art, and short animations that respect reduced-motion preferences. The main navigation is **Today**, **Wishes**, **Enhance**, **Ask AI**, and **Sync**; the header bell opens Reminders. Bundled pictures and the local planner work offline. [Artwork attribution](../third-party/ARTWORK.md)
 
@@ -26,11 +26,27 @@ Companion data is stored in a separate encrypted native workspace. Demo hides sa
 
 ## Connect the account first
 
-Open **Sync → Connect HoYoLAB**, sign in on the official page, then tap **Connect signed-in account**. The native app verifies the returned Global game roles. Choose the appropriate server if prompted. An existing wish archive must match the UID. [Step-by-step connection guide](CONNECTING.md)
+Open **Sync → Connect account for automatic import**, sign in on the visible official Genshin page, then tap **Connect signed-in account**. The native app verifies the returned Global game roles. Choose the appropriate server if prompted. An existing wish archive must match the UID. The page starts at `https://genshin.hoyoverse.com/en/gift`; no redemption code is needed or redeemed by Wishkeep. **Connect HoYoLAB** remains available for account readings. [Step-by-step connection guide](CONNECTING.md)
 
 Read the source rows under **What is available from the account**. Notes, owned characters, calculator access, and wishes can succeed or fail independently. A saved or expired reading keeps its timestamp. “Not shared” is not zero. The complete account scope and limitations are in [ACCOUNT_SYNC.md](ACCOUNT_SYNC.md).
 
-Leave **Auto-refresh HoYoLAB readings** on for best-effort scheduled reads. Wish history has its own switch. Account login and the optional additional HoYoverse account session can enable automatic wish authorization, but a complete game-generated history URL remains available when the session lacks it.
+Leave **Auto-refresh HoYoLAB readings** on for best-effort scheduled resin and other account reads. **Automatic wish import** is separate: unavailable Notes or disabled account-reading refresh must not prevent authorized wish imports.
+
+## Let wish history import automatically
+
+With **Automatic wish import** enabled, a supported verified session starts the first import after connection. Wishkeep then checks when the app opens and work is due, plus requested **15-minute** background opportunities. It reuses valid saved history authorization and can renew an expired key through an adequate linked session. The native schedule controls actual requests; the interface does not invent progress, timestamps, or imported records.
+
+The official sign-in must supply the supported additional wish credentials. Neither a UID nor a basic HoYoLAB session guarantees that access, and the Genshin or HoYoverse sign-in route may still leave it unavailable. If asked, choose **Authorize wish access** and finish the official verification. **Use a history link instead** contains the secondary game-generated URL fallback. Connecting that link once permits automatic reuse while it stays valid. [Authorization and renewal requirements](ACCOUNT_SYNC.md#wish-authorization-has-a-separate-requirement)
+
+| Wish card result | What it means |
+| --- | --- |
+| Importing | Native wish work is running; wait for its actual result |
+| Waiting / ready | Automatic import is enabled and access is available or a due check is pending; the last successful import identifies freshness |
+| Paused | Automatic work is off; choose **Resume automatic import** deliberately |
+| Authorization required | Complete official sign-in or provide a valid fallback link |
+| Needs attention | Read the native error and retry when appropriate; a prior successful import keeps its timestamp |
+
+An eligibility time is the earliest another check may start. Android battery/network policy and the game's publication delay can postpone visible changes. **Check for new wishes** requests a wish-only refresh, subject to a short cooldown. It does not enable a paused automatic preference. Disconnecting history or erasing the archive pauses automatic imports, and later account refreshes, sign-ins, app openings, and scheduled jobs preserve that pause. A fresh sign-in may be needed when the stored account session expires; automatic import does not mean unattended login.
 
 ## Start with Today
 
@@ -117,4 +133,4 @@ Demo hides personal AI chat, the unsent question draft, and connection settings,
 
 Use **Sync → Test this phone → Run phone checks**, then the separate test-notification control. A report excludes credentials and personal account data. It does not test a real sign-in or prove scheduled delivery. [Phone guide](PHONE_TEST.md) · [Completed verification](VERIFICATION.md)
 
-Version 1.3.0 uses versionCode 6. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish refresh; explicit manual account refresh can retrieve supported wishes again. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)
+Version 1.3.1 uses versionCode 7. Android updates require a compatible package/signature. **Export JSON** backs up wishes only; it excludes sessions, account snapshots, chat, reminders, plans, and wallets. Uninstalling or clearing storage removes local data. Disconnect history and Erase wish history pause automatic wish import; only a deliberately requested wish check or resuming the preference can import again when access is available. The linked UID still binds an empty or cleared archive, including after restart. Disconnect the account before importing another UID, and clear an incompatible retained archive deliberately. [Privacy and controls](../PRIVACY.md)

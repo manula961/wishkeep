@@ -19,26 +19,12 @@ public final class AccountJobService extends JobService {
             try { if (!new JSONObject(json).optBoolean("loaded")) return; }
             catch (Exception ignored) { return; }
             if (readyObserver != null) controller.remove(readyObserver); readyObserver = null;
-            if (!stopped) token = controller.refreshBackground(retry -> finishAfterWishes(parameters, retry, run));
+            if (!stopped) token = controller.refreshBackground(retry -> {
+                if (!stopped && run == generation) jobFinished(parameters, retry);
+            });
         };
         controller.observe(readyObserver);
         return true;
-    }
-    private void finishAfterWishes(JobParameters parameters, boolean retry, long run) {
-        if (stopped || run != generation) return;
-        AccountController controller = AccountController.get(this);
-        try {
-            if (!new JSONObject(controller.state()).optBoolean("wishBusy")) { jobFinished(parameters, retry); return; }
-        } catch (Exception ignored) { jobFinished(parameters, retry); return; }
-        // Keep Android's job allowance while the account-owned import continues on SyncCoordinator.
-        readyObserver = json -> {
-            if (stopped || run != generation) return;
-            try { if (new JSONObject(json).optBoolean("wishBusy")) return; }
-            catch (Exception ignored) { }
-            if (readyObserver != null) controller.remove(readyObserver); readyObserver = null;
-            if (!stopped) jobFinished(parameters, retry);
-        };
-        controller.observe(readyObserver);
     }
     @Override public boolean onStopJob(JobParameters parameters) {
         stopped = true; generation++; removeReadyObserver();

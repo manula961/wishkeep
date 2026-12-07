@@ -383,7 +383,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     private void showGuide() {
         runOnUiThread(() -> new AlertDialog.Builder(this)
             .setTitle("Connect your Genshin account")
-            .setMessage("1. In Sync, choose Connect HoYoLAB. Sign in on the official page, then tap Connect signed-in account. Select your Global game role if asked. A UID alone cannot connect.\n\n2. Check each source result. Supported account readings and levels refresh automatically when enabled. Wish authorization needs additional account-session access; basic HoYoLAB access may not supply it.\n\n3. If wishes remain unavailable, use a game-generated history URL. An independent Android tool such as Ascent or a PC history exporter can help obtain it. Paste the private URL into Wishkeep → Sync → Connect, and keep Wishkeep open for the first import. Follow the tool’s guide; device support varies.\n\nAccount readings and wish history have separate automatic-refresh switches. Android can delay background work, and new wishes appear only after the game publishes them. Reconnect an expired session or supply a fresh history link when requested.\n\nCurrent Primogem/Fate balances and a complete inventory are not available through this connection. The app keeps those fields visibly separate.\n\nOnly enter your password on the official sign-in page. Keep session cookies and history URLs private; do not paste them into a chat or report.")
+            .setMessage("1. In Sync, open Automatic Wish History and choose the official sign-in action. Sign in to your Genshin account, then tap Connect signed-in account. No code redemption is needed. Select your Global game role if asked.\n\n2. Wishkeep checks wish access and automatically starts importing when your session supports it and automatic import is enabled. Keep the app open for the first import. Afterward, it reuses your saved connection and renews temporary wish access when your signed-in session permits.\n\n3. Wishes refresh independently of resin and other account readings. Background checks become eligible after 15 minutes; Android can delay them. New wishes appear only after the game publishes them. Pausing automatic import stays in effect until you resume it; Check for new wishes requests one refresh.\n\nIf wish access needs attention, complete the official sign-in again. A basic HoYoLAB session or UID alone may not provide wish authorization. The history-link form under Use a history link instead remains a fallback; the Android and PC guides below explain obtaining a game-generated link.\n\nCurrent Primogem/Fate balances and a complete inventory are not available through this connection. Only enter your password on the official sign-in page. Keep session cookies and history URLs private; do not paste them into a chat or report.")
             .setPositiveButton("Android guide", (dialog, which) -> openExternal("https://github.com/4o3F/Ascent"))
             .setNeutralButton("PC guide", (dialog, which) -> openExternal("https://snaphutaorp.org/en/features/wish-export"))
             .setNegativeButton("Close", null).show());
@@ -400,6 +400,13 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         @JavascriptInterface public String getAccountState() { return account.state(); }
         @JavascriptInterface public void connectAccount() {
             runOnUiThread(() -> startActivity(new Intent(MainActivity.this, AccountLoginActivity.class)));
+        }
+        @JavascriptInterface public void connectWishAccount() {
+            runOnUiThread(() -> startActivity(new Intent(MainActivity.this, AccountLoginActivity.class)
+                    .putExtra(AccountLoginActivity.EXTRA_WISH_ACCESS, true)));
+        }
+        @JavascriptInterface public void refreshWishHistory() {
+            if (accountReadyForHistory()) account.refreshWishHistory(true, false, null);
         }
         @JavascriptInterface public void refreshAccount() { account.refresh(); }
         @JavascriptInterface public void refreshChronicle(String source, int month) { account.refreshChronicle(source, month); }
@@ -525,25 +532,33 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
                 openExternal(CompanionProtocol.safeUrl(address));
             } catch (Exception ignored) { onError("This source link cannot be opened safely."); }
         }
-        @JavascriptInterface public void sync() { if (accountReadyForHistory()) coordinator.sync(null, false, null); }
+        @JavascriptInterface public void sync() { if (accountReadyForHistory()) account.refreshWishHistory(true, false, null); }
         @JavascriptInterface public void connect(String url) {
             if (!accountReadyForHistory()) return;
             if (url == null || url.length() > 32_768) { onError("Paste a complete Genshin wish-history URL."); return; }
             coordinator.sync(url.trim(), false, retry -> {
                 if (!retry) { SyncScheduler.clearNotice(MainActivity.this); requestNotificationsIfNeeded(); }
+                account.onWishPreferencesChanged();
             });
         }
         @JavascriptInterface public void setAutoSync(boolean enabled) {
-            coordinator.run("Updating refresh settings…", false, repo -> repo.setAutoSync(enabled), retry -> {
-                if (!retry && enabled) requestNotificationsIfNeeded();
-            });
+            if (!accountReadyForHistory()) return;
+            new WishRepository(MainActivity.this).setAutoSync(enabled);
+            if (!enabled) account.cancelWishRefresh(0);
+            coordinator.refreshPreferences();
+            account.onWishPreferencesChanged();
+            if (enabled) requestNotificationsIfNeeded();
         }
         @JavascriptInterface public void disconnect() {
-            coordinator.run("Disconnecting wish history…", false, repo -> { repo.setAutoSync(false); repo.disconnect(); }, retry -> SyncScheduler.clearNotice(MainActivity.this));
+            coordinator.run("Disconnecting wish history…", false, repo -> { repo.setAutoSync(false); repo.disconnect(); }, retry -> {
+                SyncScheduler.clearNotice(MainActivity.this); account.onWishPreferencesChanged();
+            });
         }
         @JavascriptInterface public void clearData() {
             if (!accountReadyForHistory()) return;
-            coordinator.run("Clearing local history…", false, repo -> { repo.clearData(); repo.setAutoSync(false); }, retry -> SyncScheduler.clearNotice(MainActivity.this));
+            coordinator.run("Clearing local history…", false, repo -> { repo.clearData(); repo.setAutoSync(false); }, retry -> {
+                SyncScheduler.clearNotice(MainActivity.this); account.onWishPreferencesChanged();
+            });
         }
         @JavascriptInterface public void openGuide() { showGuide(); }
         @JavascriptInterface public void importFile() {

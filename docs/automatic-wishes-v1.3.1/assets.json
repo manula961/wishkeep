@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "images": {
+    "characters": 128,
+    "weapons": 243
+  },
+  "imageBytes": 9387852,
+  "offlineNotices": 3,
+  "sourceAssets": 395,
+  "apkVerified": true,
+  "apkSha256": "ac597bc2bcfc35b1e65d168fb52f19d795ce7b7fd673db3cdc95e78ca4645fae"
+}

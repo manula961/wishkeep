@@ -29,7 +29,7 @@
   function note(parent, text, small) { var e = n('p', 'account-note' + (small ? ' small' : ''), text); parent.appendChild(e); return e; }
   function invoke(method, args) {
     if (demo()) { ui.toast('Exit demo to use your linked account.'); return false; }
-    if (!native || typeof native[method] !== 'function') { ui.toast('Install Wishkeep 1.2 on Android to connect an account.'); return false; }
+    if (!native || typeof native[method] !== 'function') { ui.toast('Open the latest Wishkeep Android app to connect an account.'); return false; }
     try { native[method].apply(native, args || []); return true; }
     catch (e) { ui.toast('The account action could not start. Reopen the app and try again.'); return false; }
   }
@@ -61,7 +61,7 @@
     var panel = n('section', 'account-section'); panel.setAttribute('aria-label', 'Linked game account'); mount.appendChild(panel);
     if (!state.configured) {
       heading(panel, 'Your game, connected', 'disconnected');
-      note(panel, 'Bring in account readings, owned characters and equipment. Check upgrade material shortages against your account.');
+      note(panel, 'Connect your account for automatic wish import, supported readings, owned characters and upgrade-material checks. Wish access requires the appropriate official authorization.');
       var connect = button('Connect your account', function () { ui.go('sync'); var node = document.getElementById('account-sync-mount'); if (node) node.scrollIntoView({ block: 'start' }); }, true);
       panel.appendChild(connect); return;
     }
@@ -114,7 +114,7 @@
     var panel = n('section', 'account-section'); panel.setAttribute('aria-label', 'HoYoLAB account connection'); mount.appendChild(panel);
     heading(panel, 'Your game account', demo() ? 'disconnected' : state.busy ? 'busy' : state.status || 'disconnected', demo() ? 'Hidden in demo' : state.busy ? 'Working…' : undefined);
     if (demo()) { note(panel, 'Your real account, resin readings and character data stay hidden in Demo. Exit Demo to connect or refresh.'); return; }
-    if (!availableBridge()) { note(panel, 'Install Wishkeep 1.2 on Android to sign in on HoYoLAB’s official page and connect supported account data.'); return; }
+    if (!availableBridge()) { note(panel, 'Open the latest Wishkeep Android app to sign in on HoYoLAB’s official page and connect supported account data.'); return; }
     if (state.error) panel.appendChild(n('p', 'account-error', state.error));
     if (state.status === 'choosing_role') {
       note(panel, 'Choose the Genshin server to use with this installation. An existing wish archive must belong to the same UID.');
@@ -134,7 +134,7 @@
       var label = n('label', 'account-toggle'); label.appendChild(n('span', '', 'Auto-refresh HoYoLAB readings'));
       var toggle = n('input'); toggle.id = 'account-auto-sync'; toggle.type = 'checkbox'; toggle.checked = state.autoSync === true; toggle.disabled = !!state.busy;
       toggle.addEventListener('change', function () { invoke('setAccountAutoSync', [toggle.checked]); }); label.appendChild(toggle); panel.appendChild(label);
-      note(panel, 'Android schedules account readings about every 15 minutes and the roster less often. Wish history has its own refresh switch below. Network, session and battery restrictions can delay checks.', true);
+      note(panel, 'This switch controls account readings. The Automatic wish import switch above controls your wish archive separately. Android, network availability and the account session affect both schedules.', true);
     }
     if (state.busy) { var cancel = button('Cancel this account check', function () { invoke('cancelAccountSync'); }); actions.appendChild(cancel); }
     var sources = n('details', 'account-details'); sources.open = state.configured === true; sources.appendChild(n('summary', '', 'What is available from the account')); panel.appendChild(sources);
@@ -144,7 +144,7 @@
       if (data.updatedAt > 0) message += ' ' + when(data.updatedAt) + '.';
       row.appendChild(n('p', '', message)); sources.appendChild(row);
     });
-    note(sources, 'Material checks return what is still needed for a selected upgrade. “Enough” does not reveal the full stack size. Wish authorization needs additional account cookies and can require a fresh sign-in.', true);
+    note(sources, 'Material checks return what is still needed for a selected upgrade. “Enough” does not reveal the full stack size. The wish-import card above shows whether automatic history access is ready or needs official authorization.', true);
     if (state.configured) {
       roster(panel);
       var manage = n('div', 'account-actions'); panel.appendChild(manage);

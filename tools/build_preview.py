@@ -40,7 +40,7 @@ def main():
     manifest.write(OUT / "AndroidManifest.xml", encoding="utf-8", xml_declaration=True)
     run([TOOLS / "aapt2", "link", "-o", OUT / "resources.apk", "--manifest", OUT / "AndroidManifest.xml",
          "-I", PLATFORM, "--java", OUT / "generated", "--min-sdk-version", "26", "--target-sdk-version", "35",
-         "--version-code", "6", "--version-name", "1.3.0", "-A", source / "assets", OUT / "resources.zip"])
+         "--version-code", "7", "--version-name", "1.3.1", "-A", source / "assets", OUT / "resources.zip"])
     files = sorted((source / "java").rglob("*.java")) + sorted((OUT / "generated").rglob("*.java"))
     compiler = ["javac"] if shutil.which("javac") else ["java", "-m", "jdk.compiler/com.sun.tools.javac.Main"]
     run(compiler + ["-encoding", "UTF-8", "-source", "8", "-target", "8", "-Xlint:-options", "-bootclasspath",
@@ -61,7 +61,7 @@ def main():
              "-alias", "wishkeep-preview", "-keyalg", "RSA", "-keysize", "2048", "-validity", "10000",
              "-dname", "CN=Wishkeep Preview, O=Personal Project, C=LK"])
         keystore.chmod(0o600)
-    output = OUT / "Wishkeep-v1.3.0-preview.apk"
+    output = OUT / "Wishkeep-v1.3.1-preview.apk"
     run([TOOLS / "apksigner", "sign", "--ks", keystore, "--ks-key-alias", "wishkeep-preview", "--ks-pass", "pass:android",
          "--key-pass", "pass:android", "--out", output, OUT / "aligned.apk"])
     run([TOOLS / "apksigner", "verify", "--verbose", "--print-certs", output])

@@ -3,6 +3,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var native = typeof window.WishKeep !== 'undefined';
   var actual = emptyState();
+  var linkedAccount = {};
   var sample = null;
   var demo = !native;
   var selectedBanner = '301';
@@ -23,6 +24,28 @@
     ].map(function (b) { return Object.assign({ total: 0, fiveStars: 0, fourStars: 0, pity5: 0, pity4: 0, known5: false, known4: false }, b); }), wishes: [], historyTruncated: false, historyMayHaveGaps: false };
   }
   function state() { return demo ? getSample() : actual; }
+  function wishImport() {
+    if (demo) return null;
+    var value = linkedAccount && linkedAccount.wishImport;
+    if (!value || typeof value !== 'object' || Array.isArray(value) || ['paused', 'waiting', 'importing', 'ready', 'sign_in_required', 'error'].indexOf(value.status) < 0) return null;
+    return {
+      status: value.status, source: ['account', 'history_link', 'none'].indexOf(value.source) >= 0 ? value.source : 'none',
+      automatic: value.automatic === true, canRenew: value.canRenew === true, needsSignIn: value.needsSignIn === true, busy: value.busy === true,
+      lastSync: Number.isSafeInteger(value.lastSync) && value.lastSync > 0 && value.lastSync < 4102444800000 ? value.lastSync : 0,
+      nextCheckAt: Number.isSafeInteger(value.nextCheckAt) && value.nextCheckAt > 0 && value.nextCheckAt < 4102444800000 ? value.nextCheckAt : 0,
+      message: typeof value.message === 'string' ? value.message.slice(0, 1500) : ''
+    };
+  }
+  function accountBridge() { return native && typeof window.WishKeep.getAccountState === 'function'; }
+  function checkWishes() {
+    if (demo) { showToast('Exit demo to refresh your own wishes.'); return; }
+    if (!state().hasConnection && !linkedAccount.configured) { go('sync'); return; }
+    invoke(native && typeof window.WishKeep.refreshWishHistory === 'function' ? 'refreshWishHistory' : 'sync');
+  }
+  function authorizeWishes() {
+    if (demo) { showToast('Exit demo to authorize your own wish history.'); return; }
+    invoke(native && typeof window.WishKeep.connectWishAccount === 'function' ? 'connectWishAccount' : 'connectAccount');
+  }
   function cleanState(input) {
     var base = emptyState();
     if (!input || typeof input !== 'object') return base;
@@ -45,7 +68,7 @@
   function invoke(method, arg) {
     if (demo) { showToast('Exit demo to connect and manage your own history.'); return; }
     if (!native || typeof window.WishKeep[method] !== 'function') { showToast('Open Wishkeep on Android to use this feature.'); return; }
-    if (actual.busy && method !== 'openGuide') { showToast('Please wait for the current operation to finish.'); return; }
+    if ((actual.busy || wishImport() && wishImport().busy) && method !== 'openGuide' && !(method === 'setAutoSync' && arg === false)) { showToast('Please wait for the current operation to finish.'); return; }
     try { if (arg === undefined) window.WishKeep[method](); else window.WishKeep[method](arg); }
     catch (error) { showToast('Could not start that action. Please try again.'); }
   }
@@ -67,19 +90,24 @@
     if (value) showToast('Demo preview. These sample wishes are separate from your account.', 4500);
   }
   function render() {
+    if (!demo && window.WishAccount && typeof window.WishAccount.snapshot === 'function') {
+      var latestAccount = window.WishAccount.snapshot();
+      if (latestAccount && typeof latestAccount === 'object' && !latestAccount.demo) linkedAccount = latestAccount;
+    }
     var s = state();
-    var busy = !demo && Boolean(s.busy);
+    var automatic = wishImport();
+    var busy = !demo && Boolean(s.busy || automatic && automatic.busy);
     $('demo-bar').hidden = !demo; $('sync-demo-notice').hidden = !demo; $('busy-bar').hidden = !busy;
     text('busy-message', s.progress || 'Refreshing wishes…');
     $('header-sync').classList.toggle('is-syncing', busy);
     $('header-sync').disabled = busy;
-    var status = busy ? 'busy' : String(s.connectionStatus || 'disconnected');
-    var statusText = demo ? 'Sample account' : busy ? 'Refreshing history' : status === 'ready' ? 'History connected' : status === 'expired' ? 'Fresh link needed' : status === 'error' ? 'Refresh needs attention' : 'Not connected';
+    var status = busy ? 'busy' : automatic ? automatic.status === 'sign_in_required' ? 'expired' : automatic.status === 'paused' ? 'disconnected' : automatic.status : String(s.connectionStatus || 'disconnected');
+    var statusText = demo ? 'Sample account' : busy ? 'Importing wishes' : automatic ? ({ paused: 'Wish import paused', waiting: 'Waiting to import', importing: 'Importing wishes', ready: 'Automatic wish import', sign_in_required: 'Wish authorization needed', error: 'Wish import needs attention' })[automatic.status] : status === 'ready' ? 'History connected' : status === 'expired' ? 'Wish access needs renewal' : status === 'error' ? 'Refresh needs attention' : 'Not connected';
     $('overview-status').className = 'status-pill ' + (demo ? 'ready' : status);
     replace($('overview-status'), [element('i'), document.createTextNode(statusText)]);
     text('overview-uid', s.uid ? (demo ? 'DEMO UID ' : 'UID ') + String(s.uid) : 'GENSHIN IMPACT');
     text('total-wishes', formatNumber(s.total)); text('total-five', formatNumber(s.fiveStars)); text('total-four', formatNumber(s.fourStars));
-    $('connect-invite').hidden = demo || Boolean(s.hasConnection);
+    $('connect-invite').hidden = demo || Boolean(s.hasConnection) || linkedAccount.configured === true;
     $('try-demo').hidden = demo || integer(s.total) > 0;
     $('nav-attention').hidden = demo || ['expired', 'error'].indexOf(status) < 0;
     renderBanners(s); renderPity(s); renderRecent(s); renderConnection(s);
@@ -88,11 +116,13 @@
     var locked = demo || busy;
     ['sync-now', 'connect-submit', 'auto-sync-toggle', 'import-file', 'export-file', 'disconnect', 'clear-data'].forEach(function (id) { $(id).disabled = locked; });
     $('history-url').disabled = locked;
-    $('sync-now').disabled = locked || !s.hasConnection;
+    $('sync-now').disabled = locked || !s.hasConnection && linkedAccount.configured !== true;
     $('disconnect').disabled = locked || !s.hasConnection;
     $('export-file').disabled = locked || !integer(s.total);
     $('clear-data').disabled = locked || (!integer(s.total) && !s.hasConnection);
     $('auto-sync-toggle').checked = Boolean(s.autoSync);
+    $('auto-sync-toggle').disabled = demo || busy && !s.autoSync;
+    renderAutomaticControls(s, locked);
     if (lastTotal !== null && !demo && integer(s.total) > lastTotal && !busy) showToast((integer(s.total) - lastTotal) + ' new wishes saved.');
     if (!busy) lastTotal = integer(s.total);
     document.dispatchEvent(new CustomEvent('wishkeep:state', { detail: { state: demo ? getSample() : actual, demo: demo } }));
@@ -192,14 +222,32 @@
   }
   function renderConnection(s) {
     var status = String(s.connectionStatus || 'disconnected');
-    text('connection-title', demo ? 'Sample connection' : status === 'expired' ? 'Time for a fresh link' : status === 'error' ? 'Refresh needs attention' : s.hasConnection ? 'History connected' : 'Connect your game');
-    text('connection-account', s.uid ? (demo ? 'Demo UID ' : 'Genshin UID ') + String(s.uid) : s.hasConnection ? 'Wish-history link saved' : 'No history link connected');
-    $('connection-dot').className = 'connection-dot ' + status;
-    var message = demo ? 'This is a preview of a connected account. Your own data will stay separate from these sample wishes.' : s.statusMessage || (s.hasConnection ? 'Your history link is ready. Automatic refresh checks for new wishes while this link stays valid.' : 'Add your Genshin wish-history link to import your wishes directly from the game’s history service.');
+    var automatic = wishImport();
+    var titles = { paused: 'Automatic import is paused', waiting: 'Waiting for the next import', importing: 'Importing your wishes…', ready: 'Your wishes update automatically', sign_in_required: linkedAccount.configured ? 'Authorize wish-history access' : 'Connect once. Keep your wishes.', error: 'Wish import needs attention' };
+    text('connection-title', demo ? 'Sample connection' : automatic ? titles[automatic.status] : !s.autoSync ? 'Automatic import is paused' : status === 'expired' ? 'Wish access needs renewal' : status === 'error' ? 'Import needs attention' : s.hasConnection ? 'Automatic wish import is ready' : 'Connect once. Keep your wishes.');
+    text('connection-account', s.uid ? (demo ? 'Demo UID ' : 'Genshin UID ') + String(s.uid) : s.hasConnection ? 'Wish access saved on this phone' : 'Your archive stays on this phone');
+    $('connection-dot').className = 'connection-dot ' + (automatic ? automatic.status === 'ready' ? 'ready' : automatic.status === 'sign_in_required' ? 'expired' : automatic.status === 'importing' ? 'busy' : automatic.status : status);
+    var message = demo ? 'This is a preview of a connected account. Your own data will stay separate from these sample wishes.' : automatic && automatic.message || s.statusMessage || (s.hasConnection ? 'Wishkeep checks for new published wishes automatically while access remains valid.' : 'Authorize wish-history access on the official sign-in page. Available records import automatically after authorization; no repeated manual import is needed while access remains valid.');
     text('connection-message', message);
-    text('last-sync', formatSyncTime(s.lastSync));
-    text('link-heading', s.hasConnection ? 'Refresh your history link' : 'Your history link');
+    text('last-sync', formatSyncTime(automatic ? automatic.lastSync : s.lastSync));
+    var source = automatic && automatic.source === 'account' ? 'Source: linked account authorization' : automatic && automatic.source === 'history_link' || !automatic && s.hasConnection ? 'Source: saved game-history link' : '';
+    text('auto-wish-source', demo ? '' : source); $('auto-wish-source').hidden = demo || !source;
+    text('auto-wish-next', automatic && automatic.nextCheckAt && automatic.automatic && automatic.status !== 'paused' ? 'Eligible for another check from ' + formatSyncTime(automatic.nextCheckAt) + '. Android may run it later.' : '');
+    $('auto-wish-next').hidden = demo || !$('auto-wish-next').textContent;
+    text('auto-wish-explanation', automatic && automatic.canRenew ? 'Wishkeep can renew temporary wish access using this linked session. It checks when the app opens and in the background when due. Android and the game’s history-publication delay affect timing.' : 'After wish access is available, Wishkeep imports automatically when due. A saved history link can be reused until it expires. Session verification or a fresh authorization may still be required.');
+    text('link-heading', s.hasConnection ? 'Replace the fallback link' : 'History-link fallback');
     $('connect-submit').querySelector('span').textContent = s.hasConnection ? 'Update link & import' : 'Connect & import wishes';
+  }
+  function renderAutomaticControls(s, locked) {
+    var automatic = wishImport(), authorization = accountBridge() && (!linkedAccount.configured && !s.hasConnection || automatic && (automatic.needsSignIn || automatic.status === 'sign_in_required'));
+    $('auto-wish-authorize').hidden = demo || !authorization;
+    $('auto-wish-authorize').disabled = locked || linkedAccount.busy === true;
+    text('auto-wish-authorize', linkedAccount.configured ? 'Authorize wish access' : 'Connect account for automatic import');
+    $('auto-wish-enable').hidden = demo || !(automatic ? automatic.status === 'paused' : s.autoSync === false);
+    $('auto-wish-enable').disabled = locked;
+    if (demo) $('auto-wish-explanation').textContent = 'Demo does not import wishes, authorize an account, or change your saved automatic-import preference.';
+    $('auto-wish-boundary').hidden = demo;
+    if (!accountBridge()) $('history-link-fallback').open = true;
   }
   function openDialog(title, message, actionLabel, action, destructive) {
     dialogReturnFocus = document.activeElement;
@@ -213,7 +261,7 @@
   function closeDialog() { $('dialog-backdrop').hidden = true; document.body.classList.remove('modal-open'); confirmAction = null; if (dialogReturnFocus && dialogReturnFocus.focus) dialogReturnFocus.focus(); }
   function guide() {
     if (native && !demo) { invoke('openGuide'); return; }
-    openDialog('Connect your wish history', 'Wishkeep imports the same wish records shown in Genshin’s History screen. You need a history URL containing an authkey; a UID alone is not enough.\n\nThe Android app includes a guide to obtaining that URL. Paste or share it to Wishkeep, then tap Connect & import wishes.\n\nAutomatic checks run about once an hour while the link is valid. Replace it when it expires. Wishes may take time to appear in the game history.', 'Got it');
+    openDialog('Automatic wish import', 'Connect your account and authorize wish-history access on the official sign-in page. Wishkeep imports published records and checks again when due. A UID alone or a basic HoYoLAB session does not always provide wish access.\n\nA game-generated history URL is an optional fallback. Connect it once and leave automatic import enabled; a fresh authorization is needed when that access expires.\n\nAndroid controls background timing. New wishes may take time to appear in the game history.', 'Got it');
   }
   function getSample() {
     if (sample) return sample;
@@ -263,8 +311,10 @@
   $('view-all').addEventListener('click', function () { go('history'); });
   $('try-demo').addEventListener('click', function () { setDemo(true); });
   $('exit-demo').addEventListener('click', function () { setDemo(false); });
-  $('header-sync').addEventListener('click', function () { if (demo) { showToast('Demo preview. Exit demo to refresh your own wishes.'); return; } if (!state().hasConnection) go('sync'); else invoke('sync'); });
-  $('sync-now').addEventListener('click', function () { invoke('sync'); });
+  $('header-sync').addEventListener('click', checkWishes);
+  $('sync-now').addEventListener('click', checkWishes);
+  $('auto-wish-authorize').addEventListener('click', authorizeWishes);
+  $('auto-wish-enable').addEventListener('click', function () { invoke('setAutoSync', true); });
   $('auto-sync-toggle').addEventListener('change', function () { var next = $('auto-sync-toggle').checked; invoke('setAutoSync', next); if (!native || demo) $('auto-sync-toggle').checked = Boolean(state().autoSync); });
   $('connect-form').addEventListener('submit', function (event) {
     event.preventDefault();
@@ -277,7 +327,7 @@
   $('get-link-help').addEventListener('click', guide);
   $('import-file').addEventListener('click', function () { invoke('importFile'); });
   $('export-file').addEventListener('click', function () { invoke('exportFile'); });
-  $('disconnect').addEventListener('click', function () { openDialog('Disconnect your link?', 'Automatic refresh will stop until you add a new history link. All imported wishes will stay on this device.', 'Disconnect', function () { invoke('disconnect'); }, false); });
+  $('disconnect').addEventListener('click', function () { openDialog('Disconnect wish access?', 'This removes the saved history authorization and pauses automatic wish import. Your archived wishes stay on this phone. Resume automatic import deliberately when you want to reconnect.', 'Disconnect', function () { invoke('disconnect'); }, false); });
   $('clear-data').addEventListener('click', function () { openDialog('Erase wish history?', 'This permanently deletes the wish archive and saved history link from this device. Export a backup first to keep your wishes. AI conversations and reminders have separate controls.', 'Erase wish history', function () { invoke('clearData'); }, true); });
   $('privacy-note').addEventListener('click', function () { openDialog('Your history, on your device', 'Wishkeep stores imported wishes locally and protects the history link with Android’s encrypted key storage. The app connects directly to the supported wish-history service.\n\nBackup files contain your wish history and UID, but never your connection link. Keep those backups somewhere private.\n\nYour history link is sensitive. Do not post or share it publicly.', 'Got it'); });
   ['history-banner', 'history-rarity'].forEach(function (id) { $(id).addEventListener('change', function () { historyLimit = 50; renderHistory(); }); });
@@ -292,10 +342,11 @@
     if (event.key === 'Tab') { var first = $('dialog-cancel').hidden ? $('dialog-confirm') : $('dialog-cancel'); var last = $('dialog-confirm'); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); } }
   });
   window.onNativeState = function (input) { try { actual = cleanState(typeof input === 'string' ? JSON.parse(input) : input); if (!demo) render(); else document.dispatchEvent(new CustomEvent('wishkeep:state', { detail: { state: demo ? getSample() : actual, demo: demo } })); } catch (error) { showToast('Could not display the latest account state.'); } };
-  window.onNativeError = function (message) { actual.busy = false; if (!demo) render(); showToast(String(message), 8000); };
-  window.onSharedUrl = function (url) { if (demo) setDemo(false); go('sync'); $('history-url').value = String(url || ''); showToast('History link received. Tap Connect & import wishes to continue.'); };
+  window.onNativeError = function (message) { actual.busy = false; if (!demo) { render(); showToast(String(message), 8000); } };
+  window.onSharedUrl = function (url) { if (demo) setDemo(false); go('sync'); $('history-link-fallback').open = true; $('history-url').value = String(url || ''); showToast('History link received. Tap Connect & import wishes to continue.'); };
   window.onNativeBack = function () { if (!$('dialog-backdrop').hidden) { closeDialog(); return true; } if (activePage !== 'overview') { go('overview'); return true; } if (demo && native) { setDemo(false); return true; } return false; };
   window.WishkeepUI = { go: go, toast: showToast, isDemo: function () { return demo; }, snapshot: function () { return actual; }, confirm: openDialog };
+  document.addEventListener('wishkeep:account-state', function (event) { linkedAccount = event.detail && typeof event.detail === 'object' && !Array.isArray(event.detail) && !event.detail.demo ? event.detail : {}; render(); });
   if (native) { try { actual = cleanState(JSON.parse(window.WishKeep.getState())); } catch (error) { actual = emptyState(); } }
   render();
 })();

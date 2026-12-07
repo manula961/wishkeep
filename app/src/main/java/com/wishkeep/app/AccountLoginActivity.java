@@ -26,13 +26,17 @@ import java.util.Collections;
 public final class AccountLoginActivity extends Activity {
     private static final String LAB = "https://www.hoyolab.com/home";
     private static final String ACCOUNT = "https://account.hoyoverse.com/";
+    private static final String GENSHIN = "https://genshin.hoyoverse.com/en/gift";
+    public static final String EXTRA_WISH_ACCESS = "wishkeep_wish_access";
     private WebView browser;
     private TextView address, status;
     private Button connect;
     private boolean closing;
+    private boolean wishAccess;
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        wishAccess = getIntent() != null && getIntent().getBooleanExtra(EXTRA_WISH_ACCESS, false);
         getWindow().setStatusBarColor(Color.rgb(248,245,237));
         getWindow().setNavigationBarColor(Color.rgb(248,245,237));
         getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
@@ -43,15 +47,17 @@ public final class AccountLoginActivity extends Activity {
         Button cancel = button("Cancel");
         cancel.setOnClickListener(v -> finish());
         heading.addView(cancel, new LinearLayout.LayoutParams(-2, dp(48)));
-        TextView title = text("Connect HoYoLAB", 18);
+        TextView title = text(wishAccess ? "Connect automatic wishes" : "Connect HoYoLAB", 18);
         title.setTypeface(android.graphics.Typeface.create("serif", android.graphics.Typeface.BOLD));
         title.setGravity(android.view.Gravity.CENTER_VERTICAL);
         heading.addView(title, new LinearLayout.LayoutParams(0, -1, 1));
         root.addView(heading);
-        TextView explanation = text("Sign in on HoYoLAB’s own page, then connect. Wishkeep saves an encrypted session to read supported game data and refresh it automatically.", 12);
+        TextView explanation = text(wishAccess
+                ? "Sign in on the official Genshin page, then tap Connect. You do not need to redeem a code. Wishkeep verifies wish access and starts importing when this session supports it."
+                : "Sign in on HoYoLAB’s own page, then connect. Supported account data and authorized wish history refresh automatically. Use Genshin sign-in below if additional wish access is needed.", 12);
         explanation.setPadding(dp(16), dp(4), dp(16), dp(8));
         root.addView(explanation);
-        address = text("www.hoyolab.com", 12);
+        address = text(wishAccess ? "genshin.hoyoverse.com" : "www.hoyolab.com", 12);
         address.setPadding(dp(16), dp(6), dp(16), dp(6));
         address.setTextColor(Color.rgb(36,104,79));
         address.setBackgroundColor(Color.rgb(231,239,229));
@@ -103,7 +109,7 @@ public final class AccountLoginActivity extends Activity {
                 status.setText("The sign-in page’s secure connection could not be verified. Check your network and device date.");
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) status.setText("The official page could not load. Check your connection, then tap HoYoLAB to retry.");
+                if (request.isForMainFrame()) status.setText("The official page could not load. Check your connection, then choose an official sign-in page below to retry.");
             }
         });
         browser.setWebChromeClient(new WebChromeClient());
@@ -120,6 +126,12 @@ public final class AccountLoginActivity extends Activity {
         routes.addView(lab, new LinearLayout.LayoutParams(0, dp(44), 1));
         routes.addView(account, new LinearLayout.LayoutParams(0, dp(44), 1));
         root.addView(routes);
+        Button genshin = button("Genshin sign-in for automatic wishes");
+        genshin.setOnClickListener(v -> {
+            browser.loadUrl(GENSHIN);
+            status.setText("Sign in with the same account on the official Genshin page. No code redemption is needed. Then tap Connect to check wish access.");
+        });
+        root.addView(genshin, new LinearLayout.LayoutParams(-1, dp(44)));
         status = text("Preparing a private sign-in page…", 11);
         status.setPadding(dp(16), dp(3), dp(16), dp(6));
         status.setMinHeight(dp(38));
@@ -136,7 +148,7 @@ public final class AccountLoginActivity extends Activity {
         cookies.removeAllCookies(removed -> {
             if (!closing && browser != null) {
                 WebStorage.getInstance().deleteAllData();
-                browser.loadUrl(LAB);
+                browser.loadUrl(wishAccess ? GENSHIN : LAB);
             }
         });
     }
@@ -146,9 +158,9 @@ public final class AccountLoginActivity extends Activity {
         try {
             CookieManager cookies = CookieManager.getInstance();
             String header = LoginPolicy.mergeCookies(cookies.getCookie("https://www.hoyolab.com/"),
-                    cookies.getCookie("https://account.hoyoverse.com/"));
+                    cookies.getCookie("https://account.hoyoverse.com/"), cookies.getCookie("https://genshin.hoyoverse.com/"));
             if (header.isEmpty()) {
-                status.setText("No supported signed-in session was found yet. Finish signing in on HoYoLAB, then try Connect again.");
+                status.setText("No supported signed-in session was found yet. Finish signing in on one of the official pages, then try Connect again.");
                 return;
             }
             connect.setEnabled(false);
