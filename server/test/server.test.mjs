@@ -47,6 +47,7 @@ test('provider executes read-only tool and passes back unavailable context hones
   assert.equal(calls[0].body.store,false);
   assert.equal(calls[0].opts.redirect,'error');
   assert.equal(calls[0].body.tools.some(t=>t.type==='web_search'),false);
+  assert.equal(calls[0].body.max_tool_calls,undefined);
   const output=calls[1].body.input.find(i=>i.type==='function_call_output');
   assert.equal(JSON.parse(output.output).available,false);
   assert(calls[1].body.input.some(i=>i.type==='reasoning'));
@@ -69,6 +70,7 @@ test('provider tool gets only supplied data and uses bounded loop',async()=>{
 test('optional search is opt-in; citations retain safe links and inline positions',async()=>{
   const provider=createOpenAiProvider({...config,webSearch:true},async(url,options)=>{
     assert(JSON.parse(options.body).tools.some(t=>t.type==='web_search'));
+    assert.equal(JSON.parse(options.body).max_tool_calls,2);
     return jsonResponse({output:[{type:'message',content:[{type:'output_text',text:'Answer [1].',annotations:[
       {type:'url_citation',title:'Official',url:'https://genshin.hoyoverse.com/en/news',start_index:7,end_index:10},
       {type:'url_citation',title:'bad',url:'javascript:alert(1)',start_index:0,end_index:1},
@@ -78,6 +80,43 @@ test('optional search is opt-in; citations retain safe links and inline position
   const result=await provider(question,new AbortController().signal);
   assert.equal(result.sources.length,1);
   assert.equal(result.sources[0].start,7);assert.equal(result.sources[0].end,10);
+});
+
+test('hosted search has a separate cap in every function-tool round',async()=>{
+  const requests=[];
+  const provider=createOpenAiProvider({...config,webSearch:true},async(url,options)=>{
+    requests.push(JSON.parse(options.body));
+    return jsonResponse(requests.length<3?{output:[{type:'function_call',name:'get_wish_summary',arguments:'{}',call_id:'call_'+requests.length}]}:answer());
+  });
+  await provider(question,new AbortController().signal);
+  assert.equal(requests.length,3);
+  for(const request of requests) {
+    assert.equal(request.max_tool_calls,2);
+    assert.equal(request.store,false);
+    assert.equal(request.max_output_tokens,config.maxOutputTokens);
+  }
+});
+
+const citedAnswer=(text,title,path)=>extractAnswer({output:[{type:'message',content:[{type:'output_text',text,
+  annotations:Array.from({length:12},(_,i)=>({type:'url_citation',title,url:'https://source.example/'+i+path,start_index:0,end_index:1}))}]}]});
+
+test('multilingual answers and citations fit the Android reply budget',async t=>{
+  const reply=citedAnswer('旅'.repeat(11800),'源'.repeat(240),'x'.repeat(2023));
+  const size=Buffer.byteLength(JSON.stringify(reply),'utf8');
+  assert(size>65536);assert(size<=128*1024);
+  const {post}=await withRelay(t,config,async()=>reply);
+  const response=await post();assert.equal(response.status,200);
+  assert.deepEqual(await response.json(),reply);
+});
+
+test('JSON escaping and source bytes cannot bypass the reply wire-size ceiling',async t=>{
+  const reply=citedAnswer('\u0000'.repeat(11800),'\u0000'.repeat(240),'旅'.repeat(2000));
+  assert(Buffer.byteLength(JSON.stringify(reply),'utf8')>128*1024);
+  let calls=0;
+  const {post}=await withRelay(t,{...config,concurrency:1},async()=>++calls===1?reply:{answer:'Usable next answer.',sources:[]});
+  const response=await post();assert.equal(response.status,502);
+  assert.match((await response.json()).error,/too much data/);
+  assert.equal((await post()).status,200);
 });
 
 test('provider errors never include upstream key or body',async()=>{
@@ -186,5 +225,42 @@ test('provider timeout while reading the response body stays a timeout and relea
   const {post}=await withRelay(t,{...config,timeout:25,concurrency:1},provider);
   const first=await post();assert.equal(first.status,504);assert.equal(aborted,true);
   assert.match((await first.json()).error,/timed out/);
+  assert.equal((await post()).status,200);assert.equal(calls,2);
+});
+
+test('oversized provider streams are cancelled and release relay concurrency',async t=>{
+  let calls=0,cancelled=false;
+  const provider=createOpenAiProvider(config,async()=>{
+    if(++calls>1)return jsonResponse(answer());
+    return new Response(new ReadableStream({
+      start(stream){stream.enqueue(new Uint8Array(1024*1024+1));},
+      cancel(){cancelled=true;}
+    }));
+  });
+  const {post}=await withRelay(t,{...config,concurrency:1},provider);
+  const response=await post();assert.equal(response.status,502);
+  assert.match((await response.json()).error,/too much data/);
+  assert.equal(cancelled,true);
+  assert.equal((await post()).status,200);
+});
+
+test('disconnecting the app aborts the active provider and releases its slot',{timeout:3000},async t=>{
+  let started,aborted,calls=0;
+  const providerStarted=new Promise(resolve=>{started=resolve;});
+  const providerAborted=new Promise(resolve=>{aborted=resolve;});
+  const provider=createOpenAiProvider(config,async(url,options)=>{
+    if(++calls>1)return jsonResponse(answer());
+    return new Promise((resolve,reject)=>{
+      options.signal.addEventListener('abort',()=>{
+        aborted();reject(new DOMException('Synthetic client cancellation','AbortError'));
+      },{once:true});
+      started();
+    });
+  });
+  const {base,post}=await withRelay(t,{...config,concurrency:1},provider);
+  const client=new AbortController();
+  const pending=fetch(base+'/chat',{method:'POST',signal:client.signal,headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(question)});
+  const rejected=assert.rejects(pending,error=>error.name==='AbortError');
+  await providerStarted;client.abort();await rejected;await providerAborted;
   assert.equal((await post()).status,200);assert.equal(calls,2);
 });

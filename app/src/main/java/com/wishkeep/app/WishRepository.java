@@ -13,6 +13,27 @@ import java.security.MessageDigest;
 /** App data boundary. All mutating operations share a lock across activity and background jobs. */
 public final class WishRepository {
     public interface ProgressListener { void onProgress(String message); }
+    interface CommitStep { void run() throws Exception; }
+    static final class ConnectionRollbackFailure extends Exception {
+        ConnectionRollbackFailure() {
+            super("The wish archive could not be saved and its previous connection could not be restored. Saved wishes are retained; check device storage and reconnect before refreshing.");
+        }
+    }
+    /** Compensates a caught archive failure; separate stores still have a process-stop window. */
+    static void commitReplacement(CommitStep replacement, CommitStep archive, CommitStep restore) throws Exception {
+        replacement.run();
+        try { archive.run(); }
+        catch (Exception failure) {
+            try { restore.run(); }
+            catch (Exception restorationFailed) { throw new ConnectionRollbackFailure(); }
+            throw failure;
+        }
+    }
+    /** Erasure may start only after its automatic-reimport preference was durably saved. */
+    static void eraseAfterPause(CommitStep pause, CommitStep erase) throws Exception {
+        pause.run();
+        erase.run();
+    }
     private static final Object MUTATION_LOCK = new Object();
     private static String linkedAccountUid = "";
     private static long accountBindingRevision;
@@ -71,7 +92,8 @@ public final class WishRepository {
         return vault.hasValue() ? settings.getString("status", "ready") : "disconnected";
     }
     public void setAutoSync(boolean enabled) {
-        settings.edit().putBoolean("auto_sync", enabled).apply();
+        if (!PreferenceWrites.commit(settings, editor -> editor.putBoolean("auto_sync", enabled), "auto_sync"))
+            throw new IllegalStateException("Android could not save the automatic wish-import setting. Its previous value was retained; check device storage and try again.");
     }
 
     /** Worker-only metadata: does not read/archive every wish or expose the saved credential. */
@@ -232,15 +254,24 @@ public final class WishRepository {
                 if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
                 if (batch.timezone == null && !batch.uid.isEmpty())
                     batch.timezone = UigfCodec.inferEstablishedServerTimezone(batch.uid);
-                if (replacement) vault.save(link.canonicalSecret());
-                store.merge(batch.records, batch.uid, batch.timezone, link.lang,
+                CommitStep archive = () -> store.merge(batch.records, batch.uid, batch.timezone, link.lang,
                         batch.checkpoints, System.currentTimeMillis(), batch.sourceGap || unverifiedLegacyImport);
+                if (replacement) {
+                    // Do not replace an unreadable old connection: explicit disconnect can remove it.
+                    String previousSecret = vault.read();
+                    commitReplacement(() -> vault.save(link.canonicalSecret()), archive, () -> {
+                        if (previousSecret == null) vault.clear(); else vault.save(previousSecret);
+                    });
+                } else archive.run();
                 if (replacement) settings.edit().putString("credential_source", expectedUid == null ? "history_link" : "account")
                         .putString("credential_fingerprint", fingerprint(link.canonicalSecret())).apply();
                 String message = batch.sourceGap
                         ? "Refresh complete. Some older game records are no longer available; import an older backup to fill any gaps."
                         : "History is up to date with the records currently available from the game.";
                 status("ready", message);
+            } catch (ConnectionRollbackFailure e) {
+                status("error", e.getMessage());
+                throw new Exception(e.getMessage());
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
                 if (!replacement) status("error", "Refresh was interrupted. Your saved wishes are safe.");
@@ -321,10 +352,16 @@ public final class WishRepository {
         }
     }
 
-    public void clearData() {
+    public void clearData() throws Exception {
         synchronized (MUTATION_LOCK) {
-            vault.clear(); store.clearAll();
-            settings.edit().clear().commit();
+            eraseAfterPause(() -> setAutoSync(false), () -> {
+                vault.clear(); store.clearAll();
+                // Keep the durable pause across completion, write failure and process restart.
+                if (!PreferenceWrites.commit(settings, editor -> editor.remove("credential_source")
+                        .remove("credential_fingerprint").remove("last_attempt").remove("status").remove("message"),
+                        "credential_source", "credential_fingerprint", "last_attempt", "status", "message"))
+                    throw new IllegalStateException("Wish history was erased, but some saved connection metadata could not be cleared. Automatic importing remains paused; restart Wishkeep and check device storage.");
+            });
         }
     }
 

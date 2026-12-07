@@ -17,9 +17,10 @@ const { chromium } = require('playwright-core');
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   let browser;
   const checks = [], failures = [], browserErrors = [];
+  const accessibility = { status: 'not_run', screens: [], note: 'Optional automated review of bundled screens with a synthetic bridge; no physical phone or TalkBack session.' };
   try {
     browser = await chromium.launch({ executablePath: process.env.WISHKEEP_BROWSER || undefined, headless: true, args: ['--no-sandbox'] });
-    async function pageWithFixture() {
+    async function pageWithFixture(scan) {
       const page = await browser.newPage({ viewport: { width: 393, height: 852 }, isMobile: true, hasTouch: true });
       page.on('pageerror', error => browserErrors.push(error.message));
       await page.addInitScript(() => {
@@ -45,6 +46,7 @@ const { chromium } = require('playwright-core');
           }
         };
       });
+      if (scan) await page.addInitScript({ path: process.env.WISHKEEP_AXE_PATH });
       await page.goto('http://127.0.0.1:' + server.address().port);
       return page;
     }
@@ -82,6 +84,73 @@ const { chromium } = require('playwright-core');
       await page.locator('#ai-settings-toggle').click();
       assert.equal(await page.locator('#ai-access-token').inputValue(), 'PRIVATE_TOKEN_FIXTURE_12345678');
       assert.equal(await page.evaluate(() => window.calls.filter(call => call[0] === 'sendAiMessage').length), 0);
+    });
+    await scenario('Demo hides private reminder errors before and after late native callbacks, then restores the latest error', async page => {
+      await page.evaluate(() => window.onNativeReminderState({ error: 'PRIVATE_REMINDER_ERROR_BEFORE', materials: [] }));
+      await page.locator('#header-reminders').click();
+      assert.equal(await page.locator('#reminder-error').innerText(), 'PRIVATE_REMINDER_ERROR_BEFORE');
+      await page.locator('[data-page=overview]').click();await page.locator('#try-demo').click();
+      await page.locator('#header-reminders').click();
+      assert(await page.locator('#reminder-error').isHidden());
+      assert(!(await page.locator('body').innerText()).includes('PRIVATE_REMINDER_ERROR_BEFORE'));
+      await page.evaluate(() => window.onNativeReminderState({ error: 'PRIVATE_REMINDER_ERROR_LATE', materials: [] }));
+      assert(await page.locator('#reminder-error').isHidden());
+      assert(!(await page.locator('body').innerText()).includes('PRIVATE_REMINDER_ERROR_LATE'));
+      await page.locator('#exit-demo').click();await page.locator('#header-reminders').click();
+      assert.equal(await page.locator('#reminder-error').innerText(), 'PRIVATE_REMINDER_ERROR_LATE');
+      assert.equal(await page.evaluate(() => window.calls.length), 0);
+    });
+    await scenario('Late planner saves in Demo acknowledge only the submitted revision and preserve newer drafts and deletion results', async page => {
+      await page.evaluate(() => {
+        window.WishKeep.savePlannerState = raw => { window.heldPlannerSave = JSON.parse(raw); window.calls.push(['savePlannerState', window.heldPlannerSave]); };
+        window.onNativePlannerState({ version: 1, activeId: '', plans: [] });
+      });
+      await page.locator('[data-page=planner]').click();
+      await page.locator('#saved-plans-panel summary').first().click();
+      await page.locator('#saved-plan-name').fill('Earlier submitted plan');await page.locator('#saved-plan-save').click();
+      await page.locator('#saved-plan-name').fill('Newer unsaved draft');await page.locator('#planner-to').selectOption('80');
+      async function replyWhileInDemo() {
+        await page.locator('[data-page=overview]').click();await page.locator('#try-demo').click();
+        await page.evaluate(() => window.onNativePlannerState(window.heldPlannerSave));
+        await page.locator('#exit-demo').click();await page.locator('[data-page=planner]').click();
+      }
+      await replyWhileInDemo();
+      assert.equal(await page.locator('#saved-plan-name').inputValue(), 'Newer unsaved draft');
+      assert.equal(await page.locator('#planner-to').inputValue(), '80');
+      assert((await page.locator('#saved-plan-status').innerText()).includes('Unsaved changes'));
+      assert.equal(await page.evaluate(() => window.heldPlannerSave.plans[0].input.toLevel), 90);
+      await page.locator('#saved-plan-select').selectOption('');
+      assert(await page.locator('#dialog-backdrop').isVisible(), 'Loading another plan must warn that the newer draft is unsaved');
+      await page.locator('#dialog-cancel').click();
+      await page.locator('#saved-plan-save').click();await replyWhileInDemo();
+      assert((await page.locator('#saved-plan-status').innerText()).startsWith('Saved on'));
+      assert.equal(await page.locator('#saved-plan-name').inputValue(), 'Newer unsaved draft');
+      assert.equal(await page.evaluate(() => window.heldPlannerSave.plans[0].input.toLevel), 80);
+      await page.locator('#saved-plan-delete').click();await page.locator('#dialog-confirm').click();await replyWhileInDemo();
+      assert.equal(await page.locator('#saved-plan-select').inputValue(), '');
+      assert.equal(await page.locator('#planner-to').inputValue(), '80');
+      assert((await page.locator('#saved-plan-status').innerText()).includes('Unsaved changes'));
+      assert.equal(await page.evaluate(() => window.heldPlannerSave.plans.length), 0);
+    });
+    await scenario('Reduced motion makes calculator, AI setup, question starters and catalog navigation scroll instantly', async page => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.evaluate(() => {
+        window.scrollRequests = [];
+        const original = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function (options) { window.scrollRequests.push({ id: this.id, behavior: options && options.behavior }); return original.call(this, options); };
+        window.onNativeAiState({ ...window.mockAi, messages: [] });
+      });
+      await page.locator('[data-page=planner]').click();await page.locator('#planner-calculate').click();
+      await page.locator('[data-page=assistant]').click();await page.locator('#ai-settings-toggle').click();
+      await page.locator('[data-question]').first().click();
+      await page.evaluate(() => WishkeepCompanion.open('catalog'));
+      await page.locator('.companion-catalog-item').first().click();
+      const requests = await page.evaluate(() => window.scrollRequests);
+      for (const id of ['planner-result','ai-settings','ai-chat-form','companion-catalog-detail']) assert(requests.some(row => row.id === id && row.behavior === 'auto'), id + ' must respect reduced motion');
+      assert(requests.every(row => row.behavior !== 'smooth'));
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.locator('[data-page=planner]').click();await page.locator('#planner-calculate').click();
+      assert.equal(await page.evaluate(() => window.scrollRequests.at(-1).behavior), 'smooth');
     });
     await scenario('Material checks keep their real cooldown and resume after a one-day wall-clock rollback', async page => {
       await page.evaluate(() => { Date.now = () => window.realDateNow() + 86400000; });
@@ -149,7 +218,35 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.evaluate(() => document.activeElement.id), 'planner-kind-character');
       assert.equal(await page.getByRole('button', { name: /Wishkeep.*TRAVELER.S JOURNAL/i }).count(), 1);
     });
-    const report = { result: failures.length || browserErrors.length ? 'FAIL' : 'PASS', checks, failures, browserErrors, evidenceNote: 'Bundled frontend with synthetic native bridge; no Android device, live account or model call.' };
+    if (process.env.WISHKEEP_AXE_PATH) {
+      assert(fs.existsSync(process.env.WISHKEEP_AXE_PATH), 'WISHKEEP_AXE_PATH must point to the existing local axe script.');
+      const page = await pageWithFixture(true);
+      try {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        accessibility.scanner = await page.evaluate(() => axe.version);
+        for (const width of [393, 320]) {
+          await page.setViewportSize({ width, height: 852 });
+          for (const screen of ['overview','history','planner','assistant','reminders','sync','diagnostics']) {
+            await page.evaluate(name => WishkeepUI.go(name), screen);
+            await page.locator('#page-' + screen + ' details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
+            if (screen === 'assistant' && await page.locator('#ai-settings').isHidden()) await page.locator('#ai-settings-toggle').click();
+            const data = await page.evaluate(async () => {
+              const result = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice'] }, resultTypes: ['violations','incomplete'] });
+              const compact = values => values.map(value => ({ id: value.id, impact: value.impact, help: value.help, nodes: value.nodes.map(node => ({ target: node.target, html: node.html, failureSummary: node.failureSummary })) }));
+              return { violations: compact(result.violations), incomplete: compact(result.incomplete) };
+            });
+            accessibility.screens.push({ width, screen, ...data });
+          }
+        }
+        accessibility.status = accessibility.screens.some(screen => screen.violations.length) ? 'FAIL' : 'PASS';
+        if (accessibility.status === 'FAIL') failures.push({ check: 'Core screen accessibility scan', message: 'Confirmed axe violations are recorded in core-accessibility-results.json.' });
+        else checks.push('Targeted axe scan finds no violations across seven core screens at 393px and 320px');
+      } finally {
+        await page.close();
+        fs.writeFileSync(path.join(out, 'core-accessibility-results.json'), JSON.stringify(accessibility, null, 2));
+      }
+    }
+    const report = { result: failures.length || browserErrors.length ? 'FAIL' : 'PASS', checks, failures, browserErrors, accessibility: { status: accessibility.status, scanner: accessibility.scanner, screens: accessibility.screens.length }, evidenceNote: 'Bundled frontend with synthetic native bridge; no Android device, live account or model call.' };
     fs.writeFileSync(path.join(out, 'privacy-timing-results.json'), JSON.stringify(report, null, 2));
     console.log(JSON.stringify(report, null, 2));
     assert.equal(failures.length, 0); assert.equal(browserErrors.length, 0);

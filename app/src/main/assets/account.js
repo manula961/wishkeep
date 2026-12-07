@@ -176,7 +176,7 @@
     clearTimeout(pendingTimer); pendingTimer = null; clear(mount);
     if (demo()) { unlock(); requestedKey = ''; return; }
     var panel = n('section', 'account-plan'); panel.setAttribute('aria-label', 'Account upgrade data'); mount.appendChild(panel);
-    panel.appendChild(n('span', 'account-kicker', 'From your game account')); panel.appendChild(n('h3', '', 'What you still need'));
+    panel.appendChild(n('span', 'account-kicker', 'From your game account')); panel.appendChild(n('h2', '', 'What you still need'));
     if (!state.configured || !state.role) { unlock(); note(panel, 'Connect HoYoLAB to fill supported current levels and check material shortages using your account.'); panel.appendChild(button('Connect account', function () { ui.go('sync'); })); return; }
     var input = plannerInput(), matched = matchPlan(input);
     if (!input || input.kind === 'artifact') { unlock(); note(panel, 'Equipped artifacts are available in account records. Account shortage checks here currently support character and equipped-weapon levels. The artifact calculator below uses its stated local inputs.'); return; }

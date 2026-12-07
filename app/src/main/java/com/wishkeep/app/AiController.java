@@ -158,11 +158,11 @@ public final class AiController {
                 byte[] buffer=new byte[4096];int count;
                 while((count=input.read(buffer))!=-1) {
                     synchronized(lock){if(requestGeneration!=generation)return;}
-                    if(bytes.size()+count>65536)throw new IllegalArgumentException("The AI service returned too much data. Try a shorter question.");
+                    if(bytes.size()+count>AiProtocol.MAX_RESPONSE_BYTES)throw new IllegalArgumentException("The AI service returned too much data. Try a shorter question.");
                     bytes.write(buffer,0,count);
                 }
             }
-            JSONObject answer=AiProtocol.answer(new JSONObject(new String(bytes.toByteArray(),StandardCharsets.UTF_8)));
+            JSONObject answer=AiProtocol.decodeAnswer(bytes.toByteArray());
             synchronized(lock) {
                 if(requestGeneration!=generation)return;
                 JSONArray updated=new JSONArray(messages.toString()); updated.put(answer); updated=trimMessages(updated);

@@ -3,6 +3,10 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 
 const MAX_BODY = 65536;
+// Answers include citation URLs and titles as well as text. Keep this in sync
+// with AiProtocol.MAX_RESPONSE_BYTES; a valid multilingual answer can exceed
+// the smaller request budget even when every field is within its own limit.
+const MAX_REPLY_BODY = 128 * 1024;
 const MAX_PROVIDER_BODY = 1024 * 1024;
 const ENDPOINT = 'https://api.openai.com/v1/responses';
 class PublicError extends Error {
@@ -150,6 +154,9 @@ export function createOpenAiProvider(config, fetcher = fetch) {
       const request = { model: config.model, input, instructions: instructions(config.webSearch), tools,
         store: false, max_output_tokens: config.maxOutputTokens, parallel_tool_calls: false,
         include: ['reasoning.encrypted_content'] };
+      // The three-round function loop does not cap hosted tools within a
+      // provider response. Bound those separately whenever search is enabled.
+      if (config.webSearch) request.max_tool_calls = 2;
       let response;
       try { response = await fetcher(ENDPOINT, { method: 'POST', redirect: 'error', signal,
           headers: { 'Authorization': 'Bearer ' + config.apiKey, 'Content-Type': 'application/json' }, body: JSON.stringify(request) }); }
@@ -206,8 +213,11 @@ async function readBody(req) {
 }
 function sendJson(res, status, body) {
   if (res.destroyed) return;
+  const encoded = JSON.stringify(body);
+  if (Buffer.byteLength(encoded, 'utf8') > MAX_REPLY_BODY)
+    throw new PublicError(502, 'The AI service returned too much data. Try a shorter question.');
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-  res.end(JSON.stringify(body));
+  res.end(encoded);
 }
 
 /** Private single-owner relay: global per-token budget, with no prompt or credential logging. */

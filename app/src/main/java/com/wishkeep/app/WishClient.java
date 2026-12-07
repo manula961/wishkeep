@@ -79,10 +79,12 @@ final class WishClient {
                     if (!nextCursor.isEmpty() && WishRecord.compareIds(record.id, nextCursor) >= 0)
                         throw new SafeException("Wish-history records arrived out of order. Please retry later.", false);
                     nextCursor = record.id;
+                    if (!seenIds.add(record.id))
+                        throw new SafeException("The service returned the same wish ID in different banner pools. No data was changed; please try again later.", false);
                     if (checkpoint != null && checkpoint.equals(record.id)) {
                         overlapped = true; finished = true; break;
                     }
-                    if (seenIds.add(record.id)) batch.records.add(record);
+                    batch.records.add(record);
                     if (batch.records.size() > MAX_RECORDS)
                         throw new SafeException("This history is too large for one refresh. Import a UIGF backup first, then try again.", false);
                 }

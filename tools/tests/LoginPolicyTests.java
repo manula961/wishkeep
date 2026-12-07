@@ -34,6 +34,13 @@ public final class LoginPolicyTests {
         reject("ltuid_v2=not-a-number; ltoken_v2=TEST_SECRET", null);
         reject("ltuid_v2=111; ltoken_v2=TEST SECRET", null);
         reject("ltuid_v2=111; ltoken_v2=\"TEST_SECRET\"", null);
+        reject(basic, trio.replace("account_mid_v2=mid", "account_mid_v2=OTHER_MID"));
+        reject("ltuid_v2=111; ltoken_v2=TEST,SECRET", null);
+        reject("ltuid_v2=111; ltoken_v2=" + "A".repeat(8193), null);
+        try {
+            check(AccountProtocol.cookies(LoginPolicy.mergeCookies(basic, trio)).equals(LoginPolicy.mergeCookies(basic, trio)),
+                "Visible sign-in returns a canonical session accepted by the account handoff");
+        } catch (Exception invalid) { throw new AssertionError("Coherent session rejected by the account handoff", invalid); }
         check(LoginPolicy.allowedMainFrame("https://genshin.hoyoverse.com/en/gift"), "Exact official Genshin sign-in origin allowed");
         check(!LoginPolicy.allowedMainFrame("https://genshin.hoyoverse.com.evil.example/en/gift"), "Lookalike Genshin origin rejected");
         check(!LoginPolicy.allowedMainFrame("https://user@genshin.hoyoverse.com/en/gift"), "Genshin user-info origin rejected");

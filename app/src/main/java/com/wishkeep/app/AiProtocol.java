@@ -3,10 +3,15 @@ package com.wishkeep.app;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import java.net.URI;
+import java.nio.ByteBuffer;
+import java.nio.charset.CodingErrorAction;
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 
 /** Shared input/output boundaries. Intentionally has no access to the wish token or game UID. */
 public final class AiProtocol {
+    // Matches the relay's reply budget, which includes citations and UTF-8 text.
+    public static final int MAX_RESPONSE_BYTES = 128 * 1024;
     private AiProtocol() { }
     public static String endpoint(String input) {
         try {
@@ -87,6 +92,18 @@ public final class AiProtocol {
         Object value=from.opt(key); if (!(value instanceof Number)) return;
         double n=((Number)value).doubleValue();
         if (!Double.isNaN(n) && !Double.isInfinite(n) && n>=0 && n<=9007199254740991L && n==Math.floor(n)) to.put(key,((Number)value).longValue());
+    }
+    public static JSONObject decodeAnswer(byte[] body) throws Exception {
+        if (body == null || body.length == 0 || body.length > MAX_RESPONSE_BYTES)
+            throw new IllegalArgumentException("The AI service returned too much or no data. Try a shorter question.");
+        try {
+            String json = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(body)).toString();
+            return answer(new JSONObject(json));
+        } catch (IllegalArgumentException failure) { throw failure; }
+        catch (Exception failure) {
+            throw new IllegalArgumentException("The AI service returned an unsupported answer. Try again or check the relay configuration.");
+        }
     }
     public static JSONObject answer(JSONObject body) throws Exception {
         Object value=body.opt("answer");

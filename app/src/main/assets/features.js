@@ -44,6 +44,7 @@
   function isDemo() { return ui && ui.isDemo(); }
   function toast(message) { if (ui) ui.toast(message); }
   function numberInput(id) {
+    if ($(id).validity && ($(id).validity.badInput || $(id).validity.customError)) throw new Error('Enter a complete, whole, non-negative number.');
     var value = $(id).value.trim();
     if (value === '') return 0;
     var number = Number(value);
@@ -133,10 +134,16 @@
     if (entry && [3, 4, 5].indexOf(Number(entry.rarity)) >= 0) $('planner-rarity').value = String(entry.rarity);
     $('planner-rarity').disabled = kind === 'weapon' && Boolean(entry);
   }
-  function readPlanInput() {
+  function resourceInputError() {
+    var invalid = Object.keys(resourceNodes).find(function (key) { return !resourceNodes[key].input.validity.valid; });
+    return invalid ? 'Enter a whole owned amount from 0 to 999999 for ' + resourceNodes[invalid].name.textContent + '.' : '';
+  }
+  function readPlanInput(allowInvalidResources, preserveDraft) {
+    var materialError = !allowInvalidResources && resourceInputError();
+    if (materialError) throw new Error(materialError);
     var owned = { materials: Object.assign({}, materialsOwned) };
-    ['mora', 'heroWit', 'adventurerExp', 'wandererAdvice', 'mysticOre', 'fineOre', 'ore', 'artifactExp'].forEach(function (key) { owned[key] = numberInput('owned-' + key); });
-    return { kind: kind, entityId: $('planner-entity').value, rarity: Number($('planner-rarity').value), fromLevel: Number($('planner-from').value), toLevel: Number($('planner-to').value), currentExp: accountCurrentLock || $('planner-progress-wrap').hidden ? 0 : numberInput('planner-progress'), currentAscended: $('planner-current-ascended').checked, targetAscended: $('planner-target-ascended').checked, owned: owned, talentCount: Number($('planner-talent-count').value) };
+    ['mora', 'heroWit', 'adventurerExp', 'wandererAdvice', 'mysticOre', 'fineOre', 'ore', 'artifactExp'].forEach(function (key) { owned[key] = preserveDraft ? $('owned-' + key).value : numberInput('owned-' + key); });
+    return { kind: kind, entityId: $('planner-entity').value, rarity: Number($('planner-rarity').value), fromLevel: Number($('planner-from').value), toLevel: Number($('planner-to').value), currentExp: accountCurrentLock || $('planner-progress-wrap').hidden ? 0 : preserveDraft ? $('planner-progress').value : numberInput('planner-progress'), currentAscended: $('planner-current-ascended').checked, targetAscended: $('planner-target-ascended').checked, owned: owned, talentCount: Number($('planner-talent-count').value) };
   }
   function clearAccountCurrent() {
     accountCurrentLock = null;
@@ -179,28 +186,37 @@
   });
   function calculate(scroll) {
     if (!planner() || typeof planner().calculate !== 'function') {
+      lastPlan = null; $('plan-ask').disabled = true;
       $('planner-result').hidden = true; $('planner-error').hidden = false; text('planner-error', 'The enhancement data is not available in this build. Reopen the app or install the complete package.'); return;
     }
+    var materialError = '';
     try {
-      var result = planner().calculate(readPlanInput());
+      var result = planner().calculate(readPlanInput(true));
+      renderResources(Array.isArray(result.resources) ? result.resources : []);
+      materialError = resourceInputError();
+      if (materialError) throw new Error(materialError);
       if (accountCurrentLock) {
         result.notes = Array.isArray(result.notes) ? result.notes.slice() : [];
         if (Number(result.exp) > 0) result.notes.push('Current level comes from HoYoLAB. EXP already filled in this level is not shared, so this budget starts at the level boundary.');
         if (accountCurrentLock.currentAscended === null && !$('planner-current-ascension-wrap').hidden) result.notes.push('HoYoLAB did not supply the current ascension state. The selected cap checkbox is a manual assumption.');
       }
-      lastPlan = result;
+      lastPlan = result; $('plan-ask').disabled = false;
       $('planner-error').hidden = true; $('planner-result').hidden = false;
       text('planner-range', 'LV. ' + result.fromLevel + ' → ' + result.toLevel);
       text('plan-exp', format(result.remainingExp)); text('plan-mora', format(result.remainingMora));
       text('plan-exp-total', format(result.exp) + ' EXP for this upgrade'); text('plan-mora-total', format(result.mora) + ' Mora total');
-      renderResources(Array.isArray(result.resources) ? result.resources : []);
       clear($('plan-notes'));
       (Array.isArray(result.notes) ? result.notes : []).forEach(function (note) { $('plan-notes').appendChild(node('li', '', note)); });
       if (result.expItems && result.expItems.name && result.expItems.amount != null) $('plan-notes').insertBefore(node('li', '', format(result.expItems.amount) + ' ' + result.expItems.name + (result.expItems.equivalent ? ' equivalent. Smaller EXP items can be mixed in.' : '.')), $('plan-notes').firstChild);
       document.dispatchEvent(new CustomEvent('wishkeep:plan', { detail: { kind: result.kind, entityId: result.entityId, fromLevel: result.fromLevel, toLevel: result.toLevel, input: readPlanInput() } }));
-      if (scroll) $('planner-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scroll) ui.scrollIntoView($('planner-result'), { block: 'start' });
     } catch (error) {
-      lastPlan = null; $('planner-result').hidden = true; $('planner-error').hidden = false;
+      lastPlan = null; $('plan-ask').disabled = true; $('planner-result').hidden = !materialError; $('planner-error').hidden = false;
+      if (materialError) {
+        text('planner-range', 'Check owned amounts'); text('plan-exp', '—'); text('plan-mora', '—');
+        text('plan-exp-total', 'Correct the owned amount to calculate'); text('plan-mora-total', 'A valid inventory is needed'); clear($('plan-notes'));
+        Object.keys(resourceNodes).forEach(function (key) { resourceNodes[key].needed.textContent = '—'; resourceNodes[key].row.classList.remove('complete'); });
+      }
       text('planner-error', error && error.message || 'Check your selected levels and inventory.');
     }
   }
@@ -213,13 +229,20 @@
         var row = node('div', 'resource-row'); var name = node('div', 'resource-name'); var needed = node('div', 'resource-needed'); var total = node('span', 'resource-total');
         var label = node('label', 'resource-owned'); label.appendChild(document.createTextNode('Have'));
         var input = node('input'); input.type = 'number'; input.min = '0'; input.max = '999999'; input.step = '1'; input.inputMode = 'numeric'; input.value = String(materialsOwned[key] || 0);
-        input.addEventListener('input', function () { var value = input.value === '' ? 0 : Number(input.value); if (!Number.isInteger(value) || value < 0 || value > 999999) { input.setCustomValidity('Enter a whole number from 0 to 999999.'); return; } input.setCustomValidity(''); materialsOwned[key] = value; if ($('owned-' + key)) $('owned-' + key).value = String(value); calculate(false); });
+        input.addEventListener('input', function () {
+          var value = input.value === '' ? 0 : Number(input.value);
+          var invalid = input.validity.badInput || !Number.isInteger(value) || value < 0 || value > 999999;
+          input.setCustomValidity(invalid ? 'Enter a whole number from 0 to 999999.' : '');
+          if (invalid) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+          if (!invalid) { materialsOwned[key] = value; if ($('owned-' + key)) $('owned-' + key).value = String(value); }
+          calculate(false);
+        });
         label.appendChild(input); row.appendChild(name); row.appendChild(needed); row.appendChild(total); row.appendChild(label);
         parts = { row: row, name: name, needed: needed, total: total, input: input, farm: null }; resourceNodes[key] = parts;
       }
       parts.name.textContent = resource.name; parts.needed.textContent = format(resource.remaining); parts.total.textContent = format(resource.needed) + ' required';
       parts.input.setAttribute('aria-label', 'Owned ' + resource.name);
-      if (document.activeElement !== parts.input) parts.input.value = String(Number(resource.owned) || 0);
+      if (document.activeElement !== parts.input && parts.input.validity.valid) parts.input.value = String(Number(resource.owned) || 0);
       parts.row.classList.toggle('complete', Number(resource.remaining) === 0);
       var farmMaterial = farmCatalog().find(function (material) { return String(material.id) === key; });
       if (!farmMaterial && Array.isArray(resource.days) && resource.days.length) farmMaterial = { id: key, name: resource.name, days: resource.days };
@@ -310,13 +333,15 @@
     input.owned.materials = own;
     return input;
   }
-  function restorePlanInput(input) {
+  function restorePlanInput(input, preserveDraft) {
     if (!input || !Object.prototype.hasOwnProperty.call(kindDefaults, input.kind)) throw new Error('This saved plan has an unsupported enhancement category.');
     loadingPlan = true;
     try {
+      clear($('plan-resources')); resourceNodes = Object.create(null);
+      $('planner-progress').setCustomValidity(''); $('planner-progress').removeAttribute('aria-invalid');
       materialsOwned = Object.create(null);
       Object.keys(input.owned && input.owned.materials || {}).forEach(function (key) { materialsOwned[key] = Number(input.owned.materials[key]) || 0; });
-      ['mora', 'heroWit', 'adventurerExp', 'wandererAdvice', 'mysticOre', 'fineOre', 'ore', 'artifactExp'].forEach(function (key) { $('owned-' + key).value = String(Number(input.owned && input.owned[key]) || 0); });
+      ['mora', 'heroWit', 'adventurerExp', 'wandererAdvice', 'mysticOre', 'fineOre', 'ore', 'artifactExp'].forEach(function (key) { $('owned-' + key).value = String(Number(input.owned && input.owned[key]) || 0); $('owned-' + key).setCustomValidity(''); $('owned-' + key).removeAttribute('aria-invalid'); });
       chooseKind(input.kind);
       $('planner-entity').value = String(input.entityId || '');
       if (input.entityId && !$('planner-entity').value) throw new Error('This plan’s character or weapon is unavailable in the bundled catalog. Choose a supported entry before saving it again.');
@@ -329,7 +354,7 @@
       $('planner-target-ascended').checked = Boolean(input.targetAscended) && !$('planner-target-ascension-wrap').hidden;
       $('planner-talent-count').value = String(input.talentCount || 1);
       calculate(false);
-      if (!lastPlan) throw new Error($('planner-error').textContent || 'This saved plan could not be calculated.');
+      if (!lastPlan && !preserveDraft) throw new Error($('planner-error').textContent || 'This saved plan could not be calculated.');
     } finally { loadingPlan = false; }
   }
   function newPlanDraft() {
@@ -373,10 +398,15 @@
     var demo = Boolean(isDemo());
     if (demo !== plannerDemo) {
       if (demo) {
-        try { realPlanDraft = { input: readPlanInput(), selectedId: selectedPlanId, name: $('saved-plan-name').value, dirty: planDirty }; } catch (_) { realPlanDraft = null; }
+        try { realPlanDraft = { input: readPlanInput(true, true), selectedId: selectedPlanId, name: $('saved-plan-name').value, dirty: planDirty, revision: planRevision, invalidInputs: Array.from($('planner-form').querySelectorAll('input')).filter(function (input) { return input.validity.badInput || input.validity.customError; }).map(function (input) { return { id: input.id, value: input.value }; }), invalidMaterials: Object.keys(resourceNodes).filter(function (key) { return !resourceNodes[key].input.validity.valid; }).map(function (key) { return { key: key, value: resourceNodes[key].input.value }; }) }; } catch (_) { realPlanDraft = null; }
         newPlanDraft();
       } else if (realPlanDraft) {
-        try { restorePlanInput(realPlanDraft.input); selectedPlanId = realPlanDraft.selectedId; $('saved-plan-name').value = realPlanDraft.name; planDirty = realPlanDraft.dirty; }
+        try {
+          restorePlanInput(realPlanDraft.input, true); selectedPlanId = realPlanDraft.selectedId; $('saved-plan-name').value = realPlanDraft.name; planDirty = realPlanDraft.dirty;
+          (realPlanDraft.invalidInputs || []).forEach(function (draft) { var input = $(draft.id); if (input) { input.value = draft.value; input.setCustomValidity('Enter a complete, whole, non-negative number.'); input.setAttribute('aria-invalid', 'true'); } });
+          (realPlanDraft.invalidMaterials || []).forEach(function (draft) { var parts = resourceNodes[draft.key]; if (parts) { parts.input.value = draft.value; parts.input.setCustomValidity('Enter a whole number from 0 to 999999.'); parts.input.setAttribute('aria-invalid', 'true'); } });
+          if (realPlanDraft.invalidMaterials.length || realPlanDraft.invalidInputs.length) calculate(false);
+        }
         catch (error) { setPlanError(error.message); }
         realPlanDraft = null;
       } else if (savedPlanner.plans.length) loadSavedPlan(savedPlanner.activeId || savedPlanner.plans[0].id, false);
@@ -398,7 +428,13 @@
           if (pending.type === 'delete') { selectedPlanId = ''; planDirty = true; toast('Saved plan deleted. Your current inputs remain a draft.'); }
         }
         if (!plannerStateLoaded && savedPlanner.plans.length) loadSavedPlan(savedPlanner.activeId || savedPlanner.plans[0].id, false);
-      } else if (!savedPlanner.error && pending && realPlanDraft && pending.type === 'save') { realPlanDraft.selectedId = pending.id; realPlanDraft.name = pending.name; realPlanDraft.dirty = false; }
+      } else if (!savedPlanner.error && pending && realPlanDraft) {
+        if (pending.type === 'save') {
+          realPlanDraft.selectedId = pending.id;
+          if (pending.revision === realPlanDraft.revision) { realPlanDraft.name = pending.name; realPlanDraft.dirty = false; }
+        }
+        if (pending.type === 'delete') { realPlanDraft.selectedId = ''; realPlanDraft.dirty = true; }
+      }
       plannerStateLoaded = true; renderSavedPlans();
     } catch (_) { setPlanError('Could not read your saved enhancement plans.'); }
   };
@@ -431,7 +467,7 @@
     if (show && isDemo()) return;
     $('ai-settings').hidden = !show;
     $('ai-settings-toggle').setAttribute('aria-expanded', String(show));
-    if (show) { $('ai-settings').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (show) { ui.scrollIntoView($('ai-settings'), { block: 'start' }); }
   }
   function renderAi() {
     var demo = isDemo(); var busy = !demo && (Boolean(ai.busy) || sendingQuestion);
@@ -524,7 +560,7 @@
   $('planner-rarity').addEventListener('change', function () { setLevels(false); calculate(false); });
   ['planner-from', 'planner-to'].forEach(function (id) { $(id).addEventListener('change', function () { updateCapChoices(); calculate(false); }); });
   ['planner-current-ascended', 'planner-target-ascended', 'planner-talent-count'].forEach(function (id) { $(id).addEventListener('change', function () { calculate(false); }); });
-  ['planner-progress', 'owned-mora', 'owned-heroWit', 'owned-adventurerExp', 'owned-wandererAdvice', 'owned-mysticOre', 'owned-fineOre', 'owned-ore', 'owned-artifactExp'].forEach(function (id) { $(id).addEventListener('input', function () { calculate(false); }); });
+  ['planner-progress', 'owned-mora', 'owned-heroWit', 'owned-adventurerExp', 'owned-wandererAdvice', 'owned-mysticOre', 'owned-fineOre', 'owned-ore', 'owned-artifactExp'].forEach(function (id) { $(id).addEventListener('input', function () { $(id).setCustomValidity(''); $(id).removeAttribute('aria-invalid'); calculate(false); }); });
   $('plan-ask').addEventListener('click', function () {
     if (!lastPlan) return;
     if (isDemo()) { toast('Exit demo to attach this plan to an AI conversation.'); return; }
@@ -559,7 +595,7 @@
     if (invokeAi('sendAiMessage', [question, JSON.stringify(contextForMessage())])) { $('ai-question').value = ''; attachedPlan = null; renderAi(); }
     else { sendingQuestion = false; renderAi(); }
   });
-  document.querySelectorAll('[data-question]').forEach(function (button) { button.addEventListener('click', function () { $('ai-question').value = button.dataset.question; renderAi(); $('ai-chat-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); if (!isDemo()) $('ai-question').focus(); }); });
+  document.querySelectorAll('[data-question]').forEach(function (button) { button.addEventListener('click', function () { $('ai-question').value = button.dataset.question; renderAi(); ui.scrollIntoView($('ai-chat-form'), { block: 'center' }); if (!isDemo()) $('ai-question').focus(); }); });
   $('ai-clear-chat').addEventListener('click', function () { ui.confirm('Clear this conversation?', 'This removes the saved conversation from this device and discards a pending reply. Your wishes and enhancement inputs stay here.', 'Clear chat', function () { pendingQuestion = ''; pendingPlanContext = null; invokeAi('clearAiChat'); }, true); });
   $('ai-disconnect').addEventListener('click', function () { ui.confirm('Disconnect the AI service?', 'The app will forget its AI connection and private access token. Your wish history is unaffected.', 'Disconnect AI', function () { pendingQuestion = ''; pendingPlanContext = null; invokeAi('disconnectAi'); }, false); });
   window.onNativeAiState = function (input) {
@@ -654,7 +690,7 @@
     $('resin-form').hidden = demo;
     document.querySelector('#page-reminders .server-panel').hidden = demo;
     $('reminder-permission').hidden = demo || Boolean(reminder.notificationPermission);
-    $('reminder-error').hidden = !reminder.error; text('reminder-error', reminder.error || '');
+    $('reminder-error').hidden = demo || !reminder.error; text('reminder-error', demo ? '' : reminder.error || '');
     if (document.activeElement !== $('reminder-server')) $('reminder-server').value = reminder.server || 'asia';
     $('reminder-server').disabled = demo || reminder.serverSource === 'hoyolab';
     text('reminder-server-note', reminder.serverSource === 'hoyolab' ? 'Server supplied by your linked Genshin account. Domain availability follows its 04:00 reset; times below use your phone’s local time.' : 'Domain availability follows the selected server’s 04:00 reset. Times below are shown in your phone’s local time.');

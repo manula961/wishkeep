@@ -48,7 +48,7 @@ final class TokenVault {
             byte[] iv = cipher.getIV();
             String sealed = Base64.encodeToString(iv, Base64.NO_WRAP) + "." +
                     Base64.encodeToString(ciphertext, Base64.NO_WRAP);
-            if (!preferences.edit().putString("sealed", sealed).commit())
+            if (!PreferenceWrites.commit(preferences, editor -> editor.putString("sealed", sealed), "sealed"))
                 throw new IllegalStateException();
         } catch (Exception e) {
             throw new Exception("Android could not securely save the history link. Your existing history is unchanged.");
@@ -77,7 +77,7 @@ final class TokenVault {
     }
 
     void clear() {
-        if (!preferences.edit().remove("sealed").commit())
+        if (!PreferenceWrites.commit(preferences, editor -> editor.remove("sealed"), "sealed"))
             throw new IllegalStateException("Android could not remove the saved connection. Restart the app and try again.");
     }
 }

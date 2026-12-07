@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Demo isolated and labeled",
+    "Banner counter switching",
+    "Rarity and search filters",
+    "Empty native state",
+    "Native connect invoked",
+    "Missing-history uncertainty",
+    "No HTML injection from wish names",
+    "Erase confirmation and disconnect cancellation",
+    "Busy controls locked",
+    "Shared-link handling",
+    "Back navigation",
+    "Responsive viewport checks"
+  ],
+  "overflow": [],
+  "errors": [],
+  "screenshots": [
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-overview.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-history.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-empty.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-sync.png"
+  ]
+}

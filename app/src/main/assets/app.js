@@ -65,6 +65,12 @@
   function normalizedBanner(value) { return String(value) === '400' ? '301' : String(value); }
   function bannerName(value) { var key = normalizedBanner(value); return bannerLabels[key] || 'Banner ' + key; }
   function showToast(message, duration) { text('toast', String(message || 'Something went wrong. Please try again.')); $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { $('toast').hidden = true; }, duration || 5500); }
+  function scrollIntoView(target, options) {
+    if (!target || typeof target.scrollIntoView !== 'function') return;
+    var settings = Object.assign({ behavior: 'smooth' }, options || {});
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settings.behavior = 'auto';
+    target.scrollIntoView(settings);
+  }
   function invoke(method, arg) {
     if (demo) { showToast('Exit demo to connect and manage your own history.'); return; }
     if (!native || typeof window.WishKeep[method] !== 'function') { showToast('Open Wishkeep on Android to use this feature.'); return; }
@@ -136,8 +142,10 @@
       button.tabIndex = b.key === selectedBanner ? 0 : -1;
       button.setAttribute('aria-controls', 'pity-card');
       if (b.key === selectedBanner) $('pity-card').setAttribute('aria-labelledby', button.id);
-      button.setAttribute('aria-label', b.title || bannerName(b.key));
-      button.appendChild(icon(bannerIcons[b.key] || 'star')); button.appendChild(document.createTextNode(shortLabels[b.key] || b.title || bannerName(b.key)));
+      var visibleLabel = shortLabels[b.key] || b.title || bannerName(b.key);
+      var fullLabel = b.title || bannerName(b.key);
+      button.setAttribute('aria-label', visibleLabel === fullLabel ? fullLabel : visibleLabel + ' · ' + fullLabel);
+      button.appendChild(icon(bannerIcons[b.key] || 'star')); button.appendChild(document.createTextNode(visibleLabel));
       button.addEventListener('click', function () { selectedBanner = b.key; renderBanners(state()); renderPity(state()); var selected = $('banner-tabs').querySelector('.active'); if (selected) { selected.focus({ preventScroll: true }); if (selected.scrollIntoView) selected.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'nearest' }); } });
       return button;
     }));
@@ -196,7 +204,7 @@
     meta.appendChild(element('div', 'wish-date', dateLabel(w.time, archive)));
     row.appendChild(avatar); row.appendChild(info); row.appendChild(meta); return row;
   }
-  function emptyBlock(title, description) { var node = element('div', 'empty-state'); node.appendChild(icon('sparkles')); node.appendChild(element('h3', '', title)); node.appendChild(element('p', '', description)); return node; }
+  function emptyBlock(title, description, heading) { var node = element('div', 'empty-state'); node.appendChild(icon('sparkles')); node.appendChild(element(heading || 'h3', '', title)); node.appendChild(element('p', '', description)); return node; }
   function renderRecent(s) { replace($('recent-list'), s.wishes.length ? s.wishes.slice(0, 4).map(function (w) { return wishRow(w, false); }) : [emptyBlock('A new page awaits', 'Connect your wish-history link or import a backup to start your journal.')]); }
   function renderHistoryOptions(s) {
     var previous = $('history-banner').value;
@@ -210,7 +218,7 @@
     var query = $('history-search').value.trim().toLowerCase(); var banner = $('history-banner').value; var rarity = $('history-rarity').value;
     var matches = s.wishes.filter(function (w) { return (banner === 'all' || normalizedBanner(w.banner) === banner) && (rarity === 'all' || String(w.rank) === rarity) && (!query || String(w.name || '').toLowerCase().indexOf(query) >= 0); });
     text('history-count', formatNumber(matches.length) + (matches.length === 1 ? ' wish' : ' wishes') + ((query || banner !== 'all' || rarity !== 'all') ? ' found' : ' in view'));
-    replace($('history-list'), matches.length ? matches.slice(0, historyLimit).map(function (w) { return wishRow(w, true); }) : [emptyBlock(s.wishes.length ? 'No wishes match' : 'Your archive starts here', s.wishes.length ? 'Try another name, rarity, or banner.' : 'Imported wishes will appear here, ready to search and filter.')]);
+    replace($('history-list'), matches.length ? matches.slice(0, historyLimit).map(function (w) { return wishRow(w, true); }) : [emptyBlock(s.wishes.length ? 'No wishes match' : 'Your archive starts here', s.wishes.length ? 'Try another name, rarity, or banner.' : 'Imported wishes will appear here, ready to search and filter.', 'h2')]);
     $('history-more').hidden = matches.length <= historyLimit;
     text('history-more', 'Show ' + Math.min(50, matches.length - historyLimit) + ' more wishes');
     $('history-limit').hidden = !s.historyTruncated;
@@ -345,7 +353,7 @@
   window.onNativeError = function (message) { actual.busy = false; if (!demo) { render(); showToast(String(message), 8000); } };
   window.onSharedUrl = function (url) { if (demo) setDemo(false); go('sync'); $('history-link-fallback').open = true; $('history-url').value = String(url || ''); showToast('History link received. Tap Connect & import wishes to continue.'); };
   window.onNativeBack = function () { if (!$('dialog-backdrop').hidden) { closeDialog(); return true; } if (activePage !== 'overview') { go('overview'); return true; } if (demo && native) { setDemo(false); return true; } return false; };
-  window.WishkeepUI = { go: go, toast: showToast, isDemo: function () { return demo; }, snapshot: function () { return actual; }, confirm: openDialog };
+  window.WishkeepUI = { go: go, toast: showToast, isDemo: function () { return demo; }, snapshot: function () { return actual; }, confirm: openDialog, scrollIntoView: scrollIntoView };
   document.addEventListener('wishkeep:account-state', function (event) { linkedAccount = event.detail && typeof event.detail === 'object' && !Array.isArray(event.detail) && !event.detail.demo ? event.detail : {}; render(); });
   if (native) { try { actual = cleanState(JSON.parse(window.WishKeep.getState())); } catch (error) { actual = emptyState(); } }
   render();

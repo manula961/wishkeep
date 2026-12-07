@@ -1,6 +1,6 @@
 {
   "name": "wishkeep-ui-checks",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "private": true,
   "description": "Optional desktop checks for the Android app's bundled interface. No Node runtime is used on Android.",
   "scripts": {

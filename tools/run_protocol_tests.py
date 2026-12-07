@@ -36,7 +36,8 @@ def main():
               ("AccountResinRules", PROJECT / "tools/tests/AccountResinRulesTests.java", "AccountResinRulesTests"),
               ("LoginPolicy", PROJECT / "tools/tests/LoginPolicyTests.java", "LoginPolicyTests"),
               ("WishIdentity", PROJECT / "tools/tests/WishIdentityTests.java", "WishIdentityTests"),
-              ("WishAutoImportPolicy", PROJECT / "tools/tests/WishAutoImportPolicyTests.java", "WishAutoImportPolicyTests")]
+              ("WishAutoImportPolicy", PROJECT / "tools/tests/WishAutoImportPolicyTests.java", "WishAutoImportPolicyTests"),
+              ("PreferenceWrites", PROJECT / "tools/tests/PreferenceWritesTests.java", "PreferenceWritesTests")]
     with tempfile.TemporaryDirectory(prefix="wishkeep-protocol-tests-") as temporary:
         temp = Path(temporary)
         jar = args.json_jar or temp / "json.jar"
@@ -52,6 +53,7 @@ def main():
         for source, test, _ in suites:
             sources.extend([str(native / (source + ".java")), str(test)])
         sources.extend([str(native / "CompanionWidgetModel.java"), str(native / "ReminderRules.java")])
+        sources.append(str(PROJECT / "tools/tests/TestPreferences.java"))
         compiler = [shutil.which("javac")] if shutil.which("javac") else [java, "-m", "jdk.compiler/com.sun.tools.javac.Main"]
         subprocess.run(compiler + ["-source", "17", "-target", "17", "-cp", os.pathsep.join([str(jar), str(android)]),
                        "-d", str(classes)] + sources, check=True)

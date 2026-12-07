@@ -19,6 +19,14 @@ public final class CompanionProtocol {
     private static final long MAX_TIME = 253402300799999L;
     private CompanionProtocol() { }
 
+    /** Only an app-created immutable widget intent may request an account refresh. */
+    static boolean widgetRefreshAuthorized(String expected, String supplied) {
+        if (expected == null || supplied == null || !expected.matches("[0-9a-f]{32}")
+                || supplied.length() != 32) return false;
+        return java.security.MessageDigest.isEqual(expected.getBytes(StandardCharsets.US_ASCII),
+            supplied.getBytes(StandardCharsets.UTF_8));
+    }
+
     public static JSONObject empty() {
         try { return new JSONObject().put("version", 1).put("revision", 0).put("updatedAt", 0)
             .put("teams", new JSONArray()).put("checklist", new JSONArray())

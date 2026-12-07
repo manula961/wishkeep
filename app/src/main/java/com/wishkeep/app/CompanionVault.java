@@ -60,12 +60,7 @@ public final class CompanionVault {
             encrypted = cipher.doFinal(plain);
         } finally { Arrays.fill(plain, (byte) 0); }
         String encoded = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + "." + Base64.encodeToString(encrypted, Base64.NO_WRAP);
-        String previous = preferences.getString("record", null);
-        if (!preferences.edit().putString("record", encoded).commit()) {
-            // SharedPreferences changes memory before disk: restore the old value on failed persistence too.
-            SharedPreferences.Editor rollback = preferences.edit();
-            if (previous == null) rollback.remove("record"); else rollback.putString("record", previous);
-            rollback.commit();
+        if (!PreferenceWrites.commit(preferences, editor -> editor.putString("record", encoded), "record")) {
             throw new IllegalStateException();
         }
     }

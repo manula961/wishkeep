@@ -55,7 +55,47 @@ public final class CoreTests {
     }
     static final String VALID = "https://gs.hoyoverse.com/genshin/event/e20190909gacha-v3/index.html?authkey=AAAAAAAAAAAAAAAAAAAAAAAAAB%2BC%2F%3D&region=os_asia&lang=en&auth_appid=webview_gacha#/log";
 
+    static void credentialCommitFailures() throws Exception {
+        String[] credential = {"previous-credential"};
+        int[] merges = {0}, restores = {0};
+        Exception diskFailure = new Exception("Synthetic archive failure");
+        try {
+            WishRepository.commitReplacement(() -> credential[0] = "replacement-credential", () -> { throw diskFailure; },
+                    () -> { credential[0] = "previous-credential"; restores[0]++; });
+            throw new AssertionError("Archive failure must not report success");
+        } catch (Exception failure) { check(failure == diskFailure, "Successful credential compensation preserves the archive failure"); }
+        check(credential[0].equals("previous-credential") && restores[0] == 1,
+                "Failed archive merge restores the previous saved wish credential");
+        credential[0] = null;
+        rejects(() -> WishRepository.commitReplacement(() -> credential[0] = "first-credential", () -> { throw diskFailure; },
+                () -> credential[0] = null), "Failed first archive merge is reported");
+        check(credential[0] == null, "Failed first connection removes its uncommitted credential");
+        rejects(() -> WishRepository.commitReplacement(() -> { throw diskFailure; }, () -> merges[0]++, () -> restores[0]++),
+                "Rejected credential save does not attempt archive commit");
+        check(merges[0] == 0 && restores[0] == 1, "Failed credential save neither merges nor runs an unnecessary restoration");
+        WishRepository.commitReplacement(() -> credential[0] = "accepted-credential", () -> merges[0]++, () -> restores[0]++);
+        check(credential[0].equals("accepted-credential") && merges[0] == 1 && restores[0] == 1,
+                "Successful replacement commits the archive once and keeps its new credential");
+        try {
+            WishRepository.commitReplacement(() -> credential[0] = "unrestored-credential", () -> { throw diskFailure; },
+                    () -> { throw new Exception("Synthetic restoration failure"); });
+            throw new AssertionError("Failed compensation must not report success");
+        } catch (WishRepository.ConnectionRollbackFailure failure) {
+            check(!failure.getMessage().contains("unrestored-credential"), "Failed compensation is explicit without disclosing credentials");
+        }
+        boolean[] automatic = {true}, archiveExists = {true};
+        rejects(() -> WishRepository.eraseAfterPause(() -> { throw diskFailure; }, () -> archiveExists[0] = false),
+                "An unsaved automatic-import pause aborts erasure");
+        check(automatic[0] && archiveExists[0], "A failed pause cannot remove the archive or its previous setting");
+        rejects(() -> WishRepository.eraseAfterPause(() -> automatic[0] = false, () -> { throw diskFailure; }),
+                "An erase storage failure remains visible after the saved pause");
+        check(!automatic[0] && archiveExists[0], "A later erase failure cannot reenable automatic imports");
+        WishRepository.eraseAfterPause(() -> automatic[0] = false, () -> archiveExists[0] = false);
+        check(!automatic[0] && !archiveExists[0], "Completed erasure keeps automatic importing paused");
+    }
+
     public static void main(String[] args) throws Exception {
+        credentialCommitFailures();
         HistoryLink link = HistoryLink.parse(VALID);
         check(link.timezone() == 8, "Asia server time zone");
         check(link.requestUrl("301",1,"0").startsWith("https://public-operation-hk4e-sg.hoyoverse.com/gacha_info/api/getGachaLog?"), "fixed API host");
@@ -214,6 +254,16 @@ public final class CoreTests {
             return response(new JSONArray());
         });
         rejects(() -> mixed.fetch(link,Collections.emptyMap(),null),"mixed server account batch");
+        WishClient duplicateAcrossPools = new WishClient(url -> {
+            Map<String,String> q=params(url); String pool=q.get("gacha_type");
+            boolean firstPage=q.get("end_id").equals("0");
+            return response(firstPage && (pool.equals("301") || pool.equals("302"))
+                    ? new JSONArray().put(row("1003",pool,pool.equals("301") ? 3 : 5)) : new JSONArray());
+        });
+        rejects(() -> duplicateAcrossPools.fetch(link,Collections.emptyMap(),null),
+                "conflicting wish ID across banner pools cannot silently discard a record");
+        rejects(() -> duplicateAcrossPools.fetch(link,Collections.singletonMap("301","1003"),null),
+                "an overlapping checkpoint still participates in cross-pool ID validation");
         Thread.currentThread().interrupt();
         rejects(() -> new WishClient(url -> response(new JSONArray())).fetch(link,Collections.emptyMap(),null),"cancellation stops fetch");
         Thread.interrupted();

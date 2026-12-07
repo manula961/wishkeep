@@ -1,0 +1,44 @@
+{
+  "release": "1.3.3",
+  "versionCode": 9,
+  "baselineCommit": "35e9665a138f48962d54c2bb3df8be6bd333a07d",
+  "date": "2026-12-07",
+  "timezone": "Asia/Colombo",
+  "host": {
+    "coreAssertions": 93,
+    "protocolAssertions": 653,
+    "protocolSuites": 12,
+    "plannerAssertions": 67,
+    "characterRecipes": 128,
+    "weaponRecipes": 243,
+    "reminderRuleAssertions": 88,
+    "reminderControllerAssertions": 52,
+    "reminderControllerScenarios": 5,
+    "companionLogicAssertions": 88,
+    "countedAssertions": 1041,
+    "journalChecks": "PASS; unnumbered",
+    "relayMockGroups": 20,
+    "result": "PASS"
+  },
+  "phone": {
+    "adbAvailable": false,
+    "emulatorAvailable": false,
+    "usbPassthroughPresent": false,
+    "deviceTestsPerformed": false,
+    "liveAccountTested": false,
+    "liveModelTested": false,
+    "actualNotificationsTested": false
+  },
+  "credentialPatternScan": {
+    "scope": "Current tracked text files; heuristic only, not full git history",
+    "privateKeyPatternHits": 0,
+    "githubTokenPatternHits": 0,
+    "providerKeyPatternHits": 1,
+    "reviewedProviderHit": "Intentional synthetic rejection fixture in server/test/AiProtocolTests.java"
+  },
+  "limitations": [
+    "Host preference/platform doubles do not prove Android disk, Keystore, alarm or notification behavior.",
+    "No live account/provider calls or deployments.",
+    "Cross-store compensation is not process-crash atomicity."
+  ]
+}

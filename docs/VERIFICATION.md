@@ -1,51 +1,59 @@
-# Wishkeep 1.3.2 — Phone diagnostic release correction
+# Wishkeep 1.3.3 — Full-audit release verification
 
-Date: **7 December 2026**. This patch corrects a real version mismatch found while preparing the requested phone test. The prior automatic-import work and evidence remain in [VERIFICATION-v1.3.1.md](VERIFICATION-v1.3.1.md).
+**Date:** 7 December 2026, Asia/Colombo.
+**Baseline:** `35e9665a138f48962d54c2bb3df8be6bd333a07d` (1.3.2).
+**Findings:** [Full audit](AUDIT-2026-12-07.md). Previous release evidence is preserved in [VERIFICATION-v1.3.2.md](VERIFICATION-v1.3.2.md).
 
-**No physical phone, emulator or live HoYoLAB session was connected.** The available environment had no Android control connector, ADB binary or USB passthrough. User authorization was already present, but it did not supply a device connection. Installation, official sign-in and real phone results remain unperformed.
+## Release artifact
 
-## Finding and correction
-
-The old frontend diagnostic compared Android's installed package version against a hardcoded `1.2.1`, while the released APK was `1.3.1`. Its browser fixture also used `1.2.1`, so that host test passed despite the real package mismatch. This would incorrectly fail the bridge probe on the newer installed app.
-
-The interface now reads one validated `wishkeep-version` HTML metadata value and compares it with Android's actual package version. Missing, malformed, duplicate or genuinely mismatched versions cannot pass. The focused browser test uses current packaged metadata, retains a different-native-version case, and checks missing/malformed metadata plus restoration.
-
-An independent release gate compares `app/build.gradle` with the bundled metadata, footer and Node package manifests. The preview builder reads its APK name/version/code from that gate instead of maintaining another hardcoded release. The packaged-asset verifier also reads the actual APK manifest with SDK `aapt2`, requiring the correct application ID, version name and version code before release artifacts are accepted.
-
-Android Gradle Plugin now generates `BuildConfig`; the direct preview builder and desktop Java runner generate the same required release constants from the verified Android configuration. Wish-history exports and Wishkeep User-Agent headers use `BuildConfig.VERSION_NAME`. The upstream account protocol's separate `x-rpc-app_version` is unchanged.
-
-## Verified preview package
-
-| Item | Observed value |
+| Property | Observed value |
 | --- | --- |
-| APK | `Wishkeep-v1.3.2-preview.apk` |
+| APK | `Wishkeep-v1.3.3-preview.apk` |
 | Application ID | `com.wishkeep.app` |
-| Manifest release | 1.3.2, version code 8 |
-| Minimum Android | Android 8.0 / API 26 |
-| Compile / target SDK | 35 |
-| Size | 9,810,597 bytes |
-| APK SHA-256 | `f867698fa1f1ab0846efa8a30884bfe215a7b5553d4d7d18a27b43fdd54d5fae` |
-| Signing certificate SHA-256 | `d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565` |
-| Signature and alignment | v2/v3 signatures and ZIP alignment passed |
-| Source/package identity | All 395 assets matched; compiled package version matched the independently checked frontend/build configuration |
+| Compiled manifest | Version 1.3.3, version code 9 |
+| Minimum / target SDK | 26 / 35 |
+| Size | 9,814,693 bytes |
+| SHA-256 | `81ea7f6778e4ca2c100003dc0601dbf0c851cf636012a57c81a701e1f51abd07` |
+| Certificate SHA-256 | `d7825a3370782ef895fa427e68af693b3a678a6ecda304f4906725c1c1d78565` |
+| Signing / alignment | APK v2 and v3 signatures verified; ZIP alignment passed |
+| Compilation | 43 application Java files plus generated R and BuildConfig, SDK 35 / Build Tools 35.0.0, Java 8 bytecode |
+| Packaged assets | All 395 match the final source bytes |
+| Artwork / notices | 128 character and 243 weapon images verified against pinned Git blob identities; 3 offline notices verified |
 
-The preview keeps the previous signing certificate. The direct SDK path compiled 42 application Java files plus generated `R.java` and `BuildConfig.java`. Compilation/signature verification does not establish installation or runtime behavior on a phone.
+This is the locally packaged SDK preview signed with the retained preview certificate. The GitHub workflow also creates a separately signed Gradle debug artifact; it is not byte-identical to this preview. A successful signature or build check does not establish installation or operation on the user's phone.
 
-## Focused local checks
+## Completed host checks
 
 | Check | Result |
 | --- | --- |
-| History/core regressions | 78 assertions passed, including exported release provenance |
-| Phone diagnostic browser suite | 10 scenario groups passed; zero JavaScript errors and zero overflow reports |
-| Release-gate negative checks | Correct metadata accepted; stale, missing, duplicate and inconsistent release metadata rejected in temporary fixture copies |
-| APK manifest and assets | Passed, including 128 character images, 243 weapon images and three offline notices |
-| SDK compilation/signing | Passed |
-| Whitespace checks | `git diff --check` passed |
+| Core archive/history | 93 assertions passed |
+| Twelve native protocol/boundary suites | 653 assertions passed |
+| Reminder calendar/resin rules | 88 assertions passed |
+| Reminder controller with injected platform/storage doubles | 52 assertions across 5 scenarios passed |
+| Planner arithmetic | 67 assertions and all 371 character/weapon recipes passed |
+| Companion JavaScript logic | 88 assertions passed |
+| Counted host inventory | **1,041 assertions** |
+| Journal/wallet arithmetic | Additional unnumbered checks passed |
+| Mock relay | **20 groups passed** |
+| Eight browser suites | **90 functional scenario groups passed** |
+| Optional accessibility summaries | 2 additional reported groups; 92 including these summaries |
 
-Portable results: [diagnostic scenarios](phone-fix-v1.3.2/diagnostics-ui.json) and [manifest/assets](phone-fix-v1.3.2/assets.json). The diagnostic still distinguishes local probes from live account access, live AI and delayed background execution; those network/device outcomes are not converted into passes.
+Browser group counts are core 12, features 21, journey 5, diagnostics 10, account 17, privacy/timing 8, companion 10 and automatic wishes 7. The complete eight-suite run passed on 1.3.3; features and privacy/timing were rerun after the final shared-number-parser and draft-preservation changes. The portable reports contain the latest passing results and the final changed UI asset hashes.
 
-## GitHub gate and phone handoff
+The new reminder harness compiles the actual controller against explicit Context, Handler, scheduler and widget doubles. It exercises persistence failure, recovery, acknowledgment rollback, duplicate/stale alarm behavior and retained validation errors. Three negative controls removing the corresponding rollback paths were detected. This is not an emulator or real Android scheduling test.
 
-The complete [Android workflow](../.github/workflows/android.yml) runs an inventory of **931 arithmetic/protocol assertions, 86 browser scenario groups and 15 mock-relay groups**, plus recipe/journal checks, Gradle assembly, lint and packaged-manifest/asset verification. These totals describe the configured complete gate; the focused local results are above. Check the [Actions run for the exact source commit](https://github.com/manula961/wishkeep/actions) for its observed outcome rather than relying on an earlier release's build.
+## Accessibility
 
-On the installed app, use **Sync → Test this phone → Run phone checks**, then **Copy report** or **Save report** to share the result. For actual wishes, use **Sync → Automatic Wish History → Connect account for automatic import**, complete the official sign-in, and choose **Connect signed-in account**. The [phone acceptance guide](PHONE_TEST.md) covers the remaining checks. No report is uploaded automatically, and a diagnostic report contains no account cookies or history authorization link.
+axe-core 4.14.1 ran **28 scans** at **393 px and 320 px**, covering seven core screens and seven Toolbox panels at both widths. There were **zero confirmed violation nodes**. Manual-review results remain: 51 core contrast occurrences, 83 Toolbox contrast occurrences and 2 Toolbox label-match occurrences. These repeated scan occurrences are not 136 distinct defects.
+
+Design color-pair spot checks returned minimum ratios of 5.07:1 for primary-button text, 11.31:1 for select text and 4.58:1 for the invitation's muted text. They do not resolve every automated incomplete or replace TalkBack, font scaling, Switch Access or physical touch testing. See the [UI summary](audit-2026-12-07/ui-audit-summary.json) and full scan JSON files.
+
+## GitHub verification
+
+The release's matching GitHub Actions run is being recorded after the source push. The workflow includes all host/relay/browser gates, the new reminder storage-failure runner, Gradle debug assembly, Android lint, and compiled-manifest/packaged-asset validation. No prior release's CI result or lint warning count is treated as evidence for this revision.
+
+## Evidence and limits
+
+Portable results are in [audit-2026-12-07](audit-2026-12-07/). [TESTING.md](TESTING.md) gives reproducible commands and [PHONE_TEST.md](PHONE_TEST.md) lists the separate installed-device acceptance steps.
+
+No physical phone, emulator, ADB/USB device connection, live HoYoLAB account, live model provider, scheduled Android notification, phone-calendar insertion or deployed relay was tested. Tests use synthetic account/bridge/provider data. Actual filesystem/Keystore durability and process interruption between the encrypted credential and SQLite archive commits remain outside these host checks. Full automatic access to the wallet/backpack and native replication of every HoYoLAB service are not implemented.

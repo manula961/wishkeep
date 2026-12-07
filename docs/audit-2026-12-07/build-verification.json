@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "appVersion": "1.3.3",
+  "versionCode": 9,
+  "releaseMetadataVerified": true,
+  "images": {
+    "characters": 128,
+    "weapons": 243
+  },
+  "imageBytes": 9387852,
+  "offlineNotices": 3,
+  "sourceAssets": 395,
+  "apkVerified": true,
+  "apkManifestVerified": true,
+  "apkSha256": "81ea7f6778e4ca2c100003dc0601dbf0c851cf636012a57c81a701e1f51abd07"
+}

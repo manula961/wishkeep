@@ -49,6 +49,7 @@
     var error = preview ? '' : localError || diagnostic.error;
     $('diagnostics-error').hidden = !error; text('diagnostics-error', error);
     $('diagnostics-empty').hidden = hasRun;
+    $('diagnostics-checks').hidden = !checks.length;
     var signature = JSON.stringify(checks);
     if (signature !== renderedChecks) {
       renderedChecks = signature; clear($('diagnostics-checks'));

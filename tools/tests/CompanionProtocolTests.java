@@ -185,6 +185,15 @@ public final class CompanionProtocolTests {
         privateInput.getJSONObject("resin").put("accountUid", "PRIVATE-RESIN");
         String publicWidget = CompanionWidgetModel.render(privateInput, now).toString();
         check(!publicWidget.contains("PRIVATE") && !publicWidget.contains("wallet") && !publicWidget.contains("uid"), "Widget output excludes identity, credentials, and currency fields");
+        String refreshToken = "1234567890abcdef1234567890abcdef";
+        check(CompanionProtocol.widgetRefreshAuthorized(refreshToken, refreshToken), "App-created widget token is accepted");
+        check(!CompanionProtocol.widgetRefreshAuthorized(null, null), "Missing stored and supplied widget tokens do not authorize refresh");
+        check(!CompanionProtocol.widgetRefreshAuthorized(refreshToken, null), "Refresh flag alone is insufficient");
+        check(!CompanionProtocol.widgetRefreshAuthorized(null, refreshToken), "An uninitialized widget cannot authorize an external token");
+        check(!CompanionProtocol.widgetRefreshAuthorized("", ""), "Empty widget tokens are not authorization");
+        check(!CompanionProtocol.widgetRefreshAuthorized(refreshToken, "2234567890abcdef1234567890abcdef"), "Forged widget token rejected");
+        check(!CompanionProtocol.widgetRefreshAuthorized(refreshToken, refreshToken + "0"), "Oversized widget token rejected");
+        check(!CompanionProtocol.widgetRefreshAuthorized("invalid", "invalid"), "Corrupt stored widget token rejected");
         System.out.println("Companion protocol and widget tests: " + checks + " checks passed.");
     }
 }

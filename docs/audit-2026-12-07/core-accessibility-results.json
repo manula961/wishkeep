@@ -1,0 +1,544 @@
+{
+  "status": "PASS",
+  "screens": [
+    {
+      "width": 393,
+      "screen": "overview",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#open-toolbox > .companion-kicker"
+              ],
+              "html": "<span class=\"companion-kicker\">YOUR TEYVAT COMPANION</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#open-toolbox > strong"
+              ],
+              "html": "<strong>More of your adventure.</strong>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#open-toolbox > small"
+              ],
+              "html": "<small>Account records, teams, events, checklists, guides and official tools. <span aria-hidden=\"true\">→</span></small>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "small > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">→</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#wish-banner-tab-3"
+              ],
+              "html": "<button class=\"banner-tab\" role=\"tab\" aria-selected=\"false\" id=\"wish-banner-tab-3\" tabindex=\"-1\" aria-controls=\"pity-card\" aria-label=\"Chronicled\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-book\"></use></svg>Chronicled</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#wish-banner-tab-4"
+              ],
+              "html": "<button class=\"banner-tab\" role=\"tab\" aria-selected=\"false\" id=\"wish-banner-tab-4\" tabindex=\"-1\" aria-controls=\"pity-card\" aria-label=\"Beginner · Beginners’ Wish\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-sparkles\"></use></svg>Beginner</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "history",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#history-banner"
+              ],
+              "html": "<select id=\"history-banner\" aria-label=\"Filter by banner\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#history-rarity"
+              ],
+              "html": "<select id=\"history-rarity\" aria-label=\"Filter by rarity\"><option value=\"all\">All rarities</option><option value=\"5\">5★ only</option><option value=\"4\">4★ only</option><option value=\"3\">3★ only</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "planner",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#planner-entity"
+              ],
+              "html": "<select id=\"planner-entity\" aria-label=\"Character\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-from"
+              ],
+              "html": "<select id=\"planner-from\" aria-label=\"Current level\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-to"
+              ],
+              "html": "<select id=\"planner-to\" aria-label=\"Target level\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-calculate"
+              ],
+              "html": "<button type=\"submit\" id=\"planner-calculate\" class=\"button primary wide\"><svg class=\"icon\"><use href=\"#i-calc\"></use></svg>Calculate enhancement</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "assistant",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#ai-save-settings"
+              ],
+              "html": "<button type=\"submit\" id=\"ai-save-settings\" class=\"button primary wide\">Save AI connection</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "reminders",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#reminder-server"
+              ],
+              "html": "<select id=\"reminder-server\"><option value=\"asia\">Asia · UTC+8</option><option value=\"europe\">Europe · UTC+1</option><option value=\"america\">America · UTC−5</option><option value=\"tw\">TW / HK / MO · UTC+8</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#resin-save"
+              ],
+              "html": "<button id=\"resin-save\" class=\"button primary wide\" type=\"submit\">Save current resin</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#farm-material"
+              ],
+              "html": "<select id=\"farm-material\" aria-label=\"Domain material\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "sync",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#account-connect"
+              ],
+              "html": "<button class=\"button primary\" type=\"button\" id=\"account-connect\">Sign in again</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#connect-submit > span"
+              ],
+              "html": "<span>Connect &amp; import wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 393,
+      "screen": "diagnostics",
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "width": 320,
+      "screen": "overview",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#open-toolbox > .companion-kicker"
+              ],
+              "html": "<span class=\"companion-kicker\">YOUR TEYVAT COMPANION</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#open-toolbox > strong"
+              ],
+              "html": "<strong>More of your adventure.</strong>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#open-toolbox > small"
+              ],
+              "html": "<small>Account records, teams, events, checklists, guides and official tools. <span aria-hidden=\"true\">→</span></small>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "small > span[aria-hidden=\"true\"]"
+              ],
+              "html": "<span aria-hidden=\"true\">→</span>",
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            },
+            {
+              "target": [
+                "#wish-banner-tab-3"
+              ],
+              "html": "<button class=\"banner-tab\" role=\"tab\" aria-selected=\"false\" id=\"wish-banner-tab-3\" tabindex=\"-1\" aria-controls=\"pity-card\" aria-label=\"Chronicled\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-book\"></use></svg>Chronicled</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "#wish-banner-tab-4"
+              ],
+              "html": "<button class=\"banner-tab\" role=\"tab\" aria-selected=\"false\" id=\"wish-banner-tab-4\" tabindex=\"-1\" aria-controls=\"pity-card\" aria-label=\"Beginner · Beginners’ Wish\"><svg class=\"icon\" aria-hidden=\"true\"><use href=\"#i-sparkles\"></use></svg>Beginner</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"overview\"] > span"
+              ],
+              "html": "<span>Today</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"history\"] > span"
+              ],
+              "html": "<span>Wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"planner\"] > span"
+              ],
+              "html": "<span>Enhance</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"assistant\"] > span"
+              ],
+              "html": "<span>Ask AI</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            },
+            {
+              "target": [
+                "button[data-page=\"sync\"] > span:nth-child(2)"
+              ],
+              "html": "<span>Sync</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "history",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#history-banner"
+              ],
+              "html": "<select id=\"history-banner\" aria-label=\"Filter by banner\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#history-rarity"
+              ],
+              "html": "<select id=\"history-rarity\" aria-label=\"Filter by rarity\"><option value=\"all\">All rarities</option><option value=\"5\">5★ only</option><option value=\"4\">4★ only</option><option value=\"3\">3★ only</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "planner",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#planner-entity"
+              ],
+              "html": "<select id=\"planner-entity\" aria-label=\"Character\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-from"
+              ],
+              "html": "<select id=\"planner-from\" aria-label=\"Current level\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-to"
+              ],
+              "html": "<select id=\"planner-to\" aria-label=\"Target level\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#planner-calculate"
+              ],
+              "html": "<button type=\"submit\" id=\"planner-calculate\" class=\"button primary wide\"><svg class=\"icon\"><use href=\"#i-calc\"></use></svg>Calculate enhancement</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "assistant",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#ai-save-settings"
+              ],
+              "html": "<button type=\"submit\" id=\"ai-save-settings\" class=\"button primary wide\">Save AI connection</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "reminders",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#reminder-server"
+              ],
+              "html": "<select id=\"reminder-server\"><option value=\"asia\">Asia · UTC+8</option><option value=\"europe\">Europe · UTC+1</option><option value=\"america\">America · UTC−5</option><option value=\"tw\">TW / HK / MO · UTC+8</option></select>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            },
+            {
+              "target": [
+                "#resin-save"
+              ],
+              "html": "<button id=\"resin-save\" class=\"button primary wide\" type=\"submit\">Save current resin</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#farm-material"
+              ],
+              "html": "<select id=\"farm-material\" aria-label=\"Domain material\">",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "sync",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                "#account-connect"
+              ],
+              "html": "<button class=\"button primary\" type=\"button\" id=\"account-connect\">Sign in again</button>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            },
+            {
+              "target": [
+                "#connect-submit > span"
+              ],
+              "html": "<span>Connect &amp; import wishes</span>",
+              "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "screen": "diagnostics",
+      "violations": [],
+      "incomplete": []
+    }
+  ],
+  "note": "Optional automated review of bundled screens with a synthetic bridge; no physical phone or TalkBack session.",
+  "scanner": "4.14.1"
+}

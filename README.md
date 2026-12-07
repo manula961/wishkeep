@@ -1,10 +1,12 @@
 # Wishkeep for Android
 
-**Version 1.3.2 · versionCode 8 · Android 8.0 or newer · Genshin Impact Global servers**
+**Version 1.3.3 · versionCode 9 · Android 8.0 or newer · Genshin Impact Global servers**
 
 Wishkeep brings wish tracking, enhancement planning, account readings, farming reminders, and optional AI help into **Traveler’s Journal**, the selected B interface: warm paper colors, green accents, character and weapon artwork, and restrained motion. Today’s account readings and farming tasks sit beside the player’s saved upgrade goals.
 
-**New in 1.3.2:** account-first automatic wish import. Complete the visible official sign-in once; when the verified session supports wish access and **Automatic wish import** is enabled, Wishkeep imports available records, reuses valid saved authorization, and renews an expired key when the supported account session permits it. Wish checks have their own foreground and background lifecycle, independent of Notes access. A paused preference stays paused. The Sync card shows authorization needs, progress, last successful import, and earliest next eligibility; Android controls actual background timing.
+**1.3.3 full audit:** fixes sign-in handoff races, failed-save consistency, wish credential/archive recovery, durable pause before erasure, planner validation and late saves, reminder retries, AI reply limits and search budgets, Demo privacy, and accessibility. See the [current audit](docs/AUDIT-2026-12-07.md) and [verification](docs/VERIFICATION.md).
+
+**Automatic wish import, added in 1.3.1:** Complete the visible official sign-in once; when the verified session supports wish access and **Automatic wish import** is enabled, Wishkeep imports available records, reuses valid saved authorization, and renews an expired key when the supported account session permits it. Wish checks have their own foreground and background lifecycle, independent of Notes access. A paused preference stays paused. The Sync card shows authorization needs, progress, last successful import, and earliest next eligibility; Android controls actual background timing.
 
 **New in 1.3:** a seven-tab companion toolbox with exploration and endgame records, Traveler's Diary, TCG summary, account calendar, announcements, check-in status, saved teams, catalog search, server-reset checklists, personal dates, guide/route notes, workspace backups and a real Android status widget. Official map, wiki, check-in claims, redemption, shared decks and community services have labeled access points. See the [complete HoYoLAB coverage matrix](docs/HOYOLAB_COVERAGE.md), which separates native features, official-service access and remaining gaps.
 
@@ -16,7 +18,7 @@ The account flow is implemented and covered by source review and synthetic check
 
 ## What is included
 
-| Area | Version 1.3.2 behavior |
+| Area | Version 1.3.3 behavior |
 | --- | --- |
 | Traveler’s Journal | Redesigned Today, Wishes, Enhance, Ask AI, Sync, and reminder screens; saved-goal artwork; responsive layouts and reduced-motion support |
 | Account connection | Visible first-party sign-in, verified Global game roles, encrypted native session storage, and separate source statuses and timestamps |
@@ -40,7 +42,7 @@ The core archive, local calculations, and reminders need no Wishkeep service acc
 
 ## Install and connect
 
-1. Open **`Wishkeep-v1.3.2-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
+1. Open **`Wishkeep-v1.3.3-preview.apk`** on the phone. Allow the chosen browser or file manager to install it if Android asks. Export existing wish history before updating or replacing an installation.
 2. Open **Sync → Connect account for automatic import**. The visible official Genshin sign-in starts at `https://genshin.hoyoverse.com/en/gift`. Sign in and complete any verification there. No redemption code is needed, and Wishkeep does not redeem one.
 3. Tap **Connect signed-in account**. Wishkeep checks the Global game roles owned by that session. Select a server if prompted; an existing archive must match the selected UID.
 4. Leave **Automatic wish import** enabled. The first import starts after supported authorization; if you previously paused it, choose **Resume automatic import**. Inspect the wish card's actual status and last successful import, plus the separate Notes, character, and calculator results under **What is available from the account**.

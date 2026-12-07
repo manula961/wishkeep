@@ -19,7 +19,7 @@ PROJECT = Path(__file__).resolve().parents[1]
 JSON_URL = "https://repo.maven.apache.org/maven2/org/json/json/20250107/json-20250107.jar"
 JSON_SHA256 = "85d4c1ab192d3117fd02c7fff1ec0fe63ade45cf56def7fe950ef060cf06e99f"
 NAMES = ["WishRecord", "PityCalculator", "HistoryLink", "TokenVault", "WishStore",
-         "WishClient", "WishRepository", "UigfCodec", "WishIdentity"]
+         "WishClient", "WishRepository", "UigfCodec", "WishIdentity", "PreferenceWrites"]
 
 
 def main():

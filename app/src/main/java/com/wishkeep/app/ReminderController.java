@@ -20,6 +20,9 @@ public final class ReminderController {
     private static final String PREFERENCE_FILE = "wishkeep_reminders";
     private static final String CONFIGURATION = "configuration";
     private static final int MAX_MATERIALS = 30;
+    private static final String SCHEDULE_ERROR = "Android could not schedule these reminders. Reopen the app and check notification settings.";
+    private static final String RESIN_NOTICE_ERROR = "Android could not show the resin reminder. Check notification settings.";
+    private static final String FARM_NOTICE_ERROR = "Android could not show the farming reminder. Check notification settings.";
     private static ReminderController instance;
     private final Context context;
     private final SharedPreferences preferences;
@@ -291,6 +294,7 @@ public final class ReminderController {
     }
 
     private void rescheduleLocked(long now) {
+        if (SCHEDULE_ERROR.equals(error) || RESIN_NOTICE_ERROR.equals(error) || FARM_NOTICE_ERROR.equals(error)) error = "";
         try {
             ReminderScheduler.createChannels(context);
             boolean resinAllowed = ReminderScheduler.canNotify(context, ReminderScheduler.RESIN_CHANNEL);
@@ -303,12 +307,13 @@ public final class ReminderController {
                         long previous = resinNotifiedReadingId;
                         resinNotifiedReadingId = resinReadingId;
                         // Persist before posting: a killed process or a duplicate alarm cannot re-alert.
-                        saveLocked();
+                        try { saveLocked(); }
+                        catch (Exception failure) { resinNotifiedReadingId = previous; throw failure; }
                         if (!ReminderScheduler.notifyResin(context,
                                 estimatedResinLocked(now), resinThreshold, resinCapacity, "hoyolab".equals(resinSource))) {
                             resinNotifiedReadingId = previous;
                             saveLocked();
-                            error = "Android could not show the resin reminder. Check notification settings.";
+                            error = RESIN_NOTICE_ERROR;
                         }
                     }
                 } else if (resinAllowed) resinAlarmAt = deadline;
@@ -326,13 +331,18 @@ public final class ReminderController {
                         for (Material material : materials.values())
                             if (material.enabled && ReminderRules.availableToday(material.mask, now, server)) names.add(material.name);
                         farmNotifiedDays.put(server, ReminderRules.gameEpochDay(now, server));
-                        saveLocked();
+                        try { saveLocked(); }
+                        catch (Exception failure) {
+                            if (lastDay == Long.MIN_VALUE) farmNotifiedDays.remove(server);
+                            else farmNotifiedDays.put(server, lastDay);
+                            throw failure;
+                        }
                         if (!ReminderScheduler.notifyFarm(context, server, names)) {
                             if (lastDay == Long.MIN_VALUE) farmNotifiedDays.remove(server);
                             else farmNotifiedDays.put(server, lastDay);
                             saveLocked();
                             pendingToday = true;
-                            error = "Android could not show the farming reminder. Check notification settings.";
+                            error = FARM_NOTICE_ERROR;
                         }
                     } else pendingToday = true;
                 }
@@ -345,14 +355,16 @@ public final class ReminderController {
                 }
             }
             if (nextFarm != farmNextAt) {
+                long previous = farmNextAt;
                 farmNextAt = nextFarm;
-                saveLocked();
+                try { saveLocked(); }
+                catch (Exception failure) { farmNextAt = previous; throw failure; }
             }
             // Denied/disabled notifications preserve choices without wakeups or retry loops.
             ReminderScheduler.schedule(context, farmAllowed && !pendingToday ? farmNextAt : 0,
                     farmGeneration, resinAlarmAt, resinReadingId);
         } catch (Exception failure) {
-            error = "Android could not schedule these reminders. Reopen the app and check notification settings.";
+            error = SCHEDULE_ERROR;
         }
     }
 
@@ -377,7 +389,8 @@ public final class ReminderController {
     }
 
     private void saveLocked() throws Exception {
-        if (!preferences.edit().putString(CONFIGURATION, storedLocked().toString()).commit())
+        String stored = storedLocked().toString();
+        if (!PreferenceWrites.commit(preferences, editor -> editor.putString(CONFIGURATION, stored), CONFIGURATION))
             throw new IllegalStateException("Reminder storage is unavailable.");
     }
 

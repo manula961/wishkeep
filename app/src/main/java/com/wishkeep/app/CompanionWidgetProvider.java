@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.format.DateFormat;
@@ -18,6 +19,9 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Source-labeled home-screen view. Only the explicit refresh button requests account work. */
 public final class CompanionWidgetProvider extends AppWidgetProvider {
+    static final String REFRESH_TOKEN_EXTRA = "wishkeep_widget_refresh_token";
+    private static final String WIDGET_PREFERENCES = "wishkeep_widget_intents";
+    private static final String REFRESH_TOKEN_KEY = "refresh_token";
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor(r -> new Thread(r, "wishkeep-widget"));
     private static final AtomicBoolean QUEUED = new AtomicBoolean(), DIRTY = new AtomicBoolean();
 
@@ -49,6 +53,23 @@ public final class CompanionWidgetProvider extends AppWidgetProvider {
         return manager.isRequestPinAppWidgetSupported()
             && manager.requestPinAppWidget(new ComponentName(context, CompanionWidgetProvider.class), null, null);
     }
+    private static String refreshToken(Context context) {
+        SharedPreferences preferences = context.getApplicationContext().getSharedPreferences(WIDGET_PREFERENCES, Context.MODE_PRIVATE);
+        synchronized (preferences) {
+            String saved = preferences.getString(REFRESH_TOKEN_KEY, "");
+            if (saved.matches("[0-9a-f]{32}")) return saved;
+            String created = java.util.UUID.randomUUID().toString().replace("-", "");
+            if (!PreferenceWrites.commit(preferences, editor -> editor.putString(REFRESH_TOKEN_KEY, created), REFRESH_TOKEN_KEY))
+                throw new IllegalStateException("The widget action could not be saved.");
+            return created;
+        }
+    }
+    static boolean authorizesRefresh(Context context, Intent intent) {
+        if (intent == null) return false;
+        SharedPreferences preferences = context.getApplicationContext().getSharedPreferences(WIDGET_PREFERENCES, Context.MODE_PRIVATE);
+        return CompanionProtocol.widgetRefreshAuthorized(preferences.getString(REFRESH_TOKEN_KEY, null),
+            intent.getStringExtra(REFRESH_TOKEN_EXTRA));
+    }
     private static PendingIntent page(Context context, int widgetId, String page) {
         return page(context, widgetId, page, false);
     }
@@ -57,7 +78,8 @@ public final class CompanionWidgetProvider extends AppWidgetProvider {
             .setData(Uri.parse("wishkeep://widget/" + widgetId + "/" + page + (refresh ? "/refresh" : "")))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP)
             .putExtra("wishkeep_page", page);
-        if (refresh) intent.putExtra("wishkeep_widget_refresh", true);
+        if (refresh) intent.putExtra("wishkeep_widget_refresh", true)
+            .putExtra(REFRESH_TOKEN_EXTRA, refreshToken(context));
         return PendingIntent.getActivity(context, widgetId, intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
     private static void drawAll(Context context) {

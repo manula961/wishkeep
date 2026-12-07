@@ -1,0 +1,31 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Unlinked account shows no invented readings or currency balance, distinguishes a saved zero manual wallet, and opens the native connection flow",
+    "Role, refresh, automatic-refresh, official-tools and cancellation controls use the corresponding native methods",
+    "Account facts and owned equipment render from fixtures; absent or wrongly typed values stay unknown rather than becoming zero",
+    "Account names, errors and source messages are rendered as plain text",
+    "Owned character level and ascension prefill safely; unknown within-level EXP is labeled and local inventory remains unchanged",
+    "Account shortages distinguish enough from exact stack size, reject malformed counts, and can add a verified material reminder",
+    "Automatic material checks debounce target edits, stay scoped to the selected upgrade, ignore late results and do not loop on repeated snapshots",
+    "Leaving Enhance cancels its pending automatic account check",
+    "Duplicate equipped weapons require an explicit owned-copy choice and use that character and weapon in the request",
+    "Account-plan and preflight errors stay plain text and explicit retries start fresh checks",
+    "Talent details load and retry safely; unnamed or unverified bonus levels remain local, while the selected named talent uses its invested level and exact account ID",
+    "Automatic account checks respect the 5.2-second service cooldown under rapid target, copy and talent changes",
+    "Account resin preserves the precise recovery phase, locks its reading/server and saves alert preferences without replacing the reading",
+    "Real over-capacity values are retained, disconnected readings are cached, stale sources are labeled and invalid resin is not invented as zero",
+    "Demo hides actual account data and source readings, removes actual UID from UI events and blocks stale controls or pending account writes",
+    "Disconnect requires the explicit confirmation and removes cached profile from the interface",
+    "Integrated Journal account screens fit all tested mobile widths and honor reduced motion"
+  ],
+  "errors": [],
+  "overflow": [],
+  "evidenceNote": "Desktop Chrome headless-shell; native account data and callbacks are synthetic fixtures. Actual bundled UI, catalog, images and calculation modules were exercised. No live account, game service, Android phone or model provider was contacted.",
+  "screenshots": [
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-account-connected-mocked.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-account-sync-mocked.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-account-plan-mocked.png",
+    "/workspace/scratch/22a419ecbabb/wishkeep-github/app/build/audit-v1.3.3/wishkeep-account-talent-mocked.png"
+  ]
+}

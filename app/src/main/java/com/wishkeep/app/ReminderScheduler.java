@@ -34,7 +34,7 @@ public final class ReminderScheduler {
         NotificationChannel farming = new NotificationChannel(FARM_CHANNEL, "Farming materials", NotificationManager.IMPORTANCE_DEFAULT);
         farming.setDescription("Selected talent and weapon materials available after the server's daily reset.");
         NotificationChannel resin = new NotificationChannel(RESIN_CHANNEL, "Original Resin", NotificationManager.IMPORTANCE_DEFAULT);
-        resin.setDescription("One reminder estimated from each resin reading you enter.");
+        resin.setDescription("Reminders estimated from your synced account reading or a manual resin reading.");
         manager.createNotificationChannel(farming);
         manager.createNotificationChannel(resin);
     }

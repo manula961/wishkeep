@@ -1,0 +1,187 @@
+{
+  "app": "Wishkeep",
+  "version": "1.3.3",
+  "base_commit": "35e9665a138f48962d54c2bb3df8be6bd333a07d",
+  "scope": "Bundled UI audit and regressions",
+  "result": "PASS",
+  "functional_groups": 90,
+  "reported_groups_including_optional_axe_summaries": 92,
+  "reports": [
+    {
+      "file": "ui-results.json",
+      "result": "PASS",
+      "functional_groups": 12,
+      "reported_groups": 12,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "feature-results.json",
+      "result": "PASS",
+      "functional_groups": 21,
+      "reported_groups": 21,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "journey-results.json",
+      "result": "PASS",
+      "functional_groups": 5,
+      "reported_groups": 5,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "diagnostics-ui-results.json",
+      "result": "PASS",
+      "functional_groups": 10,
+      "reported_groups": 10,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "account-ui-results.json",
+      "result": "PASS",
+      "functional_groups": 17,
+      "reported_groups": 17,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "privacy-timing-results.json",
+      "result": "PASS",
+      "functional_groups": 8,
+      "reported_groups": 9,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "companion-ui-results.json",
+      "result": "PASS",
+      "functional_groups": 10,
+      "reported_groups": 11,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    },
+    {
+      "file": "auto-wish-ui-results.json",
+      "result": "PASS",
+      "functional_groups": 7,
+      "reported_groups": 7,
+      "unexpected_errors": 0,
+      "failures": 0,
+      "overflow_findings": 0
+    }
+  ],
+  "accessibility": [
+    {
+      "file": "core-accessibility-results.json",
+      "status": "PASS",
+      "scanner": "4.14.1",
+      "screens": 14,
+      "viewports_css_px": [
+        393,
+        320
+      ],
+      "confirmed_violation_nodes": 0,
+      "incomplete_rule_instances": 12,
+      "incomplete_node_occurrences_by_rule": {
+        "color-contrast": 51
+      },
+      "unique_incomplete_rule_target_pairs": 23
+    },
+    {
+      "file": "companion-accessibility-results.json",
+      "status": "PASS",
+      "scanner": "4.14.1",
+      "screens": 14,
+      "viewports_css_px": [
+        393,
+        320
+      ],
+      "confirmed_violation_nodes": 0,
+      "incomplete_rule_instances": 15,
+      "incomplete_node_occurrences_by_rule": {
+        "color-contrast": 83,
+        "label-content-name-mismatch": 2
+      },
+      "unique_incomplete_rule_target_pairs": 18
+    }
+  ],
+  "runtime": "Google Chrome for Testing 143.0.7499.4; Playwright-core 1.57.0; synthetic Android native bridge; actual bundled HTML/CSS/JavaScript/artwork",
+  "verification_sequence": "Complete eight-suite npm run test:ui completed successfully on version 1.3.3. The features and privacy/timing suites were then rerun successfully after the final shared numeric-input and invalid-draft-preservation guards. The report files listed here are the latest successful results.",
+  "fixed_findings": [
+    {
+      "id": "UI-01",
+      "severity": "medium",
+      "issue": "Invalid material numbers could silently save and attach a stale valid quantity; incomplete numeric input could become zero.",
+      "fix": "Reject invalid and incomplete numbers, retain editable invalid material text, clear derived totals, disable AI attachment, block saving, preserve drafts across Demo."
+    },
+    {
+      "id": "UI-02",
+      "severity": "medium",
+      "issue": "A reminder error arriving from the real account remained visible in Demo.",
+      "fix": "Hide and clear the visible error while in Demo, restore the latest private error on exit."
+    },
+    {
+      "id": "UI-03",
+      "severity": "medium",
+      "issue": "A late planner save acknowledgement in Demo could replace a newer draft name and falsely mark unsaved levels as saved.",
+      "fix": "Track the captured draft revision and acknowledge only that revision; handle late deletion as an unsaved draft."
+    },
+    {
+      "id": "UI-04",
+      "severity": "low",
+      "issue": "Calculator, assistant and catalog programmatic scrolling ignored reduced-motion preference.",
+      "fix": "Use the shared reduced-motion-aware scrolling helper."
+    },
+    {
+      "id": "UI-05",
+      "severity": "low",
+      "issue": "Empty History and account Planner section skipped heading levels; the wish card had an unsupported generic label and the empty diagnostics result list had no list item.",
+      "fix": "Use correct headings with matching styles, a named region, and hide the empty result list."
+    },
+    {
+      "id": "UI-06",
+      "severity": "low",
+      "issue": "The Beginner tab accessible name did not include its visible label as a separate label phrase.",
+      "fix": "Include the visible tab label in the accessible name."
+    }
+  ],
+  "source_sha256": {
+    "app/src/main/assets/app.js": "98ff36fb346a585fdb7b3dceea1cb62693b6ed3f3b0013d54b40d2bf183aba4a",
+    "app/src/main/assets/features.js": "c73941e9aba8d1294a55ba8e68696d6dc31bb9c5032ea398bc527e9ef3204342",
+    "app/src/main/assets/companion.js": "bb99ea27053f2e95a31aa8d60233732522f322eee53e431499aa780ceebd8260",
+    "app/src/main/assets/account.js": "985ee1a3d64cf006dc193419d812ac23a2d07030e4e9457397ef75ca62c529c8",
+    "app/src/main/assets/diagnostics.js": "4fd4349a13fb625cc45405800981bc1889dbaf874fe918cac18aff45dd98e68d",
+    "app/src/main/assets/index.html": "66b1bce6d4443f79ba1475aa8247335e723a62e43b8552484049cbb0254bfc4b",
+    "app/src/main/assets/app.css": "e864435e46f1b6551470f68a7f67af7f2462fb9d04fc529844f26b42d9a7e7bd",
+    "app/src/main/assets/account.css": "107b2310e336538e2d8fc171a8fca84b1178fae6da8a9a7c0ae32c5d4b6b580b",
+    "app/src/main/assets/journal.css": "0fff688f1e077b31ec4a506e81cb964e9def295214cd32fbeac91e96ac99dbf2"
+  },
+  "manual_contrast_spot_checks": {
+    "primary_button_gradient_minimum_ratio": 5.07,
+    "select_text_minimum_ratio": 11.31,
+    "companion_invite_body_minimum_ratio": 4.58,
+    "note": "Design color-pair calculations only. These do not resolve every automated incomplete result or replace a screen-reader/device review."
+  },
+  "limits": [
+    "No physical phone or emulator was attached.",
+    "No live account login, wish import, scheduled Android task, notification delivery, official reward claim, phone-calendar insertion, or live model request was exercised.",
+    "Automated accessibility reports contain manual-review incomplete results; zero confirmed violations is not an accessibility certification.",
+    "Account coverage remains limited to data made available by the service. Wallet balances/full inventory remain unavailable through the connection; external HoYoLAB services are explicit handoffs.",
+    "Bundled catalog and artwork are dated offline snapshots, not guaranteed current game content."
+  ],
+  "notes": [
+    "No new runner files or production dependencies were added. Existing features and privacy/timing test files carry the regressions and optional core axe scans.",
+    "Raw screenshots remain temporary audit evidence; this summary uses portable report filenames."
+  ],
+  "consolidated_severity_note": "The final audit triages the Demo reminder error as Low because no credential or other private content disclosure was demonstrated; the subsystem reviewer severity is preserved above."
+}

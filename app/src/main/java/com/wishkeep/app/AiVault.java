@@ -55,10 +55,10 @@ final class AiVault {
             byte[] encrypted;
             try { encrypted = cipher.doFinal(plain); } finally { Arrays.fill(plain, (byte)0); }
             String sealed = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + "." + Base64.encodeToString(encrypted, Base64.NO_WRAP);
-            if (!prefs.edit().putString(slot, sealed).commit()) throw new IllegalStateException();
+            if (!PreferenceWrites.commit(prefs, editor -> editor.putString(slot, sealed), slot)) throw new IllegalStateException();
         } catch (Exception failure) { throw new Exception("Android could not securely save assistant data. Please try again."); }
     }
     void clear(String slot) throws Exception {
-        if (!prefs.edit().remove(slot).commit()) throw new Exception("Android could not clear the assistant data. Please restart and try again.");
+        if (!PreferenceWrites.commit(prefs, editor -> editor.remove(slot), slot)) throw new Exception("Android could not clear the assistant data. Please restart and try again.");
     }
 }

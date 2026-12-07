@@ -161,6 +161,9 @@ public final class AccountController {
     private void current(long token) throws InterruptedException { synchronized (lock) { if (token != generation) throw new InterruptedException(); } }
 
     private long launch(String session, Work work, Completion completion) {
+        return launch(session, work, completion, false);
+    }
+    private long launch(String session, Work work, Completion completion, boolean replacingSession) {
         final long token;
         synchronized (lock) {
             if (!loaded || busy) {
@@ -169,6 +172,8 @@ public final class AccountController {
             }
             busy = true; error = ""; token = ++generation;
         }
+        // Only an admitted sign-in may supersede the existing wish operation.
+        if (replacingSession) cancelWishRefresh(0);
         AtomicBoolean completed = new AtomicBoolean();
         Runnable finishCompletion = () -> {
             if (completion != null && completed.compareAndSet(false, true)) {
@@ -227,11 +232,11 @@ public final class AccountController {
         return token;
     }
 
-    public void acceptCookies(String raw) {
+    /** True only when verification was queued; the visible sign-in page must remain open otherwise. */
+    public boolean acceptCookies(String raw) {
         final String candidate;
-        try { candidate = AccountProtocol.cookies(raw); } catch (Exception failure) { fail(failure, "Sign in again to connect this account."); return; }
-        cancelWishRefresh(0);
-        launch(candidate, (token, client) -> {
+        try { candidate = AccountProtocol.cookies(raw); } catch (Exception failure) { fail(failure, "Sign in again to connect this account."); return false; }
+        return launch(candidate, (token, client) -> {
             JSONArray found = client.roles(); current(token);
             if (found.length() == 0) throw new AccountProtocol.Problem("unavailable", "This signed-in account has no supported Genshin Global game role.");
             String archive = new WishRepository(context).accountUid(); JSONObject chosen = null;
@@ -248,7 +253,7 @@ public final class AccountController {
                 return;
             }
             commitSession(token, candidate, found, chosen); refreshData(token, client, true, false);
-        }, null);
+        }, null, true) > 0;
     }
     public void selectRole(String uid, String region) {
         final String candidate; final JSONArray choices; final JSONObject chosen;
@@ -324,7 +329,14 @@ public final class AccountController {
         boolean any = false, failed = false, expired = false, optionalExpired = false;
         try {
             JSONObject fresh = client.notes(selected); current(token);
-            synchronized (lock) { if (token != generation) return; notes = fresh; sectionLocked("notes", "available", System.currentTimeMillis(), "Resin and daily activity returned by HoYoLAB."); lastSync = System.currentTimeMillis(); persistLocked(); }
+            synchronized (lock) {
+                if (token != generation) return;
+                long observedAt = System.currentTimeMillis();
+                JSONObject updatedSections = new JSONObject(sections.toString()).put("notes",
+                    AccountProtocol.section("available", observedAt, "Resin and daily activity returned by HoYoLAB."));
+                vault.write(storedLocked().put("notes", fresh).put("sections", updatedSections).put("lastSync", observedAt).toString());
+                notes = fresh; sections = updatedSections; lastSync = observedAt;
+            }
             any = true; publish(); effects();
         } catch (InterruptedException interrupted) { throw interrupted; }
         catch (Exception failure) { failed = true; expired |= stageFailure(token, "notes", failure); }
@@ -332,18 +344,29 @@ public final class AccountController {
             JSONArray freshCharacters = null;
             try {
                 freshCharacters = client.characters(selected); current(token);
-                synchronized (lock) { if (token != generation) return; characters = freshCharacters; sectionLocked("characters", "available", System.currentTimeMillis(), "Owned characters and their equipped items; unequipped items are outside this view."); persistLocked(); }
+                synchronized (lock) {
+                    if (token != generation) return;
+                    JSONObject updatedSections = new JSONObject(sections.toString()).put("characters",
+                        AccountProtocol.section("available", System.currentTimeMillis(), "Owned characters and their equipped items; unequipped items are outside this view."));
+                    vault.write(storedLocked().put("characters", freshCharacters).put("sections", updatedSections).toString());
+                    characters = freshCharacters; sections = updatedSections;
+                }
                 any = true; publish();
             } catch (InterruptedException interrupted) { throw interrupted; }
             catch (Exception failure) { failed = true; expired |= stageFailure(token, "characters", failure); }
             if (!expired) try {
                 JSONArray fresh = AccountProtocol.calculatorCharacters(client.calculatorRoster(selected)); current(token);
                 synchronized (lock) {
-                    if (token != generation) return; calculator = fresh; characterDetail = null;
-                    characters = AccountProtocol.enrichCharacters(freshCharacters == null ? new JSONArray() : freshCharacters, fresh, System.currentTimeMillis());
-                    sectionLocked("calculator", "available", System.currentTimeMillis(), "Owned calculator levels are available for account material checks.");
-                    if (freshCharacters == null) sectionLocked("characters", "available", System.currentTimeMillis(), "Owned character levels from the calculator. Detailed equipment was unavailable.");
-                    lastDeep = System.currentTimeMillis(); persistLocked();
+                    if (token != generation) return;
+                    long observedAt = System.currentTimeMillis();
+                    JSONArray updatedCharacters = AccountProtocol.enrichCharacters(freshCharacters == null ? new JSONArray() : freshCharacters, fresh, observedAt);
+                    JSONObject updatedSections = new JSONObject(sections.toString()).put("calculator",
+                        AccountProtocol.section("available", observedAt, "Owned calculator levels are available for account material checks."));
+                    if (freshCharacters == null) updatedSections.put("characters",
+                        AccountProtocol.section("available", observedAt, "Owned character levels from the calculator. Detailed equipment was unavailable."));
+                    vault.write(storedLocked().put("calculator", fresh).put("characters", updatedCharacters)
+                        .put("sections", updatedSections).put("lastDeep", observedAt).toString());
+                    calculator = fresh; characterDetail = null; characters = updatedCharacters; sections = updatedSections; lastDeep = observedAt;
                 }
                 any = true; publish();
             } catch (InterruptedException interrupted) { throw interrupted; }
@@ -378,11 +401,13 @@ public final class AccountController {
                 if (previous != null && previous.optLong("attemptedAt") > 0 && !"available".equals(previous.optString("status"))) failed = true;
                 if (previous != null && "expired".equals(previous.optString("status"))) optionalExpired = true;
             }
-            status = expired ? "expired" : failed ? "partial" : "ready";
-            error = expired ? "Your account session needs a new sign-in. Saved data is retained with its original timestamp."
+            String updatedStatus = expired ? "expired" : failed ? "partial" : "ready";
+            String updatedError = expired ? "Your account session needs a new sign-in. Saved data is retained with its original timestamp."
                 : optionalExpired ? "Some HoYoLAB sources rejected this sign-in. Other account readings can still refresh. Reconnect if those sources remain unavailable."
                 : failed ? "Some account data could not be refreshed. Check the individual source statuses." : "";
-            if (any) lastSync = System.currentTimeMillis(); persistLocked();
+            long updatedSync = any ? System.currentTimeMillis() : lastSync;
+            vault.write(storedLocked().put("status", updatedStatus).put("lastSync", updatedSync).toString());
+            status = updatedStatus; error = updatedError; lastSync = updatedSync;
         }
         publish(); effects();
     }

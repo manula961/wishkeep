@@ -15,8 +15,10 @@ public final class PlannerVault {
     private final SharedPreferences preferences;
 
     public PlannerVault(Context context) {
-        preferences = context.getApplicationContext().getSharedPreferences("wishkeep_plans", Context.MODE_PRIVATE);
+        this(context.getApplicationContext().getSharedPreferences("wishkeep_plans", Context.MODE_PRIVATE));
     }
+
+    PlannerVault(SharedPreferences preferences) { this.preferences = preferences; }
 
     public synchronized String state() {
         try { return sanitize(preferences.getString("state", EMPTY)).toString(); }
@@ -26,7 +28,7 @@ public final class PlannerVault {
     public synchronized String save(String input) {
         try {
             String clean = sanitize(input).toString();
-            if (!preferences.edit().putString("state", clean).commit())
+            if (!PreferenceWrites.commit(preferences, editor -> editor.putString("state", clean), "state"))
                 return errorState("The plans could not be saved. Try again after freeing device storage.");
             return clean;
         } catch (Exception failure) {

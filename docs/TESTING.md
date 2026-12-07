@@ -1,4 +1,4 @@
-# Running the Wishkeep 1.3.2 checks
+# Running the Wishkeep 1.3.3 checks
 
 These instructions cover host regressions, eight browser suites, Android packaging, and the separate tests required on a real phone. **Synthetic fixtures and a successful build do not verify a live HoYoLAB login or account import.** Recorded local results and their limits are in [VERIFICATION.md](VERIFICATION.md).
 
@@ -12,9 +12,9 @@ python3 tools/run_core_tests.py --sdk /path/to/android-sdk
 
 The runner downloads a checksum-pinned desktop `org.json` JAR into a temporary directory. This is a test-only dependency; Android supplies JSON support and the JAR is not bundled in the APK. Use `--json-jar /path/to/json-20250107.jar` to supply the same verified dependency. Fixtures use synthetic account IDs and fake credentials. No player login is required.
 
-The core runner has **78 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
+The core runner has **93 assertions**. Coverage includes strict history-link validation and secret encoding, large record IDs, pity grouping, incomplete/imported history confidence, UIGF import/export, legacy timezone validation, empty game item IDs, UID mismatch rejection, deduplication, pagination, incremental checkpoints, and cancellation. `--export-fixture /path/to/test-export.json` writes a synthetic archive for independent schema checking.
 
-## Calculator, companion, reminders, and the eleven protocol suites
+## Calculator, companion, reminders, and the twelve protocol suites
 
 ```sh
 npm run test:logic
@@ -24,26 +24,35 @@ python3 tools/run_protocol_tests.py --sdk /path/to/android-sdk
 
 Calculator/wallet logic uses Node.js without Android runtime dependencies. Reminder tests use fixed clocks for server calendars, 04:00 resets, Sunday availability, resin intervals, clock changes, delayed alarms, replacement readings, and duplicate suppression.
 
-The protocol runner compiles eleven suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.2 assertion inventory is:
+The protocol runner compiles twelve suites against the same checksum-pinned desktop JSON dependency and the SDK’s `android.jar`. Pass `--json-jar` to reuse a verified copy. Its 1.3.3 assertion inventory is:
 
 | Suite | Assertions | Scope |
 | --- | ---: | --- |
-| AI protocol | 25 | Explicit context boundaries, credential filtering, request validation, and safe responses |
+| AI protocol | 33 | Explicit context boundaries, credential filtering, request validation, and safe responses |
 | Saved plans | 26 | Plan schema, persisted local inputs, and malformed/bounded state |
 | Wallet | 24 | Explicit manual wallet state and numeric/schema boundaries |
 | Diagnostics | 47 | Safe report filtering, resource-owner names, status meanings, and notification token validation |
 | Account protocol | 82 | Cookie identity, roles, notes/roster, calculator capability/quantities, rollback-safe refresh intervals, talent detail, and conditional wish authorization |
 | Chronicle sources | 107 | Exploration/endgame/diary/calendar/news/check-in shapes, unknown values, identity/month validation, retained failures, bounded UTF-8 and optional-source status isolation |
-| Companion workspace and widget | 111 | Schema/size/nesting/Unicode validation, safe URLs, revision conflicts, backup round trips, calendar bounds, resin provenance and widget privacy |
+| Companion workspace and widget | 119 | Schema/size/nesting/Unicode validation, safe URLs, revision conflicts, backup round trips, calendar bounds, resin provenance and widget privacy |
 | Account resin | 60 | Partial eight-minute intervals, cap and over-cap counts, rollback, invalid/missing recovery data, overflow boundaries, and alert acknowledgment across refreshed readings |
-| Login policy | 51 | Exact HTTPS main-frame boundaries and coherent allowlisted cookie selection, including alternate valid identity fields and invalid/mixed sessions |
+| Login policy | 55 | Exact HTTPS main-frame boundaries and coherent allowlisted cookie selection, including alternate valid identity fields and invalid/mixed sessions |
 | Wish identity | 28 | Authenticated/stored/returned UID agreement; generated role-authorized empty history; pasted links must prove their own returned UID |
 | Automatic wish policy | 49 | Independent eligibility, saved-credential reuse, conditional renewal, pause/manual semantics, request cooldowns, rejection, clock changes, metadata errors and public-state privacy |
-| **Total** | **610** | Pure protocol and deterministic fixture assertions |
+| Failed-save preferences | 23 | Actual planner/wallet save paths with injected memory-before-disk failures, rollback, removal, recovery and simulated restart |
+| **Total** | **653** | Protocol and deterministic fixture assertions |
 
-The combined counted inventory is **931 assertions**: core 78, planner 67, reminders 88, protocol 610 and companion JavaScript logic 88. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
+The combined counted inventory is **1,041 assertions**: core 93, planner 67, reminder rules 88, protocol 653, companion JavaScript logic 88, and reminder runtime 52. Wallet/Today arithmetic and all 128 character plus 243 weapon recipes have additional checks. Browser groups and mock relay groups are counted separately; actual outcomes are recorded in [VERIFICATION.md](VERIFICATION.md).
 
 These suites do not execute an official sign-in, real network account request, Android CookieManager, SQLite archive transaction, SharedPreferences persistence, hardware Keystore, AlarmManager, or JobScheduler. Pure UID rules do not replace a real test of account binding during cold start or concurrent operations. The installed phone diagnostics exercise separate temporary Android resources; they do not inspect the player’s credentials.
+
+## Reminder storage-failure runtime checks
+
+```sh
+python3 tools/run_reminder_runtime_tests.py --sdk /path/to/android-sdk
+```
+
+This separate harness compiles the actual `ReminderController`, rules and preference helper with small host doubles for Context, the main-thread handler, widget refresh and notification/alarm APIs. Its **52 assertions across five scenarios** cover failed resin/farming acknowledgments, failure to save the next reset, retry after storage recovery, prior-day acknowledgment restoration, persistence before posting, duplicate suppression, simulated restart, stale alarm rejection, and error recovery. Three isolated negative controls removing each rollback are detected by the recovery assertions. These fixtures do not emulate Android alarm delivery or prove real filesystem durability. Test-only Android doubles are outside the app source and are never packaged in the APK.
 
 ## Optional AI relay
 
@@ -51,7 +60,7 @@ These suites do not execute an official sign-in, real network account request, A
 npm run test:relay
 ```
 
-The **15** dependency-free mock-provider groups cover app authorization, model/tool flow, opt-in context, source links, quotas and daily reset, concurrency, malformed responses, bounded source normalization, cancellation, and timeouts. They make no live model call and need no provider key. A deployed relay and configured model require separate end-to-end verification.
+The **20** dependency-free mock-provider groups cover app authorization, model/tool flow, opt-in context, source links, quotas and daily reset, concurrency, malformed responses, bounded source normalization, cancellation, and timeouts. They make no live model call and need no provider key. A deployed relay and configured model require separate end-to-end verification.
 
 ## All eight browser suites
 
@@ -70,14 +79,14 @@ The lockfile pins Playwright Core 1.57.0. `test:ui` runs all eight suites:
 | Suite | Runner | Checks |
 | --- | --- | ---: |
 | Core interface | `tools/test_ui.cjs` | 12 |
-| Features/planner/reminders/AI | `tools/test_features.cjs` | 20 |
+| Features/planner/reminders/AI | `tools/test_features.cjs` | 21 |
 | Journal goals and wallet | `tools/test_journey_ui.cjs` | 5 |
 | Phone diagnostics interface | `tools/test_diagnostics.cjs` | 10 |
 | Account interface | `tools/test_account_ui.cjs` | 17 |
-| Privacy, clock and accessibility regressions | `tools/test_privacy_timing.cjs` | 5 |
+| Privacy, clock and accessibility regressions | `tools/test_privacy_timing.cjs` | 8 |
 | Companion toolbox | `tools/test_companion_ui.cjs` | 10 |
 | Automatic wish import | `tools/test_auto_wish_ui.cjs` | 7 |
-| **Total** | **Eight suites** | **86** |
+| **Total** | **Eight suites** | **90** |
 
 Run only account or diagnostic UI checks when resolving a specific regression:
 
@@ -92,7 +101,7 @@ Set `WISHKEEP_BROWSER` to the absolute path of an existing compatible Chromium/C
 
 The diagnostic suite compares native release metadata with the bundled HTML, rejects mismatched/missing/malformed versions, and confirms correct metadata restores the normal local probes.
 
-The account suite covers disconnected and connected states, source availability, native connection/refresh actions, owned-character/weapon matching, current levels, named invested-talent selection, selected-plan shortages, unavailable wallet data, error/retry states, and demo isolation. The privacy/timing suite checks private AI state during demo, both real request cooldowns after a clock rollback, readable offline notices, and tab keyboard behavior. The other suites cover wish, planner, reminder, AI-consent, saved-goal and diagnostic behavior. Synthetic account fixtures do not establish what HoYoLAB returns for a real session.
+The account suite covers disconnected and connected states, source availability, native connection/refresh actions, owned-character/weapon matching, current levels, named invested-talent selection, selected-plan shortages, unavailable wallet data, error/retry states, and demo isolation. The privacy/timing suite checks private AI state and reminder errors during Demo, both real request cooldowns after a clock rollback, readable offline notices, tab keyboard behavior, reduced-motion scrolling, and preservation of a newer plan draft after late save/deletion callbacks. The feature suite rejects invalid material quantities before save or AI attachment, including through a Demo round trip. The other suites cover wish, planner, reminder, AI-consent, saved-goal and diagnostic behavior. Synthetic account fixtures do not establish what HoYoLAB returns for a real session.
 
 The automatic-wish suite covers account-first setup, importing/ready/paused/error states, native bridge routing, legacy-link fallback, earliest eligibility labels, responsive layouts and Demo privacy. No callback or UI rendering itself starts an automatic import.
 
@@ -104,18 +113,18 @@ Browser checks cannot execute the real Android JavaScript bridge, official login
 ./gradlew :app:assembleDebug :app:lintDebug
 ```
 
-The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, companion, relay and all eight browser suites, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
+The [Android workflow](../.github/workflows/android.yml) installs the pinned browser dependency and runs core, reminder, protocol, calculator, companion, relay and all eight browser suites, plus the reminder storage-failure harness, followed by Gradle build/lint and packaged-asset verification. Check the workflow result for the exact source commit being reviewed; a workflow definition or an earlier run is not proof that a new revision passed. The preview can also be packaged through the direct SDK path:
 
 ```sh
 ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/build_preview.py
-ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.2-preview.apk
+ANDROID_SDK_ROOT=/path/to/android-sdk python3 tools/verify_assets.py --apk app/build/preview/Wishkeep-v1.3.3-preview.apk
 ```
 
-That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.2 has **versionCode 8**; the preview filename is **`Wishkeep-v1.3.2-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
+That path uses SDK Platform 35, Build Tools 35.0.0, the Java compiler, D8, ZIP alignment, and APK signing. Keep the preview key outside the project if future APKs should update the same installation. Version 1.3.3 has **versionCode 9**; the preview filename is **`Wishkeep-v1.3.3-preview.apk`**. The asset verifier checks pinned artwork, the three offline notice files, readable upstream license text and exact APK/source asset identity. A compile or signature check does not prove that Android installed or ran it on the user’s phone.
 
 ## Accessibility review
 
-The 1.2.1 audit used axe-core 4.14.1 against six bundled screens at 393 px and 320 px, plus the destructive dialog. Its [portable summary](audit-2026-12-06/accessibility-summary.json) is retained. The 1.3.0 expansion adds [14 companion scans](companion-v1.3.0/companion-accessibility.json), covering all seven new panels at both widths, plus screenshot review and keyboard/checkbox regressions. Set `WISHKEEP_AXE_PATH` to a local axe-core `axe.min.js` file when running the companion suite to repeat the optional scan. Axe is a separate audit tool, not an app dependency or part of the default CI install. Check actual Android TalkBack, Switch Access, font scaling and touch behavior separately; a desktop scan is not an accessibility certification.
+The current 1.3.3 audit ran axe-core 4.14.1 across seven core screens and seven Toolbox panels at 393 px and 320 px: **28 scans, zero confirmed violation nodes**. Both reports retain manual-review incompletes: 134 contrast and 2 label-match node occurrences across repeated viewports, not 136 distinct defects. The [UI audit summary](audit-2026-12-07/ui-audit-summary.json) records their scope and targeted design-color checks. Set `WISHKEEP_AXE_PATH` to a local axe-core `axe.min.js` when running the privacy/timing and companion suites to repeat the optional scans. The two scan summaries add two reported groups to the 90 functional groups. Axe is a separate audit tool, not an app dependency or part of the default CI install. Check actual Android TalkBack, Switch Access, font scaling and touch behavior separately; these desktop results are not an accessibility certification. Historical reports remain under the earlier release evidence directories.
 
 ## Real-device account and history checks
 

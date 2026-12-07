@@ -126,7 +126,7 @@ h3 { font-weight: 600; }
 .archive-heading { margin: 26px 0 8px; padding-bottom: 11px; border-bottom: 1px solid #b8c6ae; align-items: baseline; font-size: 10px; }
 .archive-heading>span:first-child { font-family: var(--serif); font-size: 21px; letter-spacing: -.4px; color: var(--text); }
 .empty-state, .diagnostics-empty { border-color: #c8d2bf; background: #f1f2e8; border-radius: 12px; padding: 28px 17px; color: var(--muted); }
-.empty-state h3 { color: var(--text); font-size: 19px; font-weight: 500; }
+.empty-state h2,.empty-state h3 { color: var(--text); font-size: 19px; font-weight: 500; }
 .empty-state p { font-size: 12px; }
 .empty-state>.icon { color: var(--jade); opacity: .8; }
 .page-footnote { color: var(--muted); font-size: 10px; }

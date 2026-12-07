@@ -242,9 +242,10 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
             intent.removeExtra("wishkeep_page");
         }
         if (intent.getBooleanExtra("wishkeep_widget_refresh", false)) {
-            pendingWidgetRefresh = true;
+            if (CompanionWidgetProvider.authorizesRefresh(this, intent)) pendingWidgetRefresh = true;
             intent.removeExtra("wishkeep_widget_refresh");
         }
+        intent.removeExtra(CompanionWidgetProvider.REFRESH_TOKEN_EXTRA);
     }
     private boolean refreshAccountFromWidget() {
         if (!pendingWidgetRefresh) return false;
@@ -543,11 +544,17 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         }
         @JavascriptInterface public void setAutoSync(boolean enabled) {
             if (!accountReadyForHistory()) return;
-            new WishRepository(MainActivity.this).setAutoSync(enabled);
-            if (!enabled) account.cancelWishRefresh(0);
-            coordinator.refreshPreferences();
-            account.onWishPreferencesChanged();
-            if (enabled) requestNotificationsIfNeeded();
+            try {
+                new WishRepository(MainActivity.this).setAutoSync(enabled);
+                if (!enabled) account.cancelWishRefresh(0);
+                coordinator.refreshPreferences();
+                account.onWishPreferencesChanged();
+                if (enabled) requestNotificationsIfNeeded();
+            } catch (RuntimeException failure) {
+                onError("The automatic import setting could not be saved. Free device storage and try again.");
+                coordinator.refreshPreferences();
+                account.onWishPreferencesChanged();
+            }
         }
         @JavascriptInterface public void disconnect() {
             coordinator.run("Disconnecting wish history…", false, repo -> { repo.setAutoSync(false); repo.disconnect(); }, retry -> {
@@ -556,7 +563,7 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         }
         @JavascriptInterface public void clearData() {
             if (!accountReadyForHistory()) return;
-            coordinator.run("Clearing local history…", false, repo -> { repo.clearData(); repo.setAutoSync(false); }, retry -> {
+            coordinator.run("Clearing local history…", false, repo -> repo.clearData(), retry -> {
                 SyncScheduler.clearNotice(MainActivity.this); account.onWishPreferencesChanged();
             });
         }
@@ -634,6 +641,9 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
             pendingDiagnosticReport = null;
             if (resultCode == RESULT_OK && data != null && data.getData() != null && report != null) {
                 Uri destination = data.getData();
+                if (!"content".equals(destination.getScheme())) {
+                    onError("Choose a document provider to save the phone test report."); return;
+                }
                 new Thread(() -> {
                     String message;
                     try (OutputStream output = getContentResolver().openOutputStream(destination, "wt")) {
@@ -650,6 +660,9 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
         }
         if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
         Uri uri = data.getData();
+        if ((requestCode == IMPORT_REQUEST || requestCode == EXPORT_REQUEST) && !"content".equals(uri.getScheme())) {
+            onError("Choose a file through Android's document picker."); return;
+        }
         if (requestCode == IMPORT_REQUEST) {
             coordinator.run("Reading wish-history backup…", false, repo -> {
                 try (InputStream input = getContentResolver().openInputStream(uri)) {
@@ -662,7 +675,14 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
                         if (output.size() + count > 30 * 1024 * 1024) throw new Exception("This backup is larger than 30 MB. Export a smaller single-account file.");
                         output.write(buffer,0,count);
                     }
-                    repo.importJson(new String(output.toByteArray(), StandardCharsets.UTF_8));
+                    String json;
+                    try {
+                        json = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
+                            .onUnmappableCharacter(CodingErrorAction.REPORT).decode(ByteBuffer.wrap(output.toByteArray())).toString();
+                    } catch (java.nio.charset.CharacterCodingException invalid) {
+                        throw new Exception("This backup contains invalid UTF-8 text. Export a fresh JSON file and try again.");
+                    }
+                    repo.importJson(json);
                 }
             }, retry -> { if (!retry) Toast.makeText(this,"History imported. Duplicate wishes were skipped.",Toast.LENGTH_LONG).show(); });
         } else if (requestCode == EXPORT_REQUEST) {

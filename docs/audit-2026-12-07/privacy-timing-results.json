@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Demo hides private AI chat, draft, attachment and connection settings, then restores them without sending",
+    "Demo hides private reminder errors before and after late native callbacks, then restores the latest error",
+    "Late planner saves in Demo acknowledge only the submitted revision and preserve newer drafts and deletion results",
+    "Reduced motion makes calculator, AI setup, question starters and catalog navigation scroll instantly",
+    "Material checks keep their real cooldown and resume after a one-day wall-clock rollback",
+    "Talent-detail retries keep their real cooldown after a one-day wall-clock rollback",
+    "Both upstream license notices are readable offline in Sync at mobile width",
+    "Banner and enhancement tabs support keyboard focus, selection, wrapping and linked panels",
+    "Targeted axe scan finds no violations across seven core screens at 393px and 320px"
+  ],
+  "failures": [],
+  "browserErrors": [],
+  "accessibility": {
+    "status": "PASS",
+    "scanner": "4.14.1",
+    "screens": 14
+  },
+  "evidenceNote": "Bundled frontend with synthetic native bridge; no Android device, live account or model call."
+}

@@ -57,7 +57,8 @@ Set ENABLE_WEB_SEARCH=true if you want the model to research current banners, ev
 - Requests to the provider use store:false; that does not override the provider's other retention or abuse-monitoring policies.
 - In-memory defaults are 30 requests per rolling hour, 120 per rolling day, and 2 concurrent requests per relay. They reset on process restart and are not a substitute for account-level provider spending limits.
 - Requests are limited to 64 KiB, 16 messages and 24,000 total text characters. Native history keeps at most 20 messages; the request carries at most 12 recent messages.
-- The tool loop is limited to three provider calls; output tokens and provider timeout are bounded.
+- Replies are limited to 128 KiB on both the relay and Android, including the answer, citation titles, URLs and JSON encoding. This accommodates multilingual text while keeping response memory bounded.
+- The tool loop is limited to three provider calls; output tokens and provider timeout are bounded. When web search is enabled, each response also sets `max_tool_calls=2`, allowing at most six hosted tool calls across the three rounds. A provider request limit alone does not bound hosted tools inside a response.
 - TLS redirects are rejected by the app and provider client. The relay forwards requests only to the fixed OpenAI Responses endpoint.
 - There are no game-modifying tools, purchases, file execution tools, or arbitrary external fetch tools.
 

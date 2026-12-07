@@ -164,11 +164,17 @@ public final class AccountLoginActivity extends Activity {
                 return;
             }
             connect.setEnabled(false);
-            AccountController.get(this).acceptCookies(header);
+            if (!AccountController.get(this).acceptCookies(header)) {
+                connect.setEnabled(true);
+                status.setText("The account check is busy or still loading. Keep this sign-in page open, then tap Connect again when the current check finishes.");
+                return;
+            }
             finish(); // The main screen shows actual verification results, not a claimed successful login.
         } catch (IllegalArgumentException invalid) {
+            connect.setEnabled(true);
             status.setText(invalid.getMessage());
         } catch (Exception unavailable) {
+            connect.setEnabled(true);
             status.setText("The session could not be read. Close this page, reopen it, and sign in again.");
         }
     }

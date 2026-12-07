@@ -74,7 +74,13 @@ public final class LoginPolicy {
             header.append(key).append('=').append(chosen.get(key));
         }
         if (header.length() > 32768) throw new IllegalArgumentException("The sign-in session is too large. Sign in again.");
-        return header.toString();
+        try {
+            // Apply the same identity, size and token rules as the account handoff before
+            // allowing its visible page to close. A rejected session stays available to fix.
+            return AccountProtocol.cookies(header.toString());
+        } catch (Exception invalid) {
+            throw new IllegalArgumentException("The official sign-in session is not valid or contains conflicting accounts. Sign in to the same account again.");
+        }
     }
 
     /** Three visible official origins may contribute only a coherent, same-account session. */

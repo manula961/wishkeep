@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "checks": [
+    "Account-first setup calls the dedicated wish authorization flow and keeps manual links optional",
+    "Linked accounts can refresh wishes before a token exists and show verified source, last success and earliest eligibility",
+    "Importing, paused, waiting and authorization-required states remain distinct and preserve explicit pause",
+    "Unsafe text remains text and missing or incorrectly typed timestamps never claim an import or schedule",
+    "Explicitly shared fallback links open the form but are not submitted without the player choosing to connect",
+    "Demo hides wish account status and late errors, blocks native actions, and restores the latest status on exit",
+    "Legacy history bridges keep the fallback usable and the updated Sync screen fits small phones"
+  ],
+  "failures": [],
+  "browserErrors": [],
+  "externalRequests": [],
+  "evidenceNote": "Synthetic bridge in desktop Chromium. This does not prove a real account login, scheduled Android work or a game-service import."
+}

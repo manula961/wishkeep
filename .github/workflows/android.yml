@@ -39,6 +39,8 @@ jobs:
         run: python3 tools/run_reminder_tests.py
       - name: Run AI and saved-state boundaries
         run: python3 tools/run_protocol_tests.py --sdk "$ANDROID_HOME"
+      - name: Run reminder storage-failure regressions
+        run: python3 tools/run_reminder_runtime_tests.py --sdk "$ANDROID_HOME"
       - name: Run calculator, budget, and AI relay checks
         run: |
           npm run test:logic

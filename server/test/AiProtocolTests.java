@@ -1,6 +1,7 @@
 package com.wishkeep.app;
 import org.json.JSONObject;
 import org.json.JSONArray;
+import java.nio.charset.StandardCharsets;
 
 public final class AiProtocolTests {
     private static int assertions;
@@ -32,6 +33,21 @@ public final class AiProtocolTests {
         check(reply.getJSONArray("sources").getJSONObject(0).getInt("start")==7);
         rejects(()->AiProtocol.answer(new JSONObject().put("answer","")));
         rejects(()->AiProtocol.answer(new JSONObject().put("answer",new JSONObject())));
+        JSONArray manySources=new JSONArray();
+        for(int i=0;i<12;i++)manySources.put(new JSONObject().put("title","源".repeat(240))
+            .put("url","https://source.example/"+i+"x".repeat(2023)).put("start",0).put("end",1));
+        byte[] multilingual=new JSONObject().put("answer","旅".repeat(11800)).put("sources",manySources).toString().getBytes(StandardCharsets.UTF_8);
+        check(multilingual.length>65536 && multilingual.length<=AiProtocol.MAX_RESPONSE_BYTES);
+        JSONObject decoded=AiProtocol.decodeAnswer(multilingual);
+        check(decoded.getString("text").equals("旅".repeat(11800)));
+        check(decoded.getJSONArray("sources").length()==12);
+        String minimal=new JSONObject().put("answer","Valid answer.").toString();
+        byte[] boundary=(minimal+" ".repeat(AiProtocol.MAX_RESPONSE_BYTES-minimal.length())).getBytes(StandardCharsets.UTF_8);
+        check(AiProtocol.decodeAnswer(boundary).getString("text").equals("Valid answer."));
+        rejects(()->AiProtocol.decodeAnswer(new byte[AiProtocol.MAX_RESPONSE_BYTES+1]));
+        rejects(()->AiProtocol.decodeAnswer(new byte[0]));
+        rejects(()->AiProtocol.decodeAnswer(new byte[]{'{','"','a','n','s','w','e','r','"',':','"',(byte)0xc3,'(','"','}'}));
+        rejects(()->AiProtocol.decodeAnswer("not JSON".getBytes(StandardCharsets.UTF_8)));
         System.out.println("PASS: "+assertions+" native AI protocol assertions; no network or account used.");
     }
 }

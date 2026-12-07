@@ -52,7 +52,7 @@
 .account-character small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
 .account-roster-more { min-height:40px; margin-top:8px; }
 .account-plan { margin:17px 0 24px; padding:17px; background:#edf2e7; border:1px solid #cbd9c3; border-radius:12px; }
-.account-plan h3 { font-size:21px; font-family:var(--serif); margin:0; font-weight:500; }
+.account-plan h2 { font-size:21px; font-family:var(--serif); margin:0; font-weight:500; }
 .account-plan select { width:100%; min-height:44px; padding:10px 12px; background:var(--surface); border:1px solid #bdcbb5; border-radius:7px; font-size:12px; margin-top:6px; }
 .account-plan label { display:block; font-size:11px; color:var(--muted); margin:12px 0; }
 .account-plan .account-note:last-child { margin-bottom:0; }

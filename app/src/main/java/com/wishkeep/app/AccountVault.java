@@ -45,7 +45,11 @@ final class AccountVault {
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding"); cipher.init(Cipher.ENCRYPT_MODE, key(true)); cipher.updateAAD(AAD);
         byte[] encrypted; try { encrypted = cipher.doFinal(plain); } finally { Arrays.fill(plain, (byte) 0); }
         String sealed = Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP) + "." + Base64.encodeToString(encrypted, Base64.NO_WRAP);
-        if (!preferences.edit().putString("record", sealed).commit()) throw new IllegalStateException();
+        if (!PreferenceWrites.commit(preferences, editor -> editor.putString("record", sealed), "record"))
+            throw new IllegalStateException();
     }
-    void clear() throws Exception { if (!preferences.edit().remove("record").commit()) throw new IllegalStateException(); }
+    void clear() throws Exception {
+        if (!PreferenceWrites.commit(preferences, editor -> editor.remove("record"), "record"))
+            throw new IllegalStateException();
+    }
 }

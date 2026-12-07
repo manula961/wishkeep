@@ -17,7 +17,10 @@ public final class JourneyVault {
         return instance;
     }
     private JourneyVault(Context context) {
-        prefs = context.getSharedPreferences("wishkeep_journey", Context.MODE_PRIVATE);
+        this(context.getSharedPreferences("wishkeep_journey", Context.MODE_PRIVATE));
+    }
+    JourneyVault(SharedPreferences preferences) {
+        prefs = preferences;
         try {
             wallet = validate(prefs.getString("wallet", "{\"primogems\":0,\"intertwined\":0,\"acquaint\":0,\"banner\":\"301\"}"));
             updatedAt = Math.max(0, prefs.getLong("updated_at", 0));
@@ -54,7 +57,8 @@ public final class JourneyVault {
         try {
             JSONObject clean = validate(json);
             long now = System.currentTimeMillis();
-            if (!prefs.edit().putString("wallet", clean.toString()).putLong("updated_at", now).commit())
+            if (!PreferenceWrites.commit(prefs, editor -> editor.putString("wallet", clean.toString())
+                    .putLong("updated_at", now), "wallet", "updated_at"))
                 throw new IllegalStateException("Save failed");
             wallet = clean; updatedAt = now; error = "";
         } catch (IllegalArgumentException invalid) { error = invalid.getMessage(); }
