@@ -123,7 +123,7 @@ final class AccountClient {
         return request(CALCULATOR + "v3/batch_compute", "POST", payload, false, false);
     }
     String wishUrl(JSONObject role) throws Exception {
-        if (!AccountProtocol.hasWishAccess(cookies)) throw new AccountProtocol.Problem("unavailable", "This sign-in did not supply wish-history access. Complete the additional official sign-in or use a game history link.");
+        if (!AccountProtocol.hasWishAccess(cookies)) throw new AccountProtocol.Problem("unavailable", "This session lacks additional wish authorization. Sign in through the official Genshin page and choose Connect again. No URL is required.");
         JSONObject payload = new JSONObject().put("game_uid", role.getString("uid")).put("region", role.getString("region"))
             .put("game_biz", "hk4e_global").put("auth_appid", "webview_gacha");
         return AccountProtocol.wishUrl(request(AUTHKEY, "POST", payload, false, true), role);

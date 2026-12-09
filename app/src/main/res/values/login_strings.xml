@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="login_status_1">This link leaves the supported sign-in pages. Use the account’s email sign-in on HoYoLAB, or return with the controls below.</string>
+    <string name="login_status_2">Complete sign-in and any verification on the official page.</string>
+    <string name="login_status_3">The sign-in page’s secure connection could not be verified. Check your network and device date.</string>
+    <string name="login_status_4">The official page could not load. Check your connection, then choose an official sign-in page below to retry.</string>
+    <string name="login_status_5">Use the same account. This optional page may provide the additional session needed for wish-history authorization.</string>
+    <string name="login_status_6">Sign in with the same account on the official Genshin page. No code redemption is needed. Then tap Connect to check wish access.</string>
+    <string name="login_status_7">No supported signed-in session was found yet. Finish signing in on one of the official pages, then try Connect again.</string>
+    <string name="login_status_8">The account check is busy or still loading. Keep this sign-in page open, then tap Connect again when the current check finishes.</string>
+    <string name="login_status_9">The session could not be read. Close this page, reopen it, and sign in again.</string>
+    <string name="login_https_host">HTTPS · %1$s</string>
+</resources>

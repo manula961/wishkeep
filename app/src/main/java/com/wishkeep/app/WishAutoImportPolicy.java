@@ -44,8 +44,8 @@ public final class WishAutoImportPolicy {
         boolean usable = connected && !"expired".equals(connection) && !"disconnected".equals(connection);
         if (!usable && !(linked && credentialCapable && (!rejected || force))) {
             String message = linked
-                ? "Finish the additional official HoYoverse sign-in to enable automatic wish import. A valid saved history link can also be refreshed automatically."
-                : "Connect your Genshin account through the official sign-in to start automatic wish import, or connect a game history link once.";
+                ? "Finish the additional official HoYoverse sign-in to enable automatic wish import."
+                : "Connect your Genshin account through official sign-in to start automatic wish importing without pasting a link.";
             return result(SIGN_IN, "sign_in_required", source, message, automatic, canRenew, true, false, lastSync, 0);
         }
         long interval = force ? MANUAL_COOLDOWN : CHECK_INTERVAL;

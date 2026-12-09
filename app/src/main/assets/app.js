@@ -205,7 +205,7 @@
     row.appendChild(avatar); row.appendChild(info); row.appendChild(meta); return row;
   }
   function emptyBlock(title, description, heading) { var node = element('div', 'empty-state'); node.appendChild(icon('sparkles')); node.appendChild(element(heading || 'h3', '', title)); node.appendChild(element('p', '', description)); return node; }
-  function renderRecent(s) { replace($('recent-list'), s.wishes.length ? s.wishes.slice(0, 4).map(function (w) { return wishRow(w, false); }) : [emptyBlock('A new page awaits', 'Connect your wish-history link or import a backup to start your journal.')]); }
+  function renderRecent(s) { replace($('recent-list'), s.wishes.length ? s.wishes.slice(0, 4).map(function (w) { return wishRow(w, false); }) : [emptyBlock('A new page awaits', 'Connect your Genshin account to import wishes automatically, or restore a backup.')]); }
   function renderHistoryOptions(s) {
     var previous = $('history-banner').value;
     var options = [element('option', '', 'All banners')]; options[0].value = 'all';
@@ -242,7 +242,7 @@
     text('auto-wish-source', demo ? '' : source); $('auto-wish-source').hidden = demo || !source;
     text('auto-wish-next', automatic && automatic.nextCheckAt && automatic.automatic && automatic.status !== 'paused' ? 'Eligible for another check from ' + formatSyncTime(automatic.nextCheckAt) + '. Android may run it later.' : '');
     $('auto-wish-next').hidden = demo || !$('auto-wish-next').textContent;
-    text('auto-wish-explanation', automatic && automatic.canRenew ? 'Wishkeep can renew temporary wish access using this linked session. It checks when the app opens and in the background when due. Android and the game’s history-publication delay affect timing.' : 'After wish access is available, Wishkeep imports automatically when due. A saved history link can be reused until it expires. Session verification or a fresh authorization may still be required.');
+    text('auto-wish-explanation', automatic && automatic.canRenew ? 'Wishkeep can renew temporary wish access using this linked session. It checks when the app opens and in the background when due. Android and the game’s history-publication delay affect timing.' : 'Wishkeep obtains temporary wish authorization after a supported official sign-in, and imports when due. Renewed verification may be necessary.');
     text('link-heading', s.hasConnection ? 'Replace the fallback link' : 'History-link fallback');
     $('connect-submit').querySelector('span').textContent = s.hasConnection ? 'Update link & import' : 'Connect & import wishes';
   }
@@ -255,7 +255,7 @@
     $('auto-wish-enable').disabled = locked;
     if (demo) $('auto-wish-explanation').textContent = 'Demo does not import wishes, authorize an account, or change your saved automatic-import preference.';
     $('auto-wish-boundary').hidden = demo;
-    if (!accountBridge()) $('history-link-fallback').open = true;
+    $('history-link-fallback').open = false; // No URL paste requirement in the account-first interface.
   }
   function openDialog(title, message, actionLabel, action, destructive) {
     dialogReturnFocus = document.activeElement;
@@ -269,7 +269,7 @@
   function closeDialog() { $('dialog-backdrop').hidden = true; document.body.classList.remove('modal-open'); confirmAction = null; if (dialogReturnFocus && dialogReturnFocus.focus) dialogReturnFocus.focus(); }
   function guide() {
     if (native && !demo) { invoke('openGuide'); return; }
-    openDialog('Automatic wish import', 'Connect your account and authorize wish-history access on the official sign-in page. Wishkeep imports published records and checks again when due. A UID alone or a basic HoYoLAB session does not always provide wish access.\n\nA game-generated history URL is an optional fallback. Connect it once and leave automatic import enabled; a fresh authorization is needed when that access expires.\n\nAndroid controls background timing. New wishes may take time to appear in the game history.', 'Got it');
+    openDialog('Automatic wish import', 'Connect your account and authorize wish-history access on the official sign-in page. Wishkeep imports published records and checks again when due. A UID alone or a basic HoYoLAB session does not always provide wish access.\n\nNo URL copying is required. Use the official sign-in action again if the saved session cannot renew wish authorization.\n\nAndroid controls background timing. New wishes may take time to appear in the game history.', 'Got it');
   }
   function getSample() {
     if (sample) return sample;
@@ -351,7 +351,7 @@
   });
   window.onNativeState = function (input) { try { actual = cleanState(typeof input === 'string' ? JSON.parse(input) : input); if (!demo) render(); else document.dispatchEvent(new CustomEvent('wishkeep:state', { detail: { state: demo ? getSample() : actual, demo: demo } })); } catch (error) { showToast('Could not display the latest account state.'); } };
   window.onNativeError = function (message) { actual.busy = false; if (!demo) { render(); showToast(String(message), 8000); } };
-  window.onSharedUrl = function (url) { if (demo) setDemo(false); go('sync'); $('history-link-fallback').open = true; $('history-url').value = String(url || ''); showToast('History link received. Tap Connect & import wishes to continue.'); };
+  window.onSharedUrl = function (_url) { if (demo) setDemo(false); go('sync'); showToast('Wishkeep uses official sign-in for automatic wish history. No URL paste is needed.'); };
   window.onNativeBack = function () { if (!$('dialog-backdrop').hidden) { closeDialog(); return true; } if (activePage !== 'overview') { go('overview'); return true; } if (demo && native) { setDemo(false); return true; } return false; };
   window.WishkeepUI = { go: go, toast: showToast, isDemo: function () { return demo; }, snapshot: function () { return actual; }, confirm: openDialog, scrollIntoView: scrollIntoView };
   document.addEventListener('wishkeep:account-state', function (event) { linkedAccount = event.detail && typeof event.detail === 'object' && !Array.isArray(event.detail) && !event.detail.demo ? event.detail : {}; render(); });

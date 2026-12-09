@@ -60,8 +60,9 @@ const { chromium } = require('playwright-core');
   }
   try {
     browser = await chromium.launch({ executablePath: process.env.WISHKEEP_BROWSER || undefined, headless: true, args: ['--no-sandbox'] });
-    await scenario('Account-first setup calls the dedicated wish authorization flow and keeps manual links optional', async page => {
-      assert.equal(await page.locator('#history-link-fallback').getAttribute('open'), null);
+    await scenario('Account-first setup uses official sign-in and does not expose a history URL form', async page => {
+      assert(await page.locator('#history-link-fallback').isHidden());
+      assert(await page.locator('#history-url').isHidden());
       assert(await page.locator('#auto-wish-authorize').isVisible());
       assert(await page.locator('#auto-sync-toggle').isChecked());
       assert(!(await page.locator('#auto-sync-toggle').isDisabled()), 'Automatic preference can be set before the first history token exists');
@@ -125,13 +126,12 @@ const { chromium } = require('playwright-core');
       assert.equal(await page.evaluate(() => Boolean(window.__xss)), false);
       assert.equal(await page.evaluate(() => window.calls.length), 0);
     });
-    await scenario('Explicitly shared fallback links open the form but are not submitted without the player choosing to connect', async page => {
+    await scenario('Shared links never auto-import or expose the URL paste form', async page => {
       await page.evaluate(() => window.onSharedUrl('https://public-operation-hk4e-sg.hoyoverse.com/gacha_info/api/getGachaLog?authkey=SYNTHETIC'));
-      assert(await page.locator('#history-url').isVisible());
-      assert((await page.locator('#history-url').inputValue()).includes('SYNTHETIC'));
+      assert(await page.locator('#history-url').isHidden());
+      assert(!(await page.locator('#history-url').inputValue()).includes('SYNTHETIC'));
       assert.equal(await page.evaluate(() => window.calls.length), 0);
-      await page.locator('#connect-submit').click();
-      assert.equal(await page.evaluate(() => window.calls[0][0]), 'connect');
+      assert((await page.locator('#auto-wish-boundary').innerText()).includes('No history URL'));
     });
     await scenario('Demo hides wish account status and late errors, blocks native actions, and restores the latest status on exit', async page => {
       await page.evaluate(() => window.setImportState({ status: 'error', source: 'account', message: 'PRIVATE_WISH_STATUS', lastSync: 1796587200000, needsSignIn: true }));
@@ -147,8 +147,8 @@ const { chromium } = require('playwright-core');
       assert((await page.locator('#connection-message').innerText()).includes('PRIVATE_LATE_WISH_STATUS'));
       assert(await page.locator('#auto-wish-authorize').isVisible());
     });
-    await scenario('Legacy history bridges keep the fallback usable and the updated Sync screen fits small phones', async page => {
-      assert(await page.locator('#history-url').isVisible());
+    await scenario('Legacy history bridges retain saved-credential refresh without exposing a URL form', async page => {
+      assert(await page.locator('#history-url').isHidden());
       assert(await page.locator('#auto-wish-authorize').isHidden());
       await page.evaluate(() => { window.mockHistory.hasConnection = true; window.mockHistory.connectionStatus = 'ready'; window.pushFixture(); });
       await page.locator('#header-sync').click();

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="wishkeep-version" content="1.3.3">
+  <meta name="wishkeep-version" content="1.3.4">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f8f5ed">
   <meta name="color-scheme" content="light">
@@ -73,7 +73,7 @@
         <section id="account-overview-mount" class="account-overview-mount"></section>
         <button id="open-toolbox" class="companion-invite" type="button"><span class="companion-kicker">YOUR TEYVAT COMPANION</span><strong>More of your adventure.</strong><small>Account records, teams, events, checklists, guides and official tools. <span aria-hidden="true">→</span></small></button>
 
-        <div id="connect-invite" class="connect-invite"><div class="invite-star"><svg class="icon"><use href="#i-link"/></svg></div><div><h3>Bring your wishes home</h3><p>Connect a history link. Keep every imported wish.</p></div><button id="invite-connect" class="icon-button" aria-label="Connect wish history"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
+        <div id="connect-invite" class="connect-invite"><div class="invite-star"><svg class="icon"><use href="#i-link"/></svg></div><div><h3>Bring your wishes home</h3><p>Sign in to import automatically. No link to paste.</p></div><button id="invite-connect" class="icon-button" aria-label="Connect wish history"><svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <div id="banner-tabs" class="banner-tabs" role="tablist" aria-label="Wish banner"></div>
 
         <div class="pity-card" id="pity-card" role="tabpanel" tabindex="0" aria-label="Selected banner pity">
@@ -204,22 +204,22 @@
       </section>
 
       <section id="page-sync" class="page" aria-labelledby="sync-heading" hidden>
-        <div class="page-intro"><p class="eyebrow">CONNECTED TO YOUR JOURNEY</p><h1 id="sync-heading">Your connections<span>.</span></h1><p class="page-subtitle">Account updates and a lasting wish archive.</p></div>
+        <div class="page-intro"><p class="eyebrow">CONNECTED TO YOUR JOURNEY</p><h1 id="sync-heading">Your connections<span>.</span></h1><p class="page-subtitle">Sign in once, then automatically track your published wishes.</p></div>
         <div id="sync-demo-notice" class="inline-notice" hidden><svg class="icon"><use href="#i-info"/></svg><p>You're exploring sample data. Exit demo to connect your own wish history.</p></div>
 
         <div id="automatic-wish-card" class="connection-card" role="region" aria-labelledby="connection-title">
           <span class="account-kicker">AUTOMATIC WISH HISTORY</span>
-          <div class="connection-top"><div class="connection-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="connection-title">Connect once. Keep your wishes.</h2><p id="connection-account">Set up account access</p></div><span id="connection-dot" class="connection-dot"></span></div>
+          <div class="connection-top"><div class="connection-icon"><svg class="icon"><use href="#i-link"/></svg></div><div><h2 id="connection-title">Sign in. Import automatically.</h2><p id="connection-account">Set up account access</p></div><span id="connection-dot" class="connection-dot"></span></div>
           <p id="connection-message" class="connection-message" aria-live="polite">Authorize wish-history access on the official sign-in page. Wishkeep imports available records and checks for new wishes automatically.</p>
           <p id="auto-wish-source" class="account-note small" hidden></p>
           <div class="last-sync-row"><span>Last successful import</span><strong id="last-sync">Not yet</strong></div>
           <p id="auto-wish-next" class="account-note small" hidden></p>
           <div class="account-actions"><button id="auto-wish-authorize" class="button primary" type="button">Connect account for automatic import</button><button id="sync-now" class="button secondary" type="button"><svg class="icon"><use href="#i-sync"/></svg>Check for new wishes</button><button id="auto-wish-enable" class="button primary" type="button" hidden>Resume automatic import</button></div>
-          <p id="auto-wish-boundary" class="account-note small">A valid wish-access session is required. Verification or a later sign-in may still be needed. New wishes appear after the game publishes them.</p>
+          <p id="auto-wish-boundary" class="account-note small">No history URL is needed. Sign in on the official page and select your Genshin role. Wishkeep requests temporary wish access when your session supports it. Official verification or another sign-in may still be required.</p>
         </div>
         <div class="auto-card"><div class="auto-row"><div><h3>Automatic wish import</h3><p>Starts after authorization; checks periodically</p></div><label class="switch"><input id="auto-sync-toggle" type="checkbox" role="switch" aria-label="Automatic wish import"><span class="switch-track"></span></label></div><p id="auto-wish-explanation" class="auto-explanation">Your saved session can renew temporary wish access when supported. Android controls background timing; this is not a live game connection.</p></div>
         <section id="account-sync-mount"></section>
-        <details id="history-link-fallback" class="account-details history-link-fallback"><summary>Use a history link instead</summary><p class="account-note">Optional fallback when account sign-in cannot provide wish access. Connect a valid game-generated link once; automatic import can keep using it until it expires.</p>
+        <details id="history-link-fallback" class="account-details history-link-fallback" hidden style="display:none"><summary>Legacy connection (not needed for sign-in)</summary><p class="account-note">Optional fallback when account sign-in cannot provide wish access. Connect a valid game-generated link once; automatic import can keep using it until it expires.</p>
         <div class="section-heading"><h2 id="link-heading">History-link fallback</h2><button id="get-link-help" class="text-button">Link help <svg class="icon"><use href="#i-arrow"/></svg></button></div>
         <form id="connect-form" class="link-form">
           <label for="history-url" class="field-label">Genshin wish-history URL</label>
@@ -232,7 +232,7 @@
         <div class="action-list"><button id="import-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-upload"/></svg></span><span><strong>Import a backup</strong><small>Bring history from another tracker</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button><button id="export-file" class="action-row"><span class="action-icon"><svg class="icon"><use href="#i-download"/></svg></span><span><strong>Export your wishes</strong><small>A portable copy of your saved history</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button></div>
         <button id="open-diagnostics" class="action-row diagnostics-entry"><span class="action-icon"><svg class="icon"><use href="#i-shield"/></svg></span><span><strong>Test this phone</strong><small>Run app checks and create a shareable report</small></span><svg class="icon chevron"><use href="#i-chevron"/></svg></button>
         <button id="privacy-note" class="privacy-card"><svg class="icon"><use href="#i-shield"/></svg><span><strong>Made for keeping, not spending.</strong><small>No ads. No wish purchases. No account password.</small></span></button>
-        <div class="danger-actions"><button id="disconnect" class="text-button">Disconnect history link</button><button id="clear-data" class="text-button danger">Erase wish history</button></div>
+        <div class="danger-actions"><button id="disconnect" class="text-button">Disconnect wish access</button><button id="clear-data" class="text-button danger">Erase wish history</button></div>
         <details id="credits-panel" class="account-details credits-panel">
           <summary>Credits &amp; licenses</summary>
           <p>Wishkeep is an independent fan project. Genshin Impact artwork belongs to HoYoverse. The bundled character and weapon thumbnails come from Paimon.moe; attribution does not imply official endorsement or transfer artwork rights.</p>
@@ -280,7 +280,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre></details>
         </details>
-        <p class="app-version">WISHKEEP 1.3.3 <span>·</span> An independent Genshin companion.<br>Not affiliated with HoYoverse.</p>
+        <p class="app-version">WISHKEEP 1.3.4 <span>·</span> An independent Genshin companion.<br>Not affiliated with HoYoverse.</p>
       </section>
 
       <section id="page-toolbox" class="page feature-page" aria-labelledby="toolbox-heading" hidden>

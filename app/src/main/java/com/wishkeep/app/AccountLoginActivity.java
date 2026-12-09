@@ -53,7 +53,7 @@ public final class AccountLoginActivity extends Activity {
         heading.addView(title, new LinearLayout.LayoutParams(0, -1, 1));
         root.addView(heading);
         TextView explanation = text(wishAccess
-                ? "Sign in on the official Genshin page, then tap Connect. You do not need to redeem a code. Wishkeep verifies wish access and starts importing when this session supports it."
+                ? "Sign in on the official Genshin page, then tap Connect. Wishkeep obtains a temporary history key from supported sessions and imports automatically. Never paste a link or redeem a code."
                 : "Sign in on HoYoLAB’s own page, then connect. Supported account data and authorized wish history refresh automatically. Use Genshin sign-in below if additional wish access is needed.", 12);
         explanation.setPadding(dp(16), dp(4), dp(16), dp(8));
         root.addView(explanation);
@@ -87,7 +87,7 @@ public final class AccountLoginActivity extends Activity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (!request.isForMainFrame()) return false;
                 if (LoginPolicy.allowedMainFrame(request.getUrl().toString())) return false;
-                status.setText("This link leaves the supported sign-in pages. Use the account’s email sign-in on HoYoLAB, or return with the controls below.");
+                status.setText(getString(R.string.login_status_1));
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
@@ -101,15 +101,15 @@ public final class AccountLoginActivity extends Activity {
             @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
                 if (!LoginPolicy.allowedMainFrame(url)) { view.stopLoading(); return; }
                 String host = Uri.parse(url).getHost();
-                address.setText("HTTPS · " + host);
-                status.setText("Complete sign-in and any verification on the official page.");
+                address.setText(getString(R.string.login_https_host, host));
+                status.setText(getString(R.string.login_status_2));
             }
             @Override public void onReceivedSslError(WebView view, SslErrorHandler handler, SslError error) {
                 handler.cancel();
-                status.setText("The sign-in page’s secure connection could not be verified. Check your network and device date.");
+                status.setText(getString(R.string.login_status_3));
             }
             @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
-                if (request.isForMainFrame()) status.setText("The official page could not load. Check your connection, then choose an official sign-in page below to retry.");
+                if (request.isForMainFrame()) status.setText(getString(R.string.login_status_4));
             }
         });
         browser.setWebChromeClient(new WebChromeClient());
@@ -121,7 +121,7 @@ public final class AccountLoginActivity extends Activity {
         Button account = button("HoYoverse account");
         account.setOnClickListener(v -> {
             browser.loadUrl(ACCOUNT);
-            status.setText("Use the same account. This optional page may provide the additional session needed for wish-history authorization.");
+            status.setText(getString(R.string.login_status_5));
         });
         routes.addView(lab, new LinearLayout.LayoutParams(0, dp(44), 1));
         routes.addView(account, new LinearLayout.LayoutParams(0, dp(44), 1));
@@ -129,7 +129,7 @@ public final class AccountLoginActivity extends Activity {
         Button genshin = button("Genshin sign-in for automatic wishes");
         genshin.setOnClickListener(v -> {
             browser.loadUrl(GENSHIN);
-            status.setText("Sign in with the same account on the official Genshin page. No code redemption is needed. Then tap Connect to check wish access.");
+            status.setText(getString(R.string.login_status_6));
         });
         root.addView(genshin, new LinearLayout.LayoutParams(-1, dp(44)));
         status = text("Preparing a private sign-in page…", 11);
@@ -160,13 +160,13 @@ public final class AccountLoginActivity extends Activity {
             String header = LoginPolicy.mergeCookies(cookies.getCookie("https://www.hoyolab.com/"),
                     cookies.getCookie("https://account.hoyoverse.com/"), cookies.getCookie("https://genshin.hoyoverse.com/"));
             if (header.isEmpty()) {
-                status.setText("No supported signed-in session was found yet. Finish signing in on one of the official pages, then try Connect again.");
+                status.setText(getString(R.string.login_status_7));
                 return;
             }
             connect.setEnabled(false);
             if (!AccountController.get(this).acceptCookies(header)) {
                 connect.setEnabled(true);
-                status.setText("The account check is busy or still loading. Keep this sign-in page open, then tap Connect again when the current check finishes.");
+                status.setText(getString(R.string.login_status_8));
                 return;
             }
             finish(); // The main screen shows actual verification results, not a claimed successful login.
@@ -175,7 +175,7 @@ public final class AccountLoginActivity extends Activity {
             status.setText(invalid.getMessage());
         } catch (Exception unavailable) {
             connect.setEnabled(true);
-            status.setText("The session could not be read. Close this page, reopen it, and sign in again.");
+            status.setText(getString(R.string.login_status_9));
         }
     }
 

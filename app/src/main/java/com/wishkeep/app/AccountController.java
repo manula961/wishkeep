@@ -663,7 +663,7 @@ public final class AccountController {
                         wishAuthRejected, wishAttemptAt, System.currentTimeMillis(), false, false).needsSignIn;
                 }
                 finishWish(run, !needsSignIn, needsSignIn
-                    ? "Wish access needs a new official sign-in or a renewed game history link. Your saved wishes are retained."
+                    ? "Wish access needs another official sign-in or verification. Your saved wishes are retained; no history URL needs to be pasted."
                     : "The wish import did not finish. Automatic importing will retry when eligible; saved wishes are retained.");
             }
         } catch (InterruptedException interrupted) { Thread.currentThread().interrupt(); finishWish(run, false, ""); }
