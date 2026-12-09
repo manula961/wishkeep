@@ -295,12 +295,12 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     private void receiveSharedUrl(Intent intent) {
         if (intent == null || !Intent.ACTION_SEND.equals(intent.getAction()) || !"text/plain".equals(intent.getType())) return;
         CharSequence text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT);
-        if (text != null && text.length() <= 32_768) sharedUrl = text.toString().trim();
+        if (text != null && text.length() <= 32_768) sharedUrl = "shared"; // Never retain a history authkey from an incoming share.
         intent.removeExtra(Intent.EXTRA_TEXT);
     }
     private void deliverSharedUrl() {
         if (loaded && sharedUrl != null) {
-            evaluate("window.onSharedUrl && window.onSharedUrl(" + JSONObject.quote(sharedUrl) + ");");
+            evaluate("window.onSharedUrl && window.onSharedUrl();"); // Pass only the share event, not its sensitive URL.
             sharedUrl = null;
         }
     }
