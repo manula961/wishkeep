@@ -383,10 +383,11 @@ public final class MainActivity extends Activity implements SyncCoordinator.Obse
     }
     private void showGuide() {
         runOnUiThread(() -> new AlertDialog.Builder(this)
-            .setTitle("Connect your Genshin account")
-            .setMessage("1. In Sync, open Automatic Wish History and choose the official sign-in action. Sign in to your Genshin account, then tap Connect signed-in account. No code redemption is needed. Select your Global game role if asked.\n\n2. Wishkeep checks wish access and automatically starts importing when your session supports it and automatic import is enabled. Keep the app open for the first import. Afterward, it reuses your saved connection and renews temporary wish access when your signed-in session permits.\n\n3. Wishes refresh independently of resin and other account readings. Background checks become eligible after 15 minutes; Android can delay them. New wishes appear only after the game publishes them. Pausing automatic import stays in effect until you resume it; Check for new wishes requests one refresh.\n\nIf wish access needs attention, complete the official sign-in again. A basic HoYoLAB session or UID alone may not provide wish authorization. The history-link form under Use a history link instead remains a fallback; the Android and PC guides below explain obtaining a game-generated link.\n\nCurrent Primogem/Fate balances and a complete inventory are not available through this connection. Only enter your password on the official sign-in page. Keep session cookies and history URLs private; do not paste them into a chat or report.")
-            .setPositiveButton("Android guide", (dialog, which) -> openExternal("https://github.com/4o3F/Ascent"))
-            .setNeutralButton("PC guide", (dialog, which) -> openExternal("https://snaphutaorp.org/en/features/wish-export"))
+            .setTitle("Automatic Genshin wish history")
+            .setMessage("1. In Sync, choose Connect account for automatic import. Complete the official Genshin sign-in and any verification, then tap Connect signed-in account. Select your game role if prompted. No copied history URL is required.\\n\\n2. When that official session supplies the additional wish credentials, Wishkeep requests a temporary read-only history key and imports the published records automatically. A basic HoYoLAB login or UID alone may not provide those credentials.\\n\\n3. Leave Automatic wish import enabled. The app retries when eligible, including background opportunities subject to Android delays. If the official session expires or needs verification, return to the official sign-in.\\n\\nKeep passwords and account cookies private. The app cannot automatically retrieve a complete backpack or current Primogem/Fate balance.")
+            .setPositiveButton("Connect official account", (dialog, which) -> startActivity(
+                new Intent(MainActivity.this, AccountLoginActivity.class)
+                    .putExtra(AccountLoginActivity.EXTRA_WISH_ACCESS, true)))
             .setNegativeButton("Close", null).show());
     }
 
