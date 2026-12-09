@@ -380,3 +380,6 @@ h3 { font-weight: 600; }
   *, *:before, *:after { scroll-behavior: auto!important; animation: none!important; transition: none!important; }
   .button:active:not(:disabled), .kind-tab:active, .nav-item:active { transform: none; }
 }
+
+/* Account-authorized wish importing requires no history-link paste surface. */
+#history-link-fallback[hidden] { display: none !important; }
