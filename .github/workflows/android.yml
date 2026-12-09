@@ -33,14 +33,31 @@ jobs:
         run: ./node_modules/.bin/playwright-core install --with-deps chromium
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Prepare pinned org.json test dependency
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar="$RUNNER_TEMP/wishkeep-json-20250107.jar"
+          expected="85d4c1ab192d3117fd02c7fff1ec0fe63ade45cf56def7fe950ef060cf06e99f"
+          for host in repo.maven.apache.org repo1.maven.org; do
+            if curl --fail --location --silent --show-error --retry 3 --retry-delay 5 --retry-all-errors --max-time 60 "https://$host/maven2/org/json/json/20250107/json-20250107.jar" -o "$jar"; then
+              if echo "$expected  $jar" | sha256sum --check --status; then
+                echo "WISHKEEP_JSON_JAR=$jar" >> "$GITHUB_ENV"
+                exit 0
+              fi
+            fi
+            rm -f "$jar"
+          done
+          echo "::error::Pinned org.json test dependency could not be fetched and checksum-verified"
+          exit 1
       - name: Run import and pity regressions
-        run: python3 tools/run_core_tests.py --sdk "$ANDROID_HOME"
+        run: python3 tools/run_core_tests.py --sdk "$ANDROID_HOME" --json-jar "$WISHKEEP_JSON_JAR"
       - name: Run calendar and resin regressions
         run: python3 tools/run_reminder_tests.py
       - name: Run AI and saved-state boundaries
-        run: python3 tools/run_protocol_tests.py --sdk "$ANDROID_HOME"
+        run: python3 tools/run_protocol_tests.py --sdk "$ANDROID_HOME" --json-jar "$WISHKEEP_JSON_JAR"
       - name: Run reminder storage-failure regressions
-        run: python3 tools/run_reminder_runtime_tests.py --sdk "$ANDROID_HOME"
+        run: python3 tools/run_reminder_runtime_tests.py --sdk "$ANDROID_HOME" --json-jar "$WISHKEEP_JSON_JAR"
       - name: Run calculator, budget, and AI relay checks
         run: |
           npm run test:logic
