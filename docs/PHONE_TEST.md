@@ -1,3 +1,7 @@
+# 1.3.4 phone acceptance update
+
+The wish-history setup no longer has a link-pasting step. From **Sync → Automatic Wish History**, choose **Connect account for automatic import**, finish the official sign-in and select the correct game role. When the session grants the additional wish credentials, an enabled automatic import should begin without an explicit import command. If it does not, record the exact status as **Sign-in required** or **Error**; do not assume access and do not paste credentials or URLs into a report. JSON backup import remains separate. The actual live sign-in, background work and notification delivery must be checked on a real phone.
+
 # Test Wishkeep 1.3.3 on your Android phone
 
 ## Companion checks added in 1.3
@@ -64,7 +68,7 @@ The native operation has a 40-second deadline; image probes have shorter local t
 3. Review **What is available from the account**. Compare the displayed UID/server privately with the intended game account. Inspect each notes, characters, calculator, and wishes result and its timestamp.
 4. Compare a resin reading, a character level, and an equipped weapon with the game or official tools. HoYoLAB readings can lag. Unknown fields must stay unavailable rather than looking like synced zeroes.
 5. In Enhance, select an owned character or equipped weapon and a higher supported target. For Talent, select a named returned invested talent and count 1. Check that current levels fill and material requirements/shortages have a source timestamp. The service must confirm account material access; otherwise the result stays unavailable. **Enough** means the service credits enough for that plan, potentially including craftable items, without reporting an exact bag stack.
-6. Check wishes separately using the automatic-import acceptance steps below. If the official session supplies supported wish access and automatic import is enabled, the first import should start without pressing a refresh button. If it does not supply that access, verify the authorization-required state and use the [history-link fallback](CONNECTING.md#history-link-fallback). Do not assume Notes access grants wish access.
+6. Check wishes separately using the automatic-import acceptance steps below. If the official session supplies supported wish access and automatic import is enabled, the first import should start without pressing a refresh button. If it does not supply that access, verify that the app clearly asks for another official sign-in or verification, rather than requesting a pasted link. Do not assume Notes access grants wish access.
 7. After a successful import, compare records with the game’s published history and export a backup. Missing newly made pulls can reflect publication delay; missing old records cannot be reconstructed without an older backup.
 
 A session that expires, requires verification, or lacks notes/calculator permissions should show a clear source result and retain the previous successful timestamp. Reconnect or use official tool settings when instructed. No successful live sign-in or import has been established by this development session; this procedure is how to obtain that evidence on the phone.

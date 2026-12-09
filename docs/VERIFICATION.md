@@ -1,3 +1,5 @@
+> **1.3.4 update:** The verified successor is documented in [WISHKEEP-1.3.4-AUDIT-FOLLOWUP.md](WISHKEEP-1.3.4-AUDIT-FOLLOWUP.md), including the successful current CI run and eight remaining lint warnings. The 1.3.3 evidence below is retained for audit traceability.
+
 # Wishkeep 1.3.3 — Full-audit release verification
 
 **Date:** 7 December 2026, Asia/Colombo.

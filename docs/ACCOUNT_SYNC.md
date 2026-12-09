@@ -1,3 +1,7 @@
+# Wishkeep 1.3.4 no-paste update
+
+Automatic Wish History now uses **official account sign-in** as its visible connection flow. The old manual history-link input is hidden; users cannot paste a URL in normal navigation. A previously saved connection can still refresh while valid. If the signed-in session supplies `cookie_token_v2`, `account_mid_v2`, and `account_id_v2` for the same verified role, Wishkeep can request a temporary read-only game-history key and import wishes without copying a URL. If the official session lacks that authorization, it must show **Sign-in required**; there is no supported way to manufacture those credentials from a UID alone. UIGF JSON backups remain available for historical recovery. Full verification is in [the 1.3.4 addendum](WISHKEEP-1.3.4-AUDIT-FOLLOWUP.md).
+
 # Automatic account data in Wishkeep 1.3.1
 
 Wishkeep’s account connection reads the owner’s **Genshin Impact Global** data through the same service families used by HoYoLAB’s tools. After a successful connection, supported readings and current levels update without repeated manual entry. The app also calculates shortages for the upgrade the player selects.
@@ -11,7 +15,7 @@ Wishkeep’s account connection reads the owner’s **Genshin Impact Global** da
 3. Tap **Connect signed-in account**. Native code reads only allowlisted session fields from this app’s WebView, checks identity consistency, and requests the session’s linked game roles.
 4. Select the Global role if several are available. A saved wish UID must match. Ownership is rechecked when a pending role is selected.
 5. With **Automatic wish import** enabled, supported authorization starts the first import without a separate import command. A previously paused preference remains paused; choose **Resume automatic import** when ready. Inspect the wish card and the separate Notes, character, and calculator results. An account may have only some capabilities.
-6. If wish authorization is missing, use **Authorize wish access** and the **Genshin sign-in for automatic wishes** or **HoYoverse account** route with the same account, then connect again. Neither route is guaranteed to supply the stronger session for every account. Use the [history-link fallback](CONNECTING.md#history-link-fallback) if needed.
+6. If wish authorization is missing, use **Authorize wish access** and the **Genshin sign-in for automatic wishes** or **HoYoverse account** route with the same account, then connect again. Neither route is guaranteed to supply the stronger session for every account. No URL-paste fallback is shown in 1.3.4. Retry the official sign-in and complete verification if the account session lacks wish credentials.
 
 **Connect HoYoLAB** remains available in the game-account section for account readings and starts at `https://www.hoyolab.com/home`. Successful Notes access is not a prerequisite for wish import, and successful Notes access does not itself establish wish access.
 
